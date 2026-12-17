@@ -21,7 +21,6 @@
     "377878acb63669e6",
     "3dae24a1f5dfc266",
     "407326d7d69a706b",
-    "41c5d2dd075e3557",
     "4570df31a17b5d2b",
     "4b77e6de675e97e4",
     "4bf17b698c89db05",
@@ -84,6 +83,13 @@
         "dca9b5e90307a6fc",
         "97a1872547bf1c5f",
         "7d8a5d244b3d6fa5"
+      ]
+    },
+    {
+      "file": "LICENSE",
+      "why": "Copyright holder",
+      "words": [
+        "52378e454e33a5cf"
       ]
     }
   ]

@@ -6,30 +6,30 @@
     "@unison/core": "0.1.0",
     "@unison/icons": "0.1.0"
   },
-  "repo": null,
+  "repo": "Simon05/unison",
   "links": {
-    "repo": "https://github.com/<owner>/unison",
-    "portal": "http://localhost:4321",
-    "storybook": "http://localhost:6006",
-    "library": "http://localhost:4330"
+    "repo": "https://github.com/Simon05/unison",
+    "portal": "https://unison-ds-docs.pages.dev",
+    "storybook": "https://unison-ds-storybook.pages.dev",
+    "library": "https://unison-ds-library.pages.dev"
   },
   "kits": [
     {
       "id": "core",
       "density": "comfortable",
-      "storybook": "http://localhost:6006/?globals=kit:core",
+      "storybook": "https://unison-ds-storybook.pages.dev/?globals=kit:core",
       "package": null
     },
     {
       "id": "studio",
       "density": "compact",
-      "storybook": "http://localhost:6006/?globals=kit:studio",
+      "storybook": "https://unison-ds-storybook.pages.dev/?globals=kit:studio",
       "package": "@unison/kit-studio"
     },
     {
       "id": "editorial",
       "density": "comfortable",
-      "storybook": "http://localhost:6006/?globals=kit:editorial",
+      "storybook": "https://unison-ds-storybook.pages.dev/?globals=kit:editorial",
       "package": "@unison/kit-editorial"
     }
   ],

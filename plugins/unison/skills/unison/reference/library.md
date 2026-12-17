@@ -2,7 +2,7 @@
 
 # Unison Library
 
-Ready-made pieces of any size, each in one or more variants (different directions, not colour swaps). Browse them live at http://localhost:4330. Use `/unison:use` to bring one into a project and `/unison:inspire` to add one.
+Ready-made pieces of any size, each in one or more variants (different directions, not colour swaps). Browse them live at https://unison-ds-library.pages.dev. Use `/unison:use` to bring one into a project and `/unison:inspire` to add one.
 
 Pieces follow their reference in structure and behaviour, and meet the Unison floor: Unison tokens, RTL and Arabic, dark mode, keyboard and focus, AA contrast, reduced motion, nothing from the anti-slop list. Source lives in the Unison repo under `library/<kind folder>/<piece>/<variant>/`.
 
@@ -19,4 +19,4 @@ Pieces follow their reference in structure and behaviour, and meet the Unison fl
 | Sidebar | module | navigation | Command first (`sidebar/command-first`) | approved | compact | Power-user tools with many pages and keyboard-heavy people: admin consoles, ops tools, internal back offices. | `library/modules/sidebar/command-first` |
 | Dashboard | page | data | Overview (`dashboard/overview`) | approved | comfortable | The first screen of an internal tool, or a starting point to see how Core components and Library pieces fit together. | `library/pages/dashboard/overview` |
 
-Preview: `http://localhost:4330/<piece>/<variant>/`. Files to copy: every file in the variant folder except `Demo.tsx`, `demo.css` and the `thumb*.webp` pictures. A page also needs the pieces it is built with (`uses` in `library/index.json`).
+Preview: `https://unison-ds-library.pages.dev/<piece>/<variant>/`. Files to copy: every file in the variant folder except `Demo.tsx`, `demo.css` and the `thumb*.webp` pictures. A page also needs the pieces it is built with (`uses` in `library/index.json`).

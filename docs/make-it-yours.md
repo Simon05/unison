@@ -57,7 +57,6 @@ Then run `pnpm install`, `pnpm tokens`, `pnpm check` and `pnpm build`. Replace t
 | The docs site | `apps/portal/` | The `portal` scripts in `package.json` |
 | A Library piece | Its folder in `library/` | Dashboard needs `sidebar/labelled-sections` |
 | The agent plugin | Nothing | Do not install it. The check still uses its rules |
-| The plan and handover notes | `PLAN.md`, `HANDOVER.md` | |
 
 Keep `kits/studio`: `pnpm new-kit` uses it as its model.
 

@@ -15,32 +15,32 @@ Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `I
 - Exports: `Button`
 - Types: `ButtonVariant`, `ButtonSize`, `ButtonProps`
 - Source: `packages/core/src/Button/Button.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-button--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-button--<story>`): `default`, `variants-and-sizes`, `states`, `with-icons`, `loading`, `long-arabic-label`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-button--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-button--<story>`): `default`, `variants-and-sizes`, `states`, `with-icons`, `loading`, `long-arabic-label`, `interactions`
 
 ### Badge
 
 - Exports: `Badge`
 - Types: `BadgeVariant`, `BadgeProps`
 - Source: `packages/core/src/data/Badge/Badge.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-data-badge--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-data-badge--<story>`): `default`, `all-variants`, `with-icon`, `long-label`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-badge--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-badge--<story>`): `default`, `all-variants`, `with-icon`, `long-label`, `arabic-rtl`, `interactions`
 
 ### Callout
 
 - Exports: `Callout`
 - Types: `CalloutVariant`, `CalloutProps`
 - Source: `packages/core/src/data/Callout/Callout.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-data-callout--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-data-callout--<story>`): `default`, `all-variants`, `with-action`, `no-icon-no-title`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-callout--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-callout--<story>`): `default`, `all-variants`, `with-action`, `no-icon-no-title`, `arabic-rtl`, `interactions`
 
 ### Skeleton
 
 - Exports: `Skeleton`
 - Types: `SkeletonVariant`, `SkeletonProps`
 - Source: `packages/core/src/data/Skeleton/Skeleton.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-data-skeleton--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-data-skeleton--<story>`): `default`, `variants`, `profile-card`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-skeleton--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-skeleton--<story>`): `default`, `variants`, `profile-card`, `arabic-rtl`, `interactions`
 - text = one line, block = rectangle, circle = avatar. /
   variant?: SkeletonVariant;
   /  Inline size as any CSS length (token calc preferred), e.g. `"60%"`. Defaults: text 100%, block 100%, circle space-10. /
@@ -58,8 +58,8 @@ Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `I
 - Exports: `EmptyState`, `LoadingState`, `ErrorState`
 - Types: `StateProps`, `ErrorStateProps`
 - Source: `packages/core/src/data/States/States.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-data-states--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-data-states--<story>`): `empty`, `loading`, `error`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-states--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-states--<story>`): `empty`, `loading`, `error`, `long-text`, `arabic-rtl`, `interactions`
 - Replace the default icon, or pass `null` to hide it. /
   icon?: ReactNode | null;
   /  Action slot, e.g. a primary Button. /
@@ -96,56 +96,56 @@ function StateBase({ kind, media, title, description, action, className, ...rest
 - Exports: `Table`
 - Types: `TableColumn`, `TableProps`
 - Source: `packages/core/src/data/Table/Table.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-data-table--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-data-table--<story>`): `default`, `striped-hover`, `sticky-header`, `empty`, `arabic-rtl`, `loading`, `error-body`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-table--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-table--<story>`): `default`, `striped-hover`, `sticky-header`, `empty`, `arabic-rtl`, `loading`, `error-body`, `interactions`
 
 ### Checkbox
 
 - Exports: `Checkbox`
 - Types: `CheckboxProps`
 - Source: `packages/core/src/forms/Checkbox/Checkbox.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-forms-checkbox--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-forms-checkbox--<story>`): `default`, `checked`, `indeterminate`, `disabled`, `with-error`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-checkbox--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-checkbox--<story>`): `default`, `checked`, `indeterminate`, `disabled`, `with-error`, `long-text`, `arabic-rtl`, `interactions`
 
 ### Input
 
 - Exports: `Input`
 - Types: `InputSize`, `InputProps`
 - Source: `packages/core/src/forms/Input/Input.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-forms-input--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-forms-input--<story>`): `default`, `required`, `with-error`, `disabled`, `sizes`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-input--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-input--<story>`): `default`, `required`, `with-error`, `disabled`, `sizes`, `long-text`, `arabic-rtl`, `interactions`
 
 ### Radio
 
 - Exports: `Radio`, `RadioGroup`
 - Types: `RadioProps`, `RadioGroupProps`
 - Source: `packages/core/src/forms/Radio/Radio.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-forms-radio--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-forms-radio--<story>`): `default`, `horizontal`, `with-error`, `disabled`, `group-disabled`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-radio--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-radio--<story>`): `default`, `horizontal`, `with-error`, `disabled`, `group-disabled`, `long-text`, `arabic-rtl`, `interactions`
 
 ### Select
 
 - Exports: `Select`
 - Types: `SelectOption`, `SelectProps`
 - Source: `packages/core/src/forms/Select/Select.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-forms-select--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-forms-select--<story>`): `default`, `with-value`, `with-error`, `disabled`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-select--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-select--<story>`): `default`, `with-value`, `with-error`, `disabled`, `long-text`, `arabic-rtl`, `interactions`
 
 ### Switch
 
 - Exports: `Switch`
 - Types: `SwitchProps`
 - Source: `packages/core/src/forms/Switch/Switch.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-forms-switch--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-forms-switch--<story>`): `default`, `on`, `disabled`, `long-text`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-switch--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-switch--<story>`): `default`, `on`, `disabled`, `long-text`, `arabic-rtl`, `interactions`
 
 ### Navigation
 
 - Exports: `Navigation`
 - Types: `NavigationItem`, `NavigationProps`
 - Source: `packages/core/src/navigation/Navigation/Navigation.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-navigation-navigation--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-navigation-navigation--<story>`): `default`, `long-labels`, `long-labels-arabic`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-navigation--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-navigation--<story>`): `default`, `long-labels`, `long-labels-arabic`, `arabic-rtl`, `interactions`
 - Marks the current page. Sets aria-current="page". /
   active?: boolean;
   disabled?: boolean;
@@ -176,16 +176,16 @@ function showFullLabelIfTruncated(e: PointerEvent<HTMLAnchorElement>) {
 - Exports: `Tabs`
 - Types: `TabItem`, `TabsProps`
 - Source: `packages/core/src/navigation/Tabs/Tabs.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-navigation-tabs--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-navigation-tabs--<story>`): `default`, `vertical`, `many-tabs-overflow`, `arabic-rtl`, `interactions`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-tabs--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-tabs--<story>`): `default`, `vertical`, `many-tabs-overflow`, `arabic-rtl`, `interactions`
 
 ### Dialog
 
 - Exports: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogFooter`
 - Types: `DialogSize`, `DialogContentProps`
 - Source: `packages/core/src/overlays/Dialog/Dialog.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-dialog--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-dialog--<story>`): `default`, `destructive`, `arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-dialog--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-dialog--<story>`): `default`, `destructive`, `arabic`
 - Root. Controls open state.
 
 ### Drawer
@@ -193,8 +193,8 @@ function showFullLabelIfTruncated(e: PointerEvent<HTMLAnchorElement>) {
 - Exports: `Drawer`, `DrawerTrigger`, `DrawerClose`, `DrawerContent`, `DrawerTitle`, `DrawerDescription`, `DrawerFooter`
 - Types: `DrawerSide`, `DrawerProps`, `DrawerContentProps`
 - Source: `packages/core/src/overlays/Drawer/Drawer.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-drawer--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-drawer--<story>`): `default`, `bottom-sheet`, `arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-drawer--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-drawer--<story>`): `default`, `bottom-sheet`, `arabic`
 - Edge the drawer comes from. Logical: `inline-end` is the right edge in LTR and the left edge in RTL. /
   side?: DrawerSide;
   /  Writing direction used to map logical sides to swipe gestures. Defaults to the document's `dir`. /
@@ -214,8 +214,8 @@ function swipeFor(side: DrawerSide, dir: "ltr" | "rtl") {
 - Exports: `Menu`, `MenuTrigger`, `MenuGroup`, `MenuRadioGroup`, `MenuSubmenu`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`, `MenuSubmenuTrigger`, `MenuGroupLabel`, `MenuSeparator`
 - Types: `MenuContentProps`, `MenuItemProps`
 - Source: `packages/core/src/overlays/Menu/Menu.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-menu--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-menu--<story>`): `default`, `checkbox-and-radio`, `arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-menu--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-menu--<story>`): `default`, `checkbox-and-radio`, `arabic`
 - Root. Controls open state.
 
 ### Popover
@@ -223,8 +223,8 @@ function swipeFor(side: DrawerSide, dir: "ltr" | "rtl") {
 - Exports: `Popover`, `PopoverTrigger`, `PopoverClose`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`
 - Types: `PopoverContentProps`
 - Source: `packages/core/src/overlays/Popover/Popover.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-popover--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-popover--<story>`): `default`, `arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-popover--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-popover--<story>`): `default`, `arabic`
 - Root. Controls open state. Pass `modal` to trap focus.
 
 ### Toast
@@ -232,8 +232,8 @@ function swipeFor(side: DrawerSide, dir: "ltr" | "rtl") {
 - Exports: `ToastProvider`, `useToast`
 - Types: `ToastType`, `ToastProviderProps`
 - Source: `packages/core/src/overlays/Toast/Toast.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-toast--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-toast--<story>`): `default`, `arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-toast--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-toast--<story>`): `default`, `arabic`
 - Visible toasts before older ones collapse. Default 3. /
   limit?: number;
   /  Auto-dismiss in ms. Default 5000; pass 0 per toast for persistent errors. /
@@ -250,8 +250,8 @@ function swipeFor(side: DrawerSide, dir: "ltr" | "rtl") {
 - Exports: `TooltipProvider`, `Tooltip`
 - Types: `OverlaySide`, `TooltipProps`
 - Source: `packages/core/src/overlays/Tooltip/Tooltip.tsx`
-- Storybook: http://localhost:6006/?path=/docs/core-overlays-tooltip--docs
-- Stories (open one with `http://localhost:6006/?path=/story/core-overlays-tooltip--<story>`): `default`, `icon-toolbar`, `sides`, `long-arabic`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-tooltip--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-tooltip--<story>`): `default`, `icon-toolbar`, `sides`, `long-arabic`
 - Short text that names or explains the trigger. No interactive content. /
   content: ReactNode;
   /  The trigger. Must be a focusable element, such as a `<Button />`. /

@@ -8,9 +8,9 @@ A kit changes the values of existing Core tokens for one product or brand. It ne
 
 | Kit | Density | Overrides | Storybook |
 | --- | --- | --- | --- |
-| `core` | comfortable | 0 | http://localhost:6006/?globals=kit:core |
-| `studio` | compact | 20 | http://localhost:6006/?globals=kit:studio |
-| `editorial` | comfortable | 42 | http://localhost:6006/?globals=kit:editorial |
+| `core` | comfortable | 0 | https://unison-ds-storybook.pages.dev/?globals=kit:core |
+| `studio` | compact | 20 | https://unison-ds-storybook.pages.dev/?globals=kit:studio |
+| `editorial` | comfortable | 42 | https://unison-ds-storybook.pages.dev/?globals=kit:editorial |
 
 ### core
 
@@ -22,7 +22,7 @@ Neutral, calm, blue accent. The default: use it unless a product needs its own l
 Kit: Studio. Calm product UI: compact controls, tighter rows, small corners. Values of existing Core tokens only, never new names.
 
 - Tokens: `kits/studio/kit.tokens.json`
-- Kit components: `kits/studio/src` (Storybook http://localhost:6006/?globals=kit:studio)
+- Kit components: `kits/studio/src` (Storybook https://unison-ds-storybook.pages.dev/?globals=kit:studio)
 
 | Token | Light | Dark |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Kit: Studio. Calm product UI: compact controls, tighter rows, small corners. Val
 Kit: Editorial. Marketing and reading: larger type, roomy controls, round corners. Values of existing Core tokens only, never new names.
 
 - Tokens: `kits/editorial/kit.tokens.json`
-- Kit components: `kits/editorial/src` (Storybook http://localhost:6006/?globals=kit:editorial)
+- Kit components: `kits/editorial/src` (Storybook https://unison-ds-storybook.pages.dev/?globals=kit:editorial)
 
 | Token | Light | Dark |
 | --- | --- | --- |

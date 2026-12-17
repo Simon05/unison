@@ -6,9 +6,9 @@ An address on localhost works while that site runs: `pnpm portal`, `pnpm storybo
 
 | What | Where |
 | --- | --- |
-| Repo | not published yet |
-| Docs | http://localhost:4321/ |
-| Tokens | http://localhost:4321/tokens/ |
-| Motion | http://localhost:4321/motion/ |
-| Storybook | http://localhost:6006/ |
-| Library | http://localhost:4330/ |
+| Repo | https://github.com/Simon05/unison |
+| Docs | https://unison-ds-docs.pages.dev/ |
+| Tokens | https://unison-ds-docs.pages.dev/tokens/ |
+| Motion | https://unison-ds-docs.pages.dev/motion/ |
+| Storybook | https://unison-ds-storybook.pages.dev/ |
+| Library | https://unison-ds-library.pages.dev/ |

@@ -16,7 +16,7 @@ Start a new Claude Code session. Type `/unison:start`.
 When your repo is on GitHub, other people can add it by name:
 
 ```bash
-claude plugin marketplace add <owner>/unison
+claude plugin marketplace add Simon05/unison
 claude plugin install unison@unison
 ```
 

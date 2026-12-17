@@ -1,0 +1,30 @@
+{
+  "id": "advanced",
+  "name": "Advanced",
+  "order": 4,
+  "tagline": "Views, filters, bulk actions, inline edit",
+  "summary": "Saved views, search, status filters, a column picker, row selection with a bulk action bar, sorting and inline editing in one calm table.",
+  "whenToUse": "Admin tools and back offices where people manage records: accounts, orders, tickets, content.",
+  "whenNotToUse": "Read-only views or very large datasets that need a virtual grid (use Dense grid and add a toolbar).",
+  "goodFor": ["admin"],
+  "density": "comfortable",
+  "tags": ["filters", "bulk actions", "inline edit", "views", "admin"],
+  "motion": [
+    "View tabs share one sliding indicator: duration.slow, ease.drawer",
+    "Bulk bar rises enter.offset from the bottom in duration.moderate and leaves in duration.exit",
+    "Menus open in duration.fast from their trigger, scaled from 0.97, ease.out"
+  ],
+  "accessibility": [
+    "Select-all checkbox shows the mixed state when some rows are picked",
+    "View tabs move with the arrow keys; filter panels close on Escape and return focus to their button",
+    "Inline edit: the name is a button, Enter saves, Escape cancels, and focus returns to it; archiving can be undone"
+  ],
+  "responsive": "Below 900px the toolbar wraps and the Owner and Updated columns hide; on phones the bulk bar takes the full width and rows grow to 48px for touch.",
+  "options": [
+    { "id": "state", "label": "State", "values": ["data", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

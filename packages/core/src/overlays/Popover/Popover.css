@@ -1,0 +1,15 @@
+.un-popover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--un-space-2);
+  inline-size: max-content;
+  max-inline-size: min(calc(var(--un-space-32) * 3), var(--available-width));
+  padding: var(--un-space-4);
+  padding-inline-end: var(--un-space-10);
+}
+.un-popover__close {
+  position: absolute;
+  inset-block-start: var(--un-space-2);
+  inset-inline-end: var(--un-space-2);
+}

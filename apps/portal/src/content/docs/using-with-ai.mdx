@@ -1,0 +1,44 @@
+---
+title: Using with AI
+description: A Claude Code plugin that builds with Unison and follows its rules.
+---
+
+The repo is also a plugin marketplace for [Claude Code](https://code.claude.com/docs/en/overview). The plugin teaches the agent the tokens, the components and the rules, and checks its work.
+
+## Install
+
+Inside your clone, run this once. The dot means "this folder".
+
+```bash
+claude plugin marketplace add ./
+claude plugin install unison@unison
+```
+
+Once your repo is on GitHub, others can use its name instead of the dot:
+
+```bash
+claude plugin marketplace add <owner>/unison
+```
+
+## What you can ask
+
+| Say | It does |
+| --- | --- |
+| `/unison:start` | Asks what you want and guides you one step at a time |
+| `/unison:new-project` | Starts an app wired to Unison |
+| `/unison:use` | Brings a Library piece into your app |
+| `/unison:change` | Changes a colour, size or component, and shows before and after |
+| `/unison:inspire` | Builds a new Library piece from a link, a picture or a few words |
+| `/unison:review` | Checks a screen against the rules |
+| `/unison:doctor` | Finds and fixes setup problems |
+| `/unison:contribute` | Prepares your change as a pull request |
+
+## First prompts to try
+
+1. "Start a small app for booking meeting rooms, with Unison."
+2. "Use the data table piece `advanced` for the list of rooms."
+3. "Make the corners rounder in my kit and show me before and after."
+4. "Review this screen in Arabic and dark mode."
+5. "Add a pricing section to the Library. Keep it quiet."
+
+Other agents can read `AGENTS.md` and `DESIGN.md` at the root. They hold the same rules in plain text.

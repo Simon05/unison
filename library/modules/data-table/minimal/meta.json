@@ -1,0 +1,29 @@
+{
+  "id": "minimal",
+  "name": "Minimal",
+  "order": 1,
+  "tagline": "Calm rows for reading, with a total",
+  "summary": "A calm table for reading: generous rows, no grid lines, numbers aligned to the end, sortable headers and a total row.",
+  "whenToUse": "Reports, invoices, client-facing views and any short list people read rather than work through.",
+  "whenNotToUse": "More than about 50 rows or heavy daily work (use Compact or Advanced).",
+  "goodFor": ["client-facing"],
+  "density": "comfortable",
+  "tags": ["reading", "report", "invoices"],
+  "motion": [
+    "Rows reorder on sort with a FLIP move: duration.layout, ease.out",
+    "Sort arrow turns in duration.base; no motion on hover beyond a background in duration.fast"
+  ],
+  "accessibility": [
+    "Real table markup with a heading as its name; sortable headers are buttons inside th with aria-sort",
+    "Status uses a word plus a dot, never colour alone",
+    "Numbers use tabular figures and are end-aligned in both directions"
+  ],
+  "responsive": "Below 640px the table scrolls sideways inside its card; the first column stays visible.",
+  "options": [
+    { "id": "state", "label": "State", "values": ["data", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

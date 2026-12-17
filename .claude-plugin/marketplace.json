@@ -1,0 +1,16 @@
+{
+  "name": "unison",
+  "owner": {
+    "name": "Unison contributors"
+  },
+  "metadata": {
+    "description": "The Unison design system plugin."
+  },
+  "plugins": [
+    {
+      "name": "unison",
+      "source": "./plugins/unison",
+      "description": "Build with Unison: tokens, components, kits and Library pieces, with the rules checked."
+    }
+  ]
+}

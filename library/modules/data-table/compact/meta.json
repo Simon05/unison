@@ -1,0 +1,29 @@
+{
+  "id": "compact",
+  "name": "Compact",
+  "order": 2,
+  "tagline": "36px rows for daily dashboards",
+  "summary": "36px rows, a sticky header, tabular numbers, inline bars for percentages and quiet pagination. Built for daily dashboards.",
+  "whenToUse": "Team and ops dashboards with 20 to a few hundred rows, where people scan and compare numbers every day.",
+  "whenNotToUse": "Thousands of rows or cell-level keyboard work (use Dense grid), or client-facing reading views (use Minimal).",
+  "goodFor": ["dashboards"],
+  "density": "compact",
+  "tags": ["dashboard", "workload", "pagination", "sticky header"],
+  "motion": [
+    "Page change: rows fade in with duration.moderate, scroll returns to the top, and the pager never moves",
+    "Utilisation bars grow from the start edge once on load: duration.slow, ease.out, staggered by duration.stagger and capped"
+  ],
+  "accessibility": [
+    "Header stays visible while the body scrolls; the scroll area is focusable and labelled",
+    "Bars carry their number as text; colour only repeats what the number says",
+    "Pagination buttons keep focus at the first and last page, and the range is announced"
+  ],
+  "responsive": "Below 900px, Team and Projects columns hide; below 640px the table scrolls sideways.",
+  "options": [
+    { "id": "state", "label": "State", "values": ["data", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

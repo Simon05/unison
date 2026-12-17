@@ -1,0 +1,17 @@
+{
+  "name": "unison",
+  "description": "Unison, an open design system, for Claude Code. Start apps on it, use and change its parts, review screens against its rules and give work back.",
+  "author": {
+    "name": "Unison contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "tokens",
+    "react",
+    "rtl",
+    "arabic",
+    "accessibility"
+  ],
+  "version": "0.1.0"
+}

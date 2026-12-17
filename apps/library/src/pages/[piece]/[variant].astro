@@ -1,0 +1,9 @@
+---
+import PiecePage from '../../components/PiecePage.astro';
+import { PIECES } from '../../lib/library';
+export function getStaticPaths() {
+  return PIECES.flatMap((piece) => piece.variants.map((variant) => ({ params: { piece: piece.id, variant: variant.id }, props: { piece, variant } })));
+}
+const { piece, variant } = Astro.props;
+---
+<PiecePage piece={piece} variant={variant} />

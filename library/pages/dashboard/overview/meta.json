@@ -1,0 +1,30 @@
+{
+  "id": "overview",
+  "name": "Overview",
+  "order": 1,
+  "tagline": "Sidebar, numbers, chart and a working table",
+  "summary": "A shop's daily overview: four numbers, sales per week, and the latest orders with tabs, a search, a details drawer and a dialog that adds an order.",
+  "whenToUse": "The first screen of an internal tool, or a starting point to see how Core components and Library pieces fit together.",
+  "whenNotToUse": "Screens people work in for hours. Start from a Data table variant there, and leave the summary numbers out.",
+  "goodFor": ["dashboards", "admin"],
+  "density": "comfortable",
+  "tags": ["kpi", "chart", "orders", "drawer", "dialog"],
+  "motion": [
+    "All motion comes from the Core components and the sidebar piece; the page adds none",
+    "Changing the period swaps the numbers at once, because people do it often"
+  ],
+  "accessibility": [
+    "One h1, a main landmark, and a named navigation landmark",
+    "The chart has a text summary; the numbers carry their change in words, not colour alone",
+    "The drawer and dialog trap focus and return it to what opened them"
+  ],
+  "responsive": "Below 900px the sidebar moves into a drawer behind a menu button; the numbers go from four columns to two, then one.",
+  "options": [
+    { "id": "kit", "label": "Kit", "values": ["core", "studio", "editorial"] },
+    { "id": "state", "label": "State", "values": ["data", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

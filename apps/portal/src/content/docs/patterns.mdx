@@ -1,0 +1,30 @@
+---
+title: Patterns
+description: Ready page parts you can copy into an app. Tables, sidebars and a full dashboard.
+---
+import Out from '../../components/Out.astro';
+import Pieces from '../../components/Pieces.astro';
+
+The Library holds bigger parts than Core: whole tables, whole sidebars, whole pages. You copy a piece into your app and own the code from then on. Core components stay in their package, so they can be updated.
+
+Open a picture to try it live in <Out site="library">the Library</Out>.
+
+## Pages
+
+<Pieces only="dashboard" />
+
+## Data tables
+
+<Pieces only="data-table" />
+
+## Sidebars
+
+<Pieces only="sidebar" />
+
+## Take a piece
+
+1. Copy its folder from `library/`, without `Demo.tsx`, `meta.json` and the pictures.
+2. Put it in your app, for example `src/components/sidebar/`.
+3. Replace the demo content with yours.
+
+With the [agent plugin](../using-with-ai/), say "use the sidebar piece labelled-sections" and it does this for you.

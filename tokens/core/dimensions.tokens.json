@@ -1,0 +1,82 @@
+{
+  "$description": "Spacing, radius, sizes and borders. 4px base grid.",
+  "space": {
+    "$type": "dimension",
+    "0":  { "$value": { "value": 0, "unit": "px" } },
+    "1":  { "$value": { "value": 4, "unit": "px" } },
+    "2":  { "$value": { "value": 8, "unit": "px" } },
+    "3":  { "$value": { "value": 12, "unit": "px" } },
+    "4":  { "$value": { "value": 16, "unit": "px" } },
+    "5":  { "$value": { "value": 20, "unit": "px" } },
+    "6":  { "$value": { "value": 24, "unit": "px" } },
+    "8":  { "$value": { "value": 32, "unit": "px" } },
+    "10": { "$value": { "value": 40, "unit": "px" } },
+    "12": { "$value": { "value": 48, "unit": "px" } },
+    "16": { "$value": { "value": 64, "unit": "px" } },
+    "20": { "$value": { "value": 80, "unit": "px" } },
+    "24": { "$value": { "value": 96, "unit": "px" } },
+    "32": { "$value": { "value": 128, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": { "value": 0, "unit": "px" } },
+    "xs":   { "$value": { "value": 4, "unit": "px" } },
+    "sm":   { "$value": { "value": 6, "unit": "px" } },
+    "md":   { "$value": { "value": 8, "unit": "px" } },
+    "lg":   { "$value": { "value": 12, "unit": "px" } },
+    "xl":   { "$value": { "value": 16, "unit": "px" } },
+    "full": { "$value": { "value": 9999, "unit": "px" } }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "default": { "$value": { "value": 1, "unit": "px" } },
+      "strong":  { "$value": { "value": 2, "unit": "px" } }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "$description": "Heights of buttons, inputs, selects. Density modes override these.",
+    "height": {
+      "sm": { "$value": { "value": 32, "unit": "px" } },
+      "md": { "$value": { "value": 40, "unit": "px" } },
+      "lg": { "$value": { "value": 48, "unit": "px" } }
+    },
+    "padding-inline": {
+      "sm": { "$value": { "value": 12, "unit": "px" } },
+      "md": { "$value": { "value": 16, "unit": "px" } },
+      "lg": { "$value": { "value": 20, "unit": "px" } }
+    },
+    "target-min": { "$value": { "value": 44, "unit": "px" }, "$description": "Minimum touch target (WCAG 2.2)." }
+  },
+  "table": {
+    "$type": "dimension",
+    "row-height": { "$value": { "value": 48, "unit": "px" } },
+    "cell-padding-inline": { "$value": { "value": 16, "unit": "px" } }
+  },
+  "icon": {
+    "$type": "dimension",
+    "size": {
+      "sm": { "$value": { "value": 16, "unit": "px" } },
+      "md": { "$value": { "value": 20, "unit": "px" } },
+      "lg": { "$value": { "value": 24, "unit": "px" } }
+    },
+    "stroke": { "$type": "number", "$value": 1.5 }
+  },
+  "layout": {
+    "$type": "dimension",
+    "breakpoint": {
+      "sm": { "$value": { "value": 640, "unit": "px" } },
+      "md": { "$value": { "value": 768, "unit": "px" } },
+      "lg": { "$value": { "value": 1024, "unit": "px" } },
+      "xl": { "$value": { "value": 1280, "unit": "px" } },
+      "2xl": { "$value": { "value": 1536, "unit": "px" } }
+    },
+    "container": {
+      "prose":   { "$value": { "value": 680, "unit": "px" } },
+      "content": { "$value": { "value": 1120, "unit": "px" } },
+      "wide":    { "$value": { "value": 1360, "unit": "px" } }
+    },
+    "gutter": { "$value": { "value": 24, "unit": "px" } }
+  }
+}

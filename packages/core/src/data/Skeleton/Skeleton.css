@@ -1,0 +1,44 @@
+.un-skeleton {
+  /* Hairline colour as base: visible on base, raised and subtle surfaces in both themes. */
+  --_base: var(--un-color-border-subtle);
+  --_shine: var(--un-color-surface-subtle);
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--_w, 100%);
+  max-inline-size: 100%;
+  border-radius: var(--un-radius-sm);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--_base);
+  --_dir: 1;
+}
+/* Shine travels with transform only. */
+.un-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent 0, var(--_shine) 50%, transparent 100%);
+  transform: translateX(calc(-100% * var(--_dir)));
+  animation: un-skeleton-shimmer calc(var(--un-duration-slower) * 5) var(--un-ease-linear) infinite;
+}
+.un-skeleton[data-variant="text"] { block-size: 1em; margin-block: var(--un-space-1); }
+.un-skeleton[data-variant="block"] { block-size: var(--_h, var(--un-space-16)); border-radius: var(--un-radius-md); }
+.un-skeleton[data-variant="circle"] {
+  inline-size: var(--_w, var(--un-space-10));
+  block-size: var(--_w, var(--un-space-10));
+  border-radius: var(--un-radius-full);
+  flex: none;
+}
+
+.un-skeleton-lines { display: flex; flex-direction: column; inline-size: var(--_w, 100%); }
+.un-skeleton-lines > .un-skeleton { inline-size: 100%; }
+.un-skeleton-lines > .un-skeleton[data-last] { inline-size: 60%; }
+
+@keyframes un-skeleton-shimmer { to { transform: translateX(calc(100% * var(--_dir))); } }
+[dir="rtl"] .un-skeleton { --_dir: -1; }
+
+/* Reduced motion: no travelling shine, a static tint instead. */
+@media (prefers-reduced-motion: reduce) {
+  .un-skeleton::after { animation: none; transform: none; opacity: 0.5; }
+}

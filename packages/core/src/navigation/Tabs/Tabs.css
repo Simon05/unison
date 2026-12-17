@@ -1,0 +1,101 @@
+.un-tabs { display: flex; flex-direction: column; font-family: var(--un-font-family-sans); color: var(--un-color-content-primary); }
+.un-tabs[data-orientation="vertical"] { flex-direction: row; }
+.un-tabs__list {
+  position: relative;
+  z-index: var(--un-z-base);
+  display: flex;
+  gap: var(--un-space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--un-color-border-subtle);
+}
+.un-tabs__list::-webkit-scrollbar { display: none; }
+.un-tabs[data-orientation="vertical"] .un-tabs__list { flex-direction: column; overflow: visible; border-block-end: 0; border-inline-end: 1px solid var(--un-color-border-subtle); }
+.un-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--un-space-10) + var(--un-space-1));
+  padding-inline: var(--un-space-4);
+  border: 0;
+  border-radius: var(--un-radius-sm);
+  background: transparent;
+  color: var(--un-color-content-secondary);
+  font-family: inherit;
+  font-size: var(--un-font-size-md);
+  font-weight: var(--un-font-weight-medium);
+  line-height: var(--un-font-line-height-snug);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color;
+  transition-duration: var(--un-duration-fast);
+  transition-timing-function: var(--un-ease-out);
+}
+@media (pointer: fine) { .un-tabs__tab { min-block-size: var(--un-control-height-lg); } }
+@media (hover: hover) and (pointer: fine) {
+  .un-tabs__tab:hover:not([data-disabled]):not([data-active]) { color: var(--un-color-content-primary); background-color: var(--un-color-state-hover); }
+}
+.un-tabs__tab[data-active] { color: var(--un-color-content-primary); }
+.un-tabs__tab:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); }
+.un-tabs__tab[data-disabled] { color: var(--un-color-content-disabled); cursor: not-allowed; }
+.un-tabs__tab[data-active][data-disabled] { color: var(--un-color-content-disabled); }
+
+/* Indicator: Base UI measures the active tab from the physical left edge of the list in both directions, so the indicator is anchored with physical left: 0 (deliberate exception to logical CSS) and moved with transform. Width eases alongside. */
+.un-tabs__indicator {
+  position: absolute;
+  inset-block-end: 0;
+  left: 0; /* unison-ignore: the script measures from the physical left, so this works in both directions */
+  inline-size: var(--active-tab-width);
+  block-size: var(--un-border-width-strong);
+  border-radius: var(--un-radius-full);
+  background-color: var(--un-color-accent-base);
+  transform: translateX(var(--active-tab-left));
+  transition-property: transform, inline-size, block-size;
+  /* Sliding selection indicator: duration.slow + ease.drawer (decisive start, soft stop). */
+  transition-duration: var(--un-duration-slow);
+  transition-timing-function: var(--un-ease-drawer);
+  pointer-events: none;
+}
+/* Where typed CSS arithmetic is supported, size the indicator with scaleX so only transform animates. */
+@supports (scale: calc(1px / 1px)) {
+  .un-tabs[data-orientation="horizontal"] .un-tabs__indicator,
+  .un-tabs:not([data-orientation]) .un-tabs__indicator {
+    inline-size: 1px;
+    transform-origin: left center;
+    transform: translateX(var(--active-tab-left)) scaleX(calc(var(--active-tab-width) / 1px));
+    transition-property: transform;
+    /* scale() would stretch the rounded ends into tapers. */
+    border-radius: 0;
+  }
+  .un-tabs[data-orientation="vertical"] .un-tabs__indicator {
+    block-size: 1px;
+    transform-origin: center top;
+    transform: translateY(var(--active-tab-top)) scaleY(calc(var(--active-tab-height) / 1px));
+    transition-property: transform;
+    border-radius: 0;
+  }
+}
+/* Keyboard selection repeats fast: a shorter slide keeps the indicator with the focus. */
+.un-tabs__list:has(:focus-visible) .un-tabs__indicator { transition-duration: var(--un-duration-base); }
+.un-tabs[data-orientation="vertical"] .un-tabs__indicator {
+  inset-block-end: auto;
+  inset-block-start: 0;
+  inline-size: var(--un-border-width-strong);
+  block-size: var(--active-tab-height);
+  transform: translateY(var(--active-tab-top));
+}
+.un-tabs[data-orientation="vertical"] .un-tabs__indicator { inset-inline-end: 0; left: auto; } /* unison-ignore: undoes the line above */
+.un-tabs__panel { padding-block: var(--un-space-4); font-size: var(--un-font-size-md); line-height: var(--un-font-line-height-normal); }
+.un-tabs__panel:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); border-radius: var(--un-radius-sm); }
+.un-tabs:lang(ar), [dir="rtl"] .un-tabs { letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .un-tabs__indicator { transition: none; }
+  .un-tabs__tab { transition-duration: var(--un-duration-instant); }
+}

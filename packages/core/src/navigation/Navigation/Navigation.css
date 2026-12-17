@@ -1,0 +1,38 @@
+.un-nav { font-family: var(--un-font-family-sans); color: var(--un-color-content-primary); }
+.un-nav__list { display: flex; flex-direction: column; gap: var(--un-space-1); margin: 0; padding: 0; list-style: none; }
+.un-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--un-space-3);
+  box-sizing: border-box;
+  min-block-size: calc(var(--un-space-10) + var(--un-space-1)); /* 44px */
+  padding-inline: var(--un-space-3);
+  border-radius: var(--un-radius-md);
+  color: var(--un-color-content-secondary);
+  font-size: var(--un-font-size-md);
+  font-weight: var(--un-font-weight-medium);
+  line-height: var(--un-font-line-height-snug);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, color;
+  transition-duration: var(--un-duration-fast);
+  transition-timing-function: var(--un-ease-out);
+}
+@media (pointer: fine) { .un-nav__link { min-block-size: var(--un-control-height-lg); } }
+@media (hover: hover) and (pointer: fine) {
+  .un-nav__link:hover:not([data-disabled]):not([data-active]) { background-color: var(--un-color-state-hover); color: var(--un-color-content-primary); }
+}
+.un-nav__link[data-active] { background-color: var(--un-color-accent-subtle); color: var(--un-color-accent-content); }
+.un-nav__link:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); }
+.un-nav__link[data-disabled] { color: var(--un-color-content-disabled); cursor: not-allowed; }
+.un-nav__icon { display: inline-flex; flex: none; }
+[dir="rtl"] .un-nav__icon[data-mirror] { transform: scaleX(-1); }
+.un-nav__link:active:not([data-disabled]):not([data-active]) { background-color: var(--un-color-state-pressed); }
+.un-nav__icon svg { inline-size: var(--un-icon-size-md); block-size: var(--un-icon-size-md); }
+.un-nav__label { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.un-nav:lang(ar), [dir="rtl"] .un-nav { letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) { .un-nav__link { transition-duration: var(--un-duration-instant); } }

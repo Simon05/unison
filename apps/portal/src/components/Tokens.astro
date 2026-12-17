@@ -1,0 +1,87 @@
+---
+// Every token, read from the build. Colour swatches use the live CSS variable, so they follow the theme and the kit.
+import { core, cssVar, show } from '../lib/tokens';
+const GROUPS: [string, string, (k: string) => boolean][] = [
+  ['Colour by meaning', 'Use these in components. They change with the theme and the kit.', (k) => /^color\.(surface|content|border|accent|state|status|data|shadow)/.test(k)],
+  ['Colour scales', 'The raw steps. Only other tokens point at them, components never do.', (k) => k.startsWith('color.')],
+  ['Text styles', 'Ready-made sets of size, weight and line height. In CSS: class un-text-heading-1.', (k) => k.startsWith('text.')],
+  ['Type', 'Families, sizes, weights and line heights.', (k) => k.startsWith('font.')],
+  ['Space', 'Gaps and padding.', (k) => k.startsWith('space.')],
+  ['Corners and lines', '', (k) => /^(radius|border|focus)\./.test(k)],
+  ['Shadow', 'For things that float, such as menus and dialogs.', (k) => k.startsWith('shadow.')],
+  ['Controls, tables and layout', '', (k) => /^(control|table|icon|layout|z)\./.test(k)],
+  ['Motion', 'See the Motion page for these in use.', (k) => /^(duration|ease|spring|press|hover|enter)\./.test(k)],
+];
+const left = new Set(Object.keys(core));
+const groups = GROUPS.map(([name, note, has]) => {
+  const keys = [...left].filter(has); keys.forEach((k) => left.delete(k));
+  return { name, note, keys };
+});
+if (left.size) throw new Error(`Tokens page: no group for ${[...left].join(', ')}`);
+const look = (k: string) => {
+  const v = `var(${cssVar(k)})`;
+  if (k.startsWith('color.')) return `background:${v}`;
+  if (k.startsWith('radius.')) return `border-start-start-radius:${v};background:var(--un-color-accent-subtle);border:var(--un-border-width-default) solid var(--un-color-accent-base)`;
+  if (k.startsWith('shadow.')) return `background:var(--un-color-surface-raised);box-shadow:${v}`;
+  if (k.startsWith('space.')) return `inline-size:min(${v},100%);background:var(--un-color-accent-base);border:0`;
+  return null;
+};
+---
+<div class="tk not-content" data-tokens>
+  <label class="tk-find"><span>Find a token</span><input type="search" placeholder="surface, radius, duration" autocomplete="off" spellcheck="false" /></label>
+  <p role="status" class="tk-count">{Object.keys(core).length} tokens. Click a name to copy its CSS variable.</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.name}</h2>
+      {g.note && <p>{g.note}</p>}
+      <table>
+        <thead><tr><th scope="col">Look</th><th scope="col">Name</th><th scope="col">Value in Core, light</th></tr></thead>
+        <tbody>{g.keys.map((k) => (
+          <tr data-k={k}>
+            <td>{look(k) && <span class="tk-look" style={look(k)} aria-hidden="true" />}</td>
+            <th scope="row"><button type="button" data-copy={`var(${cssVar(k)})`}>{k}</button></th>
+            <td>{k.startsWith('text.') ? <span class={`un-text-${k.slice(5)}`}>{show(core[k])}</span> : show(core[k])}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </section>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tokens]').forEach((box) => {
+    const input = box.querySelector('input')!, status = box.querySelector('.tk-count')!;
+    const first = status.textContent!;
+    const rows = [...box.querySelectorAll<HTMLElement>('tr[data-k]')];
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().split(/[\s.-]+/).filter(Boolean);
+      let n = 0;
+      for (const r of rows) { r.hidden = !words.every((w) => r.dataset.k!.includes(w)); if (!r.hidden) n++; }
+      box.querySelectorAll<HTMLElement>('section').forEach((s) => { s.hidden = !s.querySelector('tr[data-k]:not([hidden])'); });
+      status.textContent = !words.length ? first : n ? `${n} of ${rows.length} tokens` : 'No token has that name. Try a shorter word, such as "color".';
+    });
+    box.addEventListener('click', async (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]');
+      if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.copy!); status.textContent = `Copied ${b.dataset.copy}`; b.dataset.done = ''; setTimeout(() => delete b.dataset.done, 1200); }
+      catch { status.textContent = `Could not copy. The variable is ${b.dataset.copy}`; }
+    });
+  });
+</script>
+<style>
+  .tk-find { display: grid; gap: var(--un-space-1); color: var(--un-color-content-primary); font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); }
+  .tk-find input { min-block-size: var(--un-control-height-md); padding-inline: var(--un-space-3); border: var(--un-border-width-default) solid var(--un-color-border-strong); border-radius: var(--un-radius-md); background: var(--un-color-surface-raised); color: inherit; font: inherit; font-weight: var(--un-font-weight-regular); }
+  .tk-count { position: sticky; inset-block-start: var(--sl-nav-height); z-index: var(--un-z-sticky); margin: 0; padding-block: var(--un-space-2); background: var(--un-color-surface-base); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
+  section { margin-block-start: var(--un-space-8); }
+  section > p { margin-block: var(--un-space-1) var(--un-space-3); }
+  h2 { font-size: var(--un-font-size-xl); margin: 0; }
+  table { inline-size: 100%; border-collapse: collapse; font-size: var(--un-font-size-sm); table-layout: fixed; }
+  tr { border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+  td, th { padding-block: var(--un-space-2); padding-inline-end: var(--un-space-3); text-align: start; font-weight: var(--un-font-weight-regular); vertical-align: middle; overflow-wrap: anywhere; }
+  thead th { color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); }
+  thead th:first-child { inline-size: var(--un-space-20); } thead th:nth-child(2) { inline-size: 50%; }
+  .tk-look { display: block; inline-size: var(--un-space-12); block-size: var(--un-space-6); border: var(--un-border-width-default) solid var(--un-color-border-subtle); border-radius: var(--un-radius-xs); }
+  button { border: 0; padding: var(--un-space-1) 0; background: none; color: var(--un-color-content-primary); font: inherit; font-family: var(--un-font-family-mono); text-align: start; cursor: copy; }
+  button:hover { color: var(--un-color-accent-content); }
+  button[data-done]::after { content: ' copied'; color: var(--un-color-accent-content); font-family: var(--un-font-family-sans); }
+  [hidden] { display: none; }
+</style>

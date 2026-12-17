@@ -1,0 +1,60 @@
+---
+title: Getting started
+description: From nothing to a running Storybook in five steps.
+---
+You need [Node](https://nodejs.org) 22.23.4 or newer, or 24. Corepack, which comes with Node 24, brings the right pnpm.
+
+1. **Get the code.** On GitHub press "Use this template", then clone your new repo and open its folder.
+
+2. **Turn on pnpm.**
+
+   ```bash
+   corepack enable
+   ```
+
+3. **Install everything.** One install covers the whole repo.
+
+   ```bash
+   pnpm install
+   ```
+
+4. **Ask for a health report.** It says what is missing and the exact fix.
+
+   ```bash
+   pnpm run doctor
+   ```
+
+5. **Open Storybook.** It starts at `http://localhost:6006`.
+
+   ```bash
+   pnpm storybook
+   ```
+
+## Use it in an app
+
+```bash
+pnpm new-app my-app
+pnpm install
+pnpm --filter my-app dev
+```
+
+This makes `apps/my-app`: a small React app that already uses Unison. By hand it comes down to three lines:
+
+```tsx
+import '@unison/tokens/fonts';
+import '@unison/tokens/css';
+import { Button } from '@unison/core';
+```
+
+Set the language, direction, theme and kit on the html element:
+
+```html
+<html lang="en" dir="ltr" data-theme="light" data-kit="studio">
+```
+
+Leave `data-theme` out to follow the person's system.
+
+## Next
+
+- [Make a kit](../making-a-kit/) with your colours and shapes.
+- [Use it with an agent](../using-with-ai/).

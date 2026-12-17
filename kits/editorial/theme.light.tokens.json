@@ -1,0 +1,61 @@
+{
+  "$description": "Kit: Editorial, light theme. Warm paper surfaces and a burnt orange accent.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "base": {
+        "$value": "{color.sand.50}"
+      },
+      "subtle": {
+        "$value": "{color.sand.100}"
+      },
+      "sunken": {
+        "$value": "{color.sand.200}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.sand.200}"
+      },
+      "default": {
+        "$value": "{color.sand.300}"
+      },
+      "strong": {
+        "$value": "{color.sand.600}"
+      },
+      "focus": {
+        "$value": "{color.orange.600}"
+      }
+    },
+    "content": {
+      "tertiary": {
+        "$value": "{color.neutral.700}"
+      }
+    },
+    "accent": {
+      "base": {
+        "$value": "{color.orange.600}"
+      },
+      "hover": {
+        "$value": "{color.orange.700}"
+      },
+      "pressed": {
+        "$value": "{color.orange.800}"
+      },
+      "subtle": {
+        "$value": "{color.orange.50}"
+      },
+      "content": {
+        "$value": "{color.orange.700}"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.orange.600}"
+      },
+      "3": {
+        "$value": "{color.blue.600}"
+      }
+    }
+  }
+}

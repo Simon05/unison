@@ -1,0 +1,30 @@
+{
+  "name": "@unison/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Unison design tokens: CSS variables, JS module and docs, built from tokens/ and kits/. Never edit dist by hand.",
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./css": "./dist/unison.css",
+    "./fonts": "./fonts.css",
+    "./json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "fonts.css"
+  ],
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/inter": "^5.3.2"
+  }
+}

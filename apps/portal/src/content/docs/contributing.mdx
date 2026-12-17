@@ -1,0 +1,25 @@
+---
+title: Contributing
+description: How to change Unison and what the check looks for.
+---
+1. Make a branch.
+2. Change the smallest thing that solves the problem.
+3. Run `pnpm sync` if you changed a token or a Library piece. It rebuilds what is generated and takes new pictures. This one needs Chrome.
+4. Run `pnpm check`. It must pass.
+5. Open a pull request with a picture of before and after, in light and dark.
+
+## What the check tests
+
+| Step | What fails |
+| --- | --- |
+| Tokens | A broken name, a theme that misses a value, contrast below WCAG AA in any kit, or a stale build |
+| Plugin | The plugin's lists no longer match the tokens, kits or pieces |
+| Library | A piece with a raw value, a missing field or a forbidden import |
+| Rules | Raw colours, pixels or left and right in Core and the kits |
+| No leaks | A word on the private word list |
+
+## What makes a good component
+
+It works with a keyboard, shows a clear focus ring, works in dark mode and right to left, has text people can translate, and has a story for every state.
+
+The full rules are in `AGENTS.md` and `DESIGN.md`.

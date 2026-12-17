@@ -1,0 +1,7 @@
+---
+// A link to the Storybook or the Library. Their addresses live in unison.config.json.
+import { SITES } from '../lib/site';
+interface Props { site: 'storybook' | 'library'; path?: string }
+const { site, path = '/' } = Astro.props;
+---
+<a href={SITES[site] + path}><slot /></a>

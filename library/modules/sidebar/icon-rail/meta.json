@@ -1,0 +1,30 @@
+{
+  "id": "icon-rail",
+  "name": "Icon rail with flyout",
+  "order": 2,
+  "tagline": "Icons first, pages on hover",
+  "summary": "A narrow rail of icons. Pointing at or focusing an area opens a light panel with its pages; a click keeps it open beside the content.",
+  "whenToUse": "Canvas-heavy tools, editors and maps with 4 to 7 areas, where the content needs nearly all the width.",
+  "whenNotToUse": "When people don't know the icons yet, or areas have only one page each (a plain rail with tooltips is enough).",
+  "goodFor": ["editors"],
+  "density": "compact",
+  "tags": ["rail", "flyout", "canvas"],
+  "motion": [
+    "Panel opens after a short hover intent (duration.fast) and slides in enter.offset with duration.moderate, ease.out",
+    "Closing is quicker: duration.exit; moving between areas swaps content without closing",
+    "Active marker on the rail edge slides between icons: duration.slow, ease.drawer"
+  ],
+  "accessibility": [
+    "Each rail button has a name, aria-expanded and aria-controls for its panel",
+    "Arrow keys move along the rail; Enter or Space keeps the panel open; the inward arrow moves into it; Escape closes it and returns focus",
+    "The panel is a labelled region, so screen readers announce it"
+  ],
+  "responsive": "Kept open, the panel takes its own column from 641px up. On phones the rail stays and the panel floats over the page.",
+  "options": [
+    { "id": "pinned", "label": "Start pinned", "values": ["no", "yes"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

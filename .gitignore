@@ -1,0 +1,10 @@
+node_modules/
+dist/
+!packages/tokens/dist/
+storybook-static/
+.astro/
+.DS_Store
+*.log
+*.tsbuildinfo
+storybook.lock
+.env*

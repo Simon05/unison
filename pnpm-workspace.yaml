@@ -1,0 +1,14 @@
+packages:
+  - "packages/*"
+  - "kits/*"
+  - "apps/*"
+  - "library"
+
+# esbuild works without its install script, so nothing here runs code at install time.
+ignoredBuiltDependencies:
+  - esbuild
+
+# Starlight asks for a newer optional helper than Astro brings. The site builds and runs fine with it.
+peerDependencyRules:
+  allowedVersions:
+    "@astrojs/markdown-satteri": "*"

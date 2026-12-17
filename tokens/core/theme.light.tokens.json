@@ -1,0 +1,222 @@
+{
+  "$description": "Theme (light). Semantic names only, every value an alias of a primitive, except see-through tints and shadows. Same paths in every mode.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "base": {
+        "$value": "{color.white}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}"
+      },
+      "raised": {
+        "$value": "{color.white}"
+      },
+      "sunken": {
+        "$value": "{color.neutral.100}"
+      },
+      "overlay": {
+        "$value": "{color.white}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "content": {
+      "primary": {
+        "$value": "{color.neutral.900}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.700}"
+      },
+      "tertiary": {
+        "$value": "{color.neutral.600}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      },
+      "on-accent": {
+        "$value": "{color.white}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.100}"
+      },
+      "default": {
+        "$value": "{color.neutral.200}"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}"
+      },
+      "focus": {
+        "$value": "{color.blue.600}"
+      }
+    },
+    "state": {
+      "hover": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0074,
+            255
+          ],
+          "alpha": 0.025
+        },
+        "$description": "Laid over any surface under the pointer or keyboard highlight. See-through, so it works on every layer."
+      },
+      "pressed": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0074,
+            255
+          ],
+          "alpha": 0.06
+        },
+        "$description": "Laid over any surface while pressed, and under the pointer on wide rows."
+      }
+    },
+    "accent": {
+      "base": {
+        "$value": "{color.blue.600}"
+      },
+      "hover": {
+        "$value": "{color.blue.700}"
+      },
+      "pressed": {
+        "$value": "{color.blue.800}"
+      },
+      "subtle": {
+        "$value": "{color.blue.50}"
+      },
+      "content": {
+        "$value": "{color.blue.700}"
+      }
+    },
+    "status": {
+      "success": {
+        "bg": {
+          "$value": "{color.green.100}"
+        },
+        "border": {
+          "$value": "{color.green.300}"
+        },
+        "content": {
+          "$value": "{color.green.800}"
+        },
+        "solid": {
+          "$value": "{color.green.700}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{color.amber.100}"
+        },
+        "border": {
+          "$value": "{color.amber.300}"
+        },
+        "content": {
+          "$value": "{color.amber.800}"
+        },
+        "solid": {
+          "$value": "{color.amber.500}"
+        }
+      },
+      "error": {
+        "bg": {
+          "$value": "{color.red.100}"
+        },
+        "border": {
+          "$value": "{color.red.300}"
+        },
+        "content": {
+          "$value": "{color.red.800}"
+        },
+        "solid": {
+          "$value": "{color.red.600}"
+        },
+        "solid-hover": {
+          "$value": "{color.red.700}"
+        },
+        "solid-pressed": {
+          "$value": "{color.red.800}"
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{color.blue.100}"
+        },
+        "border": {
+          "$value": "{color.blue.300}"
+        },
+        "content": {
+          "$value": "{color.blue.800}"
+        },
+        "solid": {
+          "$value": "{color.blue.600}"
+        }
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.blue.600}"
+      },
+      "2": {
+        "$value": "{color.teal.600}"
+      },
+      "3": {
+        "$value": "{color.orange.500}"
+      },
+      "4": {
+        "$value": "{color.violet.600}"
+      },
+      "5": {
+        "$value": "{color.green.600}"
+      },
+      "6": {
+        "$value": "{color.sand.600}"
+      }
+    },
+    "shadow": {
+      "ambient": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.16,
+            0.01,
+            255
+          ],
+          "alpha": 0.08
+        }
+      },
+      "key": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.16,
+            0.01,
+            255
+          ],
+          "alpha": 0.06
+        }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.16,
+            0.01,
+            255
+          ],
+          "alpha": 0.4
+        }
+      }
+    }
+  }
+}

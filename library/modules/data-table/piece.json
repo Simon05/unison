@@ -1,0 +1,8 @@
+{
+  "id": "data-table",
+  "name": "Data table",
+  "kind": "module",
+  "category": "data",
+  "summary": "Tables for every density, from a calm reading table to a dense keyboard grid with thousands of rows and an advanced table with views, filters and bulk actions.",
+  "tags": ["table", "grid", "dashboard", "finance"]
+}

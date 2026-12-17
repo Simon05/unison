@@ -1,0 +1,17 @@
+---
+// Highlighted source of one variant, fetched when someone opens "Code" on the piece page. Keeps the page itself light.
+import fs from 'node:fs';
+import path from 'node:path';
+import { Code } from 'astro:components';
+import { PIECES } from '../../../lib/library';
+export const partial = true;
+export function getStaticPaths() {
+  return PIECES.flatMap((piece) => piece.variants.map((variant) => ({ params: { piece: piece.id, variant: variant.id }, props: { variant } })));
+}
+const { variant } = Astro.props;
+const repoRoot = path.resolve(process.cwd(), '../..'); // builds run from apps/library
+const sources = variant.files.map((f) => ({ name: f, lang: f.endsWith('.css') ? 'css' : 'tsx', code: fs.readFileSync(path.join(repoRoot, variant.path, f), 'utf8') }));
+---
+{sources.map((s) => (
+  <section class="code-file"><h4>{s.name}</h4><Code code={s.code} lang={s.lang as any} themes={{ light: 'github-light', dark: 'github-dark' }} /></section>
+))}

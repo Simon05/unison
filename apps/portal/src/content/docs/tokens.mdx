@@ -1,0 +1,18 @@
+---
+title: Tokens
+description: Every colour, size, shadow and speed in Unison, with its name and value.
+tableOfContents: false
+---
+import KitPicker from '../../components/KitPicker.astro';
+import Tokens from '../../components/Tokens.astro';
+
+One name works everywhere. The token `color.surface.raised` is `--un-color-surface-raised` in CSS and `color/surface/raised` in Figma.
+
+<KitPicker />
+<Tokens />
+
+## Change one
+
+1. Edit the file in `tokens/core/`, or your kit in `kits/<id>/`.
+2. Run `pnpm tokens`. It builds the CSS, this page and the plugin's token list.
+3. Run `pnpm check`. It tests contrast in light and dark for every kit.

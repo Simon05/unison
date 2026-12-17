@@ -1,0 +1,15 @@
+---
+// Every Core component with a link to its stories. Read from the source folders, so it is never out of date.
+import { SITES } from '../lib/site';
+const files = import.meta.glob('../../../../packages/core/src/**/*.stories.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const rows = Object.values(files).map((src) => {
+  const title = src.match(/title:\s*["']([^"']+)["']/)?.[1] ?? '';
+  const [group, name = group] = title.split('/');
+  return { group, name, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-') };
+}).filter((r) => r.id).sort((a, b) => a.name.localeCompare(b.name));
+const groups = [...new Set(rows.map((r) => r.group))].sort();
+---
+{groups.map((g) => (
+  <h3>{g}</h3>
+  <ul>{rows.filter((r) => r.group === g).map((r) => <li><a href={`${SITES.storybook}/?path=/docs/${r.id}--docs`}>{r.name}</a></li>)}</ul>
+))}

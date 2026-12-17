@@ -1,0 +1,4 @@
+.sbl-workspace { color: var(--un-color-content-primary); font-weight: var(--un-font-weight-semibold); }
+.sbl-logo { display: inline-grid; place-items: center; flex-shrink: 0; inline-size: var(--un-space-6); block-size: var(--un-space-6); border-radius: var(--un-radius-sm); background: var(--un-color-accent-base); color: var(--un-color-content-on-accent); font-size: var(--un-font-size-xs); margin-inline: calc((var(--un-icon-size-md) - var(--un-space-6)) / 2); }
+.sbl-switch { display: grid; color: var(--un-color-content-tertiary); font-size: var(--un-icon-size-sm); }
+.sbl[data-collapsed] .sbl-switch { display: none; }

@@ -1,0 +1,66 @@
+.un-menu {
+  min-inline-size: max(var(--anchor-width), calc(var(--un-space-32) * 1.5));
+  max-block-size: var(--available-height);
+  overflow-y: auto;
+  padding: var(--un-space-1);
+}
+.un-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--un-space-2);
+  min-block-size: var(--un-control-height-md);
+  padding-inline: var(--un-space-2);
+  border-radius: var(--un-radius-sm);
+  color: var(--un-color-content-primary);
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+/* Highlight follows keyboard and pointer instantly: no animation on actions used hundreds of times a day. */
+@media (pointer: coarse) { .un-menu__item { min-block-size: var(--un-control-target-min); } }
+.un-menu__item[data-highlighted] { background-color: var(--un-color-state-hover); }
+.un-menu__item[data-disabled] { color: var(--un-color-content-disabled); }
+.un-menu__item[data-danger] { color: var(--un-color-status-error-content); }
+.un-menu__item[data-danger][data-highlighted] { background-color: var(--un-color-status-error-bg); }
+.un-menu__item[data-popup-open] { background-color: var(--un-color-state-hover); }
+
+.un-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--un-icon-size-sm);
+  color: var(--un-color-content-secondary);
+}
+.un-menu__item[data-danger] .un-menu__icon { color: inherit; }
+.un-menu__label { flex: 1; min-inline-size: 0; }
+.un-menu__shortcut {
+  margin-inline-start: var(--un-space-4);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-xs);
+  color: var(--un-color-content-tertiary);
+}
+.un-menu__indicator { display: inline-flex; }
+.un-menu__item--sub::after {
+  content: "";
+  inline-size: var(--un-space-2);
+  block-size: var(--un-space-2);
+  border-block-start: var(--un-border-width-strong) solid currentColor;
+  border-inline-end: var(--un-border-width-strong) solid currentColor;
+  transform: rotate(45deg);
+  color: var(--un-color-content-tertiary);
+}
+[dir="rtl"] .un-menu__item--sub::after { transform: rotate(-45deg); }
+.un-menu__group-label {
+  padding-block: var(--un-space-2) var(--un-space-1);
+  padding-inline: var(--un-space-2);
+  font-size: var(--un-font-size-xs);
+  font-weight: var(--un-font-weight-medium);
+  color: var(--un-color-content-tertiary);
+}
+.un-menu__separator {
+  block-size: 1px;
+  margin-block: var(--un-space-1);
+  margin-inline: calc(var(--un-space-1) * -1);
+  background-color: var(--un-color-border-subtle);
+}

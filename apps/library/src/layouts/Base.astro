@@ -1,0 +1,89 @@
+---
+import { Ico } from '../components/Ico';
+import '@unison/tokens/css';
+import { PRELOAD } from '../lib/fonts';
+import '../styles/library.css';
+import { PORTAL, STORYBOOK, BASE, at } from '../lib/library';
+interface Props { title?: string; description?: string }
+const { title, description = 'Ready-made pieces made with Unison.' } = Astro.props;
+const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, label: 'Storybook' }, { href: `${PORTAL}/using-with-ai/`, label: 'Use with AI' }];
+---
+<!doctype html>
+<html lang="en" dir="ltr" data-kit="core">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title ? `${title} · Unison Library` : 'Unison Library'}</title>
+  <link rel="icon" href={at("/favicon.svg")} type="image/svg+xml" />
+  {PRELOAD.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  {/* In the page itself, not the stylesheet: the browser checks this before the stylesheet has arrived. */}
+  <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script is:inline define:vars={{ BASE }}>
+    (() => {
+      const r = document.documentElement, t = localStorage.getItem('unison-theme');
+      if (t) r.dataset.theme = t;
+      // Settings in the address are applied by the page script: hold those controls back until then, so nothing flips.
+      if (location.search) { r.dataset.pending = ''; setTimeout(() => delete r.dataset.pending, 3000); }
+      // The picture someone opens grows into the live preview, and shrinks back when they return.
+      const name = (url, on) => {
+        const path = url && new URL(url).pathname.slice(BASE.length);
+        const tile = path && /^\/[a-z0-9-]+\/[a-z0-9-/]*$/.test(path) && document.querySelector(`.tile[href^="${BASE}${path}"] .shot`);
+        if (tile) tile.style.viewTransitionName = on ? 'stage' : '';
+        return tile;
+      };
+      // A browser may skip the transition (hidden tab, reduced motion): that is fine, not an error.
+      const quiet = (t) => { [t.ready, t.finished, t.updateCallbackDone].forEach((x) => x?.catch(() => {})); };
+      addEventListener('pageswap', (e) => { if (e.viewTransition) quiet(e.viewTransition), name(e.activation?.entry?.url, true); });
+      addEventListener('pagereveal', async (e) => {
+        if (!e.viewTransition) return;
+        quiet(e.viewTransition);
+        const from = window.navigation?.activation?.from?.url;
+        document.querySelectorAll('.shot').forEach((s) => (s.style.viewTransitionName = ''));
+        if (name(from, true)) { try { await e.viewTransition.finished; } catch {} name(from, false); }
+      });
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href={at("/")} aria-label="Unison Library, all pieces">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4v7.5a7.5 7.5 0 0 0 15 0V4"/><path d="M10 4v7.5a2 2 0 0 0 4 0V4"/></svg>
+      <span>Unison <span class="brand-2">Library</span></span>
+    </a>
+    <nav class="top-links" aria-label="Other Unison sites">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark" title="Light or dark">
+      <Ico name="sun" className="i-sun" />
+      <Ico name="moon" className="i-moon" />
+    </button>
+  </header>
+  <slot />
+  <footer class="foot"><nav aria-label="Unison">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav></footer>
+  <script>
+    const root = document.documentElement;
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      const frame = document.querySelector<HTMLIFrameElement>('.device iframe');
+      const flip = async () => {
+        root.dataset.theme = next;
+        localStorage.setItem('unison-theme', next);
+        // The preview changes with the page, so both land in the same cross-fade.
+        const applied = frame && new Promise<void>((done) => {
+          const on = (e: MessageEvent) => { if (e.data?.type === 'unison-preview-applied') { removeEventListener('message', on); done(); } };
+          addEventListener('message', on);
+          setTimeout(() => { removeEventListener('message', on); done(); }, 300);
+        });
+        document.dispatchEvent(new CustomEvent('unison-theme', { detail: next }));
+        await applied;
+      };
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { void flip(); return; }
+      root.dataset.themeSwap = '';
+      const t = document.startViewTransition(flip);
+      t.ready.catch(() => {});
+      t.finished.catch(() => {}).finally(() => delete root.dataset.themeSwap);
+    });
+  </script>
+</body>
+</html>

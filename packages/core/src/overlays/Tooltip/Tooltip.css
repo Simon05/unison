@@ -1,0 +1,16 @@
+.un-tooltip {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--un-space-32) * 2.5);
+  padding-block: var(--un-space-1);
+  padding-inline: var(--un-space-2);
+  border-radius: var(--un-radius-sm);
+  background-color: var(--un-color-surface-inverse);
+  color: var(--un-color-content-inverse);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-xs);
+  line-height: var(--un-font-line-height-snug);
+  box-shadow: var(--un-shadow-sm);
+}
+.un-tooltip.un-overlay-anim { transition-duration: var(--un-duration-fast); }
+.un-tooltip.un-overlay-anim[data-ending-style] { transition-duration: var(--un-duration-press); }
+.un-tooltip:lang(ar), [dir="rtl"] .un-tooltip { letter-spacing: 0; line-height: var(--un-font-line-height-arabic-snug); }

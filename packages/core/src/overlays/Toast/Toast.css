@@ -1,0 +1,84 @@
+.un-toast__viewport {
+  --_gap: var(--un-space-3);
+  position: fixed;
+  inset-block-end: var(--un-space-4);
+  inset-inline-end: var(--un-space-4);
+  inline-size: min(calc(var(--un-space-32) * 2.8), calc(100% - var(--un-space-8)));
+  z-index: var(--un-z-toast);
+  isolation: isolate;
+  outline: none;
+}
+
+.un-toast {
+  --_accent: var(--un-color-status-info-solid);
+  --_lift: calc(var(--toast-index) * var(--_gap) * -1);
+  --_shrink: calc(1 - var(--toast-index) * 0.05);
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  box-sizing: border-box;
+  padding-block: var(--un-space-3);
+  padding-inline: var(--un-space-4) var(--un-space-3);
+  border: 1px solid var(--un-color-border-subtle);
+  border-inline-start: var(--un-border-width-strong) solid var(--_accent);
+  border-radius: var(--un-radius-lg);
+  background-color: var(--un-color-surface-overlay);
+  color: var(--un-color-content-primary);
+  box-shadow: var(--un-shadow-md);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-sm);
+  user-select: none;
+  /* Newest on top inside the region's own stacking context. */
+  z-index: calc(var(--toast-index) * -1);
+  /* Collapsed stack: older toasts peek behind the newest. */
+  transform-origin: bottom center;
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) + var(--_lift))) scale(var(--_shrink));
+  transition-property: transform, opacity;
+  transition-duration: var(--un-duration-moderate);
+  transition-timing-function: var(--un-ease-out);
+}
+.un-toast[data-type="success"] { --_accent: var(--un-color-status-success-solid); }
+.un-toast[data-type="warning"] { --_accent: var(--un-color-status-warning-solid); }
+.un-toast[data-type="error"] { --_accent: var(--un-color-status-error-solid); }
+
+/* Hover or focus the region to expand the stack. */
+.un-toast[data-expanded] {
+  --_shrink: 1;
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-offset-y) * -1 - var(--toast-index) * var(--_gap) + var(--toast-swipe-movement-y)));
+}
+.un-toast[data-starting-style] { opacity: 0; transform: translateY(var(--un-enter-offset)) scale(var(--un-enter-scale)); }
+.un-toast[data-ending-style] { opacity: 0; transition-duration: var(--un-duration-base); }
+.un-toast[data-ending-style][data-swipe-direction="right"] { transform: translateX(calc(var(--toast-swipe-movement-x) + 100% * (1 - var(--un-motion-reduce)))); }
+.un-toast[data-ending-style][data-swipe-direction="left"] { transform: translateX(calc(var(--toast-swipe-movement-x) - 100% * (1 - var(--un-motion-reduce)))); }
+.un-toast[data-ending-style][data-swipe-direction="down"] { transform: translateY(calc(var(--toast-swipe-movement-y) + 100% * (1 - var(--un-motion-reduce)))); }
+.un-toast[data-limited] { opacity: 0; }
+.un-toast[data-swiping] { transition-duration: var(--un-duration-instant); }
+
+/* Invisible bridge so the stack stays expanded while the pointer crosses the gaps. */
+.un-toast::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 100%; block-size: calc(var(--_gap) + 1px); }
+
+.un-toast__content { display: flex; align-items: flex-start; gap: var(--un-space-3); transition: opacity var(--un-duration-base) var(--un-ease-out); }
+.un-toast:not([data-expanded]) .un-toast__content[data-behind] { opacity: 0; }
+.un-toast__text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--un-space-1); padding-block: var(--un-space-1); }
+.un-toast__title { margin: 0; font-size: inherit; font-weight: var(--un-font-weight-semibold); line-height: var(--un-font-line-height-snug); }
+.un-toast__description { margin: 0; color: var(--un-color-content-secondary); line-height: var(--un-font-line-height-normal); }
+.un-toast__action {
+  flex: none;
+  align-self: center;
+  block-size: var(--un-control-height-sm);
+  padding-inline: var(--un-space-3);
+  border: 1px solid var(--un-color-border-default);
+  border-radius: var(--un-radius-md);
+  background: var(--un-color-surface-raised);
+  color: var(--un-color-content-primary);
+  font: inherit;
+  font-weight: var(--un-font-weight-medium);
+  cursor: pointer;
+}
+.un-toast__action:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-width) var(--un-color-border-focus); }
+@media (hover: hover) and (pointer: fine) { .un-toast__action:hover { background-image: linear-gradient(var(--un-color-state-hover) 0 0); } }
+.un-toast:lang(ar), [dir="rtl"] .un-toast { letter-spacing: 0; }
+/* Reduced motion: keep the fades, drop the stack slide and shrink. */
+@media (prefers-reduced-motion: reduce) {
+  .un-toast { transition-property: opacity; }
+}

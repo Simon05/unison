@@ -1,0 +1,30 @@
+{
+  "id": "floating-inset",
+  "name": "Floating inset",
+  "order": 4,
+  "tagline": "Soft panels inside the page margin",
+  "summary": "The sidebar sits as a soft panel inside the page margin, with the content in a matching panel beside it. Collapses to icons.",
+  "whenToUse": "Calm internal tools, client prototypes and products that want a lighter, more crafted frame than an edge-to-edge sidebar.",
+  "whenNotToUse": "Dense data tools where every pixel of width counts (use Labelled sections or Icon rail).",
+  "goodFor": ["client-facing", "admin"],
+  "density": "comfortable",
+  "tags": ["inset", "panel", "calm"],
+  "motion": [
+    "Collapse and expand: width in duration.layout, ease.out; labels fade in duration.exit",
+    "Project dots and labels never move vertically, so collapsing feels steady",
+    "Hover on a row: background in duration.fast"
+  ],
+  "accessibility": [
+    "nav landmark with aria-current on the page",
+    "Collapse button has a name and aria-expanded; collapsed rows keep their names as aria-label and a tooltip",
+    "The usage meter has role=meter and a visible text value"
+  ],
+  "responsive": "Below 640px, put it in a drawer behind a menu button, always expanded, and let the page use the full width.",
+  "options": [
+    { "id": "collapsed", "label": "Collapsed", "values": ["no", "yes"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

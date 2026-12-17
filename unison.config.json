@@ -1,0 +1,10 @@
+{
+  "$comment": "The one place for names and addresses. Change it, run pnpm tokens, commit. Nothing else holds an address.",
+  "owner": "<owner>",
+  "repo": "unison",
+  "sites": {
+    "portal": "http://localhost:4321",
+    "storybook": "http://localhost:6006",
+    "library": "http://localhost:4330"
+  }
+}

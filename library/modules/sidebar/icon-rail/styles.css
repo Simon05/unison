@@ -1,0 +1,89 @@
+/* Icon rail with flyout. Local tokens point to Unison tokens.
+   The panel floats over the page on hover; pinned, it takes its own column so nothing is covered. */
+.rail-wrap {
+  --rail-width: calc(var(--un-space-16) + var(--un-space-2));
+  --rail-panel-width: calc(var(--un-space-16) * 3.5);
+  --rail-btn: var(--un-control-target-min);
+  --rail-hover: color-mix(in oklab, var(--un-color-content-primary) 5%, transparent);
+  --rail-on: color-mix(in oklab, var(--un-color-content-primary) 9%, transparent);
+  inline-size: var(--rail-width);
+  position: sticky; inset-block-start: 0; z-index: var(--un-z-sticky);
+  display: flex; block-size: 100dvh; flex-shrink: 0;
+}
+.rail {
+  flex: none;
+  display: flex; flex-direction: column; align-items: center; gap: var(--un-space-4);
+  inline-size: var(--rail-width); padding-block: var(--un-space-4);
+  background: var(--un-color-surface-base);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+}
+.rail-items { position: relative; display: grid; gap: var(--un-space-2); flex: 1; align-content: start; }
+.rail-footer { display: grid; gap: var(--un-space-2); }
+.rail-mark {
+  position: absolute; inset-inline-start: calc((var(--rail-width) - var(--rail-btn)) / -2); inset-block-start: 0;
+  inline-size: var(--un-space-1); border-radius: var(--un-radius-full);
+  background: var(--un-color-accent-base);
+}
+.rail-btn {
+  position: relative; display: grid; place-items: center; padding: 0;
+  inline-size: var(--rail-btn); block-size: var(--rail-btn);
+  border: 0; border-radius: var(--un-radius-md);
+  background: transparent; color: var(--un-color-content-secondary);
+  font-size: var(--un-icon-size-md); cursor: pointer;
+}
+.rail-btn svg { inline-size: var(--un-icon-size-md); block-size: var(--un-icon-size-md); }
+.rail-btn[data-current] { color: var(--un-color-content-primary); background: var(--rail-on); }
+.rail-btn[data-open] { color: var(--un-color-content-primary); }
+.rail-btn:focus-visible, .rail-page:focus-visible, .rail-pin:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: var(--un-focus-ring-offset); }
+.rail-btn:active, .rail-page:active { scale: var(--un-press-scale); }
+.rail-tip {
+  position: absolute; inset-inline-start: calc(100% + var(--un-space-3));
+  padding: var(--un-space-1) var(--un-space-2); border-radius: var(--un-radius-sm);
+  background: var(--un-color-surface-inverse); color: var(--un-color-content-inverse);
+  font-size: var(--un-font-size-xs); white-space: nowrap; opacity: 0; pointer-events: none;
+}
+.rail-btn:focus-visible:not([data-open]) .rail-tip { opacity: 1; }
+
+.rail-panel {
+  position: absolute; inset-block: 0; inset-inline-start: var(--rail-width);
+  inline-size: var(--rail-panel-width);
+  background: var(--un-color-surface-overlay);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  box-shadow: var(--un-shadow-lg);
+  z-index: -1; opacity: 0; translate: calc(var(--un-enter-offset) * -1) 0; visibility: hidden;
+}
+:dir(rtl) .rail-panel { translate: var(--un-enter-offset) 0; }
+.rail-panel[data-open] { opacity: 1; translate: 0 0; visibility: visible; }
+.rail-wrap[data-pinned] .rail-panel { box-shadow: none; background: var(--un-color-surface-base); }
+@media (min-width: 641px) { .rail-wrap[data-pinned] { inline-size: calc(var(--rail-width) + var(--rail-panel-width)); } }
+.rail-panel-inner { padding: var(--un-space-4) var(--un-space-3); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-3); }
+.rail-panel-head { display: flex; align-items: center; justify-content: space-between; padding-inline-start: var(--un-space-2); }
+.rail-panel h2 { margin: 0; font-size: var(--un-font-size-md); font-weight: var(--un-font-weight-semibold); color: var(--un-color-content-primary); }
+.rail-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-0); }
+.rail-pin { display: grid; place-items: center; padding: 0; inline-size: var(--un-control-height-sm); block-size: var(--un-control-height-sm); border: 0; border-radius: var(--un-radius-sm); background: transparent; color: var(--un-color-content-tertiary); cursor: pointer; }
+.rail-pin svg, .rail-panel svg { inline-size: var(--un-icon-size-sm); block-size: var(--un-icon-size-sm); }
+.rail-page {
+  display: flex; align-items: center; gap: var(--un-space-2); inline-size: 100%;
+  min-block-size: var(--un-control-height-md); padding-inline: var(--un-space-2);
+  border: 0; border-radius: var(--un-radius-md); background: transparent;
+  color: var(--un-color-content-secondary); font: inherit; font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); text-align: start; cursor: pointer;
+}
+.rail-page[aria-current='page'] { background: var(--rail-on); color: var(--un-color-content-primary); }
+.rail-page-label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-badge { font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; color: var(--un-color-content-tertiary); }
+
+@media (hover: hover) and (pointer: fine) {
+  .rail-btn:hover { color: var(--un-color-content-primary); background: var(--rail-hover); }
+  .rail-btn[data-current]:hover { background: var(--rail-on); }
+  .rail-page:not([aria-current='page']):hover { background: var(--rail-hover); color: var(--un-color-content-primary); }
+  .rail-pin:hover { background: var(--rail-hover); color: var(--un-color-content-primary); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail-wrap { transition: inline-size var(--un-duration-layout) var(--un-ease-out); }
+  .rail-mark[data-ready] { transition: transform var(--un-duration-slow) var(--un-ease-drawer), block-size var(--un-duration-slow) var(--un-ease-drawer); }
+  .rail-btn, .rail-page { transition: background-color var(--un-duration-fast) var(--un-ease-out), color var(--un-duration-fast) var(--un-ease-out), scale var(--un-duration-press) var(--un-ease-out); }
+  .rail-panel { transition: opacity var(--un-duration-exit) var(--un-ease-out), translate var(--un-duration-exit) var(--un-ease-out), visibility 0s linear var(--un-duration-exit); }
+  .rail-panel[data-open] { transition: opacity var(--un-duration-moderate) var(--un-ease-out), translate var(--un-duration-moderate) var(--un-ease-out), visibility 0s; }
+  .rail-panel-inner { animation: rail-swap var(--un-duration-moderate) var(--un-ease-out); }
+}
+@keyframes rail-swap { from { opacity: 0; } }

@@ -1,0 +1,75 @@
+/* Floating inset sidebar. Local tokens point to Unison tokens. */
+.inset {
+  --inset-width: calc(var(--un-space-16) * 3.75);
+  --inset-width-collapsed: calc(var(--un-space-16) + var(--un-space-2));
+  --inset-gap: var(--un-space-3);
+  --inset-hover: color-mix(in oklab, var(--un-color-content-primary) 5%, transparent);
+  --inset-on: color-mix(in oklab, var(--un-color-content-primary) 9%, transparent);
+  position: sticky; inset-block-start: var(--inset-gap); flex-shrink: 0;
+  display: flex; flex-direction: column; gap: var(--un-space-4);
+  inline-size: var(--inset-width); block-size: calc(100dvh - var(--inset-gap) * 2);
+  margin: var(--inset-gap); margin-inline-end: var(--un-space-0);
+  padding: var(--un-space-3);
+  border-radius: var(--un-radius-xl);
+  background: var(--un-color-surface-raised);
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  box-shadow: var(--un-shadow-sm);
+}
+.inset[data-collapsed] { inline-size: var(--inset-width-collapsed); }
+.inset-top { display: flex; align-items: center; gap: var(--un-space-2); min-block-size: var(--un-control-height-md); }
+/* Collapsed, the button takes the place of the header, so no row moves up or down. */
+.inset[data-collapsed] .inset-top > :not(.inset-collapse) { display: none; }
+.inset-collapse {
+  display: grid; place-items: center; padding: 0; margin-inline-start: auto; flex-shrink: 0;
+  inline-size: var(--un-control-height-md); block-size: var(--un-control-height-md);
+  border: 0; border-radius: var(--un-radius-md); background: transparent; color: var(--un-color-content-tertiary); cursor: pointer;
+}
+.inset[data-collapsed] .inset-collapse { margin-inline: auto; }
+.inset-collapse svg, .inset-icon svg { inline-size: var(--un-icon-size-md); block-size: var(--un-icon-size-md); }
+.inset-nav { flex: 1; overflow-y: auto; overflow-x: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--un-space-5); }
+.inset-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-0); }
+.inset-group-label { margin: 0 0 var(--un-space-1); padding-inline: var(--un-space-3); color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium); white-space: nowrap; overflow: hidden; }
+.inset[data-collapsed] .inset-group-label { opacity: 0; }
+.inset-item {
+  position: relative; display: flex; align-items: center; gap: var(--un-space-3);
+  inline-size: 100%; min-block-size: var(--un-control-target-min);
+  padding-inline: calc((var(--inset-width-collapsed) - var(--un-space-6) - var(--un-border-width-default) * 2 - var(--un-icon-size-md)) / 2);
+  border: 0; border-radius: var(--un-radius-lg); background: transparent;
+  color: var(--un-color-content-secondary); font: inherit; font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); text-align: start; cursor: pointer;
+}
+.inset-item[aria-current='page'] { background: var(--inset-on); color: var(--un-color-content-primary); }
+.inset-item:focus-visible, .inset-collapse:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: calc(var(--un-focus-ring-offset) * -1); }
+.inset-icon { display: grid; place-items: center; flex-shrink: 0; inline-size: var(--un-icon-size-md); block-size: var(--un-icon-size-md); font-size: var(--un-icon-size-md); }
+.inset-dot { inline-size: var(--un-space-2); block-size: var(--un-space-2); border-radius: var(--un-radius-full); }
+.inset-label { flex: 1; min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inset-badge { color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
+.inset[data-collapsed] .inset-label, .inset[data-collapsed] .inset-badge { opacity: 0; }
+.inset-tip {
+  position: absolute; inset-inline-start: calc(100% + var(--un-space-2)); translate: 0 -50%;
+  padding: var(--un-space-1) var(--un-space-2); border-radius: var(--un-radius-sm);
+  background: var(--un-color-surface-inverse); color: var(--un-color-content-inverse);
+  font-size: var(--un-font-size-xs); white-space: nowrap; pointer-events: none; z-index: var(--un-z-tooltip);
+}
+.inset-aside { padding: var(--un-space-3); border-radius: var(--un-radius-lg); background: var(--inset-hover); }
+.inset[data-collapsed] .inset-aside { display: none; }
+.inset-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-1); }
+
+/* The page panel next to it. */
+.inset-content {
+  flex: 1; min-inline-size: 0; margin: var(--un-space-3);
+  border-radius: var(--un-radius-xl);
+  background: var(--un-color-surface-raised);
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inset-item:not([aria-current='page']):hover { background: var(--inset-hover); color: var(--un-color-content-primary); }
+  .inset-collapse:hover { background: var(--inset-hover); color: var(--un-color-content-primary); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inset { transition: inline-size var(--un-duration-layout) var(--un-ease-out); }
+  .inset-label, .inset-badge, .inset-group-label { transition: opacity var(--un-duration-exit) var(--un-ease-out); }
+  .inset-item, .inset-collapse { transition: background-color var(--un-duration-fast) var(--un-ease-out), color var(--un-duration-fast) var(--un-ease-out); }
+  .inset-tip { animation: inset-tip var(--un-duration-fast) var(--un-ease-out); }
+}
+@keyframes inset-tip { from { opacity: 0; } }

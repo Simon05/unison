@@ -1,0 +1,41 @@
+{
+  "id": "labelled-sections",
+  "name": "Labelled sections",
+  "order": 1,
+  "tagline": "Named groups that fold",
+  "summary": "A full-width list with labelled groups that fold, one sliding highlight for the current page, and a collapse to icons.",
+  "whenToUse": "Portals, docs, settings and internal tools with up to about 25 pages, where people read labels more than they scan icons.",
+  "whenNotToUse": "Apps with many areas that each have their own lists (use Two-level) or canvas tools that need the width (use Icon rail).",
+  "goodFor": ["docs", "admin"],
+  "density": "comfortable",
+  "tags": [
+    "collapsible",
+    "sections",
+    "portal"
+  ],
+  "motion": [
+    "Highlight slides between items: duration.slow, ease.drawer",
+    "Section folds: duration.open to open, duration.close to close, ease.drawer",
+    "Collapse to icons: duration.layout, ease.out; labels fade with duration.exit"
+  ],
+  "accessibility": [
+    "nav landmark with a label; current page has aria-current=page",
+    "Section headers are buttons with aria-expanded; folded content is inert",
+    "Collapsed mode keeps every name as an aria-label and shows a tooltip on hover and focus"
+  ],
+  "responsive": "Below 640px, put it in a drawer behind a menu button, always expanded. Pass no onCollapsedChange there and the collapse button goes away.",
+  "options": [
+    {
+      "id": "collapsed",
+      "label": "Collapsed",
+      "values": [
+        "no",
+        "yes"
+      ]
+    }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

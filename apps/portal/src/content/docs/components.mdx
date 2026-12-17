@@ -1,0 +1,26 @@
+---
+title: Components
+description: The React components in Unison Core, live, with links to every state in Storybook.
+---
+import ComponentList from '../../components/ComponentList.astro';
+import KitPicker from '../../components/KitPicker.astro';
+import Live from '../../components/Live';
+import Out from '../../components/Out.astro';
+
+<KitPicker />
+<div class="demo not-content"><Live client:load /></div>
+
+```tsx
+import { Button, Input } from '@unison/core';
+
+<Input label="Full name" hint="As on your passport" />
+<Button variant="secondary">Cancel</Button>
+```
+
+Each one handles the keyboard, focus, dark mode, right-to-left and reduced motion by itself. The hard parts come from [Base UI](https://base-ui.com).
+
+## All components
+
+Every link opens <Out site="storybook">Storybook</Out>, where you can try all states.
+
+<ComponentList />

@@ -1,0 +1,134 @@
+/* See-through hover and pressed tints lie over the button's own fill, so they read on every surface. Registered so they can fade. */
+@property --un-button-tint { syntax: "<color>"; inherits: false; initial-value: transparent; }
+
+.un-button {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  --_fg: var(--un-color-content-primary);
+  --_border: transparent;
+  --_h: var(--un-control-height-md);
+  --_px: var(--un-space-4);
+  --_touch: calc(var(--un-space-10) + var(--un-space-1));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--un-space-2);
+  box-sizing: border-box;
+  block-size: var(--_h);
+  min-inline-size: var(--_h);
+  padding-inline: var(--_px);
+  border: 1px solid var(--_border);
+  border-radius: var(--un-radius-md);
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--un-button-tint) 0 0);
+  color: var(--_fg);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-md);
+  font-weight: var(--un-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, background-color, --un-button-tint, color, box-shadow;
+  transition-duration: var(--un-duration-press);
+  transition-timing-function: var(--un-ease-out);
+}
+
+/* Touch targets: extend hit area to 44px without growing the visual box. */
+.un-button::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--_h) - var(--_touch)) / 2);
+}
+@media (pointer: fine) { .un-button::before { content: none; } }
+
+.un-button[data-size="sm"] { --_h: var(--un-control-height-sm); --_px: var(--un-space-3); font-size: var(--un-font-size-sm); }
+.un-button[data-size="lg"] { --_h: var(--un-control-height-lg); --_px: var(--un-space-5); font-size: var(--un-font-size-lg); }
+
+.un-button[data-variant="primary"] {
+  --_bg: var(--un-color-accent-base);
+  --_bg-hover: var(--un-color-accent-hover);
+  --_bg-active: var(--un-color-accent-pressed);
+  --_fg: var(--un-color-content-on-accent);
+}
+.un-button[data-variant="secondary"] {
+  --_bg: var(--un-color-surface-raised);
+  --_bg-hover: var(--_bg);
+  --_bg-active: var(--_bg);
+  --_tint-hover: var(--un-color-state-hover);
+  --_tint-active: var(--un-color-state-pressed);
+  --_border: var(--un-color-border-default);
+}
+.un-button[data-variant="ghost"] {
+  --_tint-hover: var(--un-color-state-hover);
+  --_tint-active: var(--un-color-state-pressed);
+  --_fg: var(--un-color-content-secondary);
+}
+.un-button[data-variant="danger"] {
+  --_bg: var(--un-color-status-error-solid);
+  --_bg-hover: var(--un-color-status-error-solid-hover);
+  --_bg-active: var(--un-color-status-error-solid-pressed);
+  --_fg: var(--un-color-content-on-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .un-button:hover:not([data-disabled]):not([data-loading]) { background-color: var(--_bg-hover); --un-button-tint: var(--_tint-hover, transparent); }
+  .un-button[data-variant="ghost"]:hover:not([data-disabled]):not([data-loading]) { color: var(--un-color-content-primary); }
+}
+.un-button[data-loading] { --_bg-hover: var(--_bg); }
+@media (prefers-reduced-motion: reduce) { .un-button { transition-duration: var(--un-duration-instant); } }
+
+.un-button:active:not([data-disabled]):not([data-loading]) {
+  transform: scale(var(--un-press-scale));
+  background-color: var(--_bg-active);
+  --un-button-tint: var(--_tint-active, transparent);
+}
+
+.un-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus);
+}
+
+.un-button[data-disabled] {
+  cursor: not-allowed;
+  --_bg: var(--un-color-surface-subtle);
+  --_fg: var(--un-color-content-disabled);
+  --_border: var(--un-color-border-subtle);
+}
+.un-button[data-disabled][data-variant="ghost"] { --_bg: transparent; --_border: transparent; }
+
+.un-button[data-loading] { cursor: progress; }
+.un-button[data-loading] .un-button__label,
+.un-button[data-loading] .un-button__icon { visibility: hidden; }
+
+.un-button__label { display: inline-block; }
+.un-button__icon { display: inline-flex; align-items: center; }
+
+.un-button__spinner {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: var(--un-icon-size-sm);
+  block-size: var(--un-icon-size-sm);
+  margin-inline-start: calc(var(--un-icon-size-sm) / -2);
+  margin-block-start: calc(var(--un-icon-size-sm) / -2);
+  box-sizing: border-box;
+  border: var(--un-focus-ring-width) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--un-radius-full);
+  animation: un-button-spin calc(var(--un-duration-slower) * 1.6) var(--un-ease-linear) infinite;
+}
+@keyframes un-button-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .un-button__spinner { animation-duration: calc(var(--un-duration-slower) * 3.2); }
+}
+
+/* Arabic: no letter-spacing, taller line for diacritics, no clipping of long labels */
+.un-button:lang(ar), [dir="rtl"] .un-button { letter-spacing: 0; line-height: 1.2; }

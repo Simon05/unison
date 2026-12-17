@@ -1,0 +1,29 @@
+{
+  "id": "dense-grid",
+  "name": "Dense grid",
+  "order": 3,
+  "tagline": "Thousands of rows, driven by keyboard",
+  "summary": "A keyboard grid for thousands of rows: only visible rows render, header and first column stay put, arrows move cell by cell.",
+  "whenToUse": "Finance, ops and analytics data that people work through for hours: ledgers, logs, inventories, exports.",
+  "whenNotToUse": "Short lists or reading views; the grid's density and keyboard model are overkill there.",
+  "goodFor": ["data-work"],
+  "density": "dense",
+  "tags": ["virtual", "keyboard", "finance", "sticky column"],
+  "motion": [
+    "No motion on scroll or keyboard moves: this is used hundreds of times a day",
+    "Only the focused cell ring and hover background change, in duration.instant"
+  ],
+  "accessibility": [
+    "role=grid with aria-rowcount and aria-rowindex, so screen readers know the full size while only visible rows render",
+    "One cell is in the tab order; arrows, Home, End, Page Up and Page Down move focus, Ctrl+Home and Ctrl+End jump to the corners",
+    "Negative numbers show a minus sign and colour, not colour alone"
+  ],
+  "responsive": "Scrolls both ways inside its frame at any width; the reference column stays visible.",
+  "options": [
+    { "id": "rows", "label": "Rows", "values": ["200", "2000", "20000"], "default": "2000" }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

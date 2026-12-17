@@ -1,0 +1,30 @@
+{
+  "id": "command-first",
+  "name": "Command first",
+  "order": 5,
+  "tagline": "Search first, a shortcut for every page",
+  "summary": "Search sits at the top and filters every page as you type. Recent items come next, then a short list of main pages.",
+  "whenToUse": "Power-user tools with many pages and keyboard-heavy people: admin consoles, ops tools, internal back offices.",
+  "whenNotToUse": "Simple tools with fewer than 8 pages, or audiences who rarely type to navigate.",
+  "goodFor": ["admin", "data-work"],
+  "density": "compact",
+  "tags": ["search", "keyboard", "recent", "power users"],
+  "motion": [
+    "Results replace the lists instantly while typing (typing never animates)",
+    "The highlighted result moves without animation; only hover and press feedback ease in duration.fast",
+    "Clearing the search brings the lists back with a duration.moderate fade"
+  ],
+  "accessibility": [
+    "Search is a combobox with a listbox of results, aria-activedescendant follows the arrow keys",
+    "Press / anywhere to focus search, or a shortcut such as G then O to open a page; Escape clears it; Enter opens the highlighted page",
+    "Matched text is marked with <mark>, not colour alone"
+  ],
+  "responsive": "Below 640px, put it in a drawer behind a menu button; search takes focus when it opens.",
+  "options": [
+    { "id": "query", "label": "Search", "values": ["empty", "typed"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

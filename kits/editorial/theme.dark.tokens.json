@@ -1,0 +1,36 @@
+{
+  "$description": "Kit: Editorial, dark theme. The same warm accent on the Core dark layers.",
+  "color": {
+    "$type": "color",
+    "border": {
+      "focus": {
+        "$value": "{color.orange.400}"
+      }
+    },
+    "accent": {
+      "base": {
+        "$value": "{color.orange.600}"
+      },
+      "hover": {
+        "$value": "{color.orange.700}"
+      },
+      "pressed": {
+        "$value": "{color.orange.800}"
+      },
+      "subtle": {
+        "$value": "{color.orange.950}"
+      },
+      "content": {
+        "$value": "{color.orange.300}"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.orange.400}"
+      },
+      "3": {
+        "$value": "{color.blue.400}"
+      }
+    }
+  }
+}

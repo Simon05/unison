@@ -1,0 +1,32 @@
+---
+title: Arabic and RTL
+description: Every Unison component works right to left, with Arabic type.
+---
+import Live from '../../components/Live';
+
+The same components, in Arabic:
+
+<div class="demo not-content"><Live client:load lang="ar" /></div>
+
+## Turn it on
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+`dir` turns the layout around. `lang` brings in IBM Plex Sans Arabic and taller lines. Wrap the app in `DirectionProvider`, so arrow keys follow the reading direction:
+
+```tsx
+import { DirectionProvider } from '@unison/core';
+
+<DirectionProvider direction="rtl"><App /></DirectionProvider>
+```
+
+## Rules
+
+- Write `margin-inline-start`, never `margin-left`. Write `text-align: start`, never `left`. The check finds these.
+- Flip icons that point somewhere, such as arrows and "back". Do not flip logos, clocks or play buttons.
+- No letter spacing in Arabic. It breaks the joins between letters.
+- Keep phone numbers, code and English names left to right inside Arabic text. Wrap them in `<bdi>`.
+- Write Arabic for Arabic readers. Word for word translations read badly and are often too long.
+- Test with long names.

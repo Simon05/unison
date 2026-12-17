@@ -1,0 +1,36 @@
+{
+  "$description": "Kit: Studio, light theme. A quiet teal accent.",
+  "color": {
+    "$type": "color",
+    "accent": {
+      "base": {
+        "$value": "{color.teal.600}"
+      },
+      "hover": {
+        "$value": "{color.teal.700}"
+      },
+      "pressed": {
+        "$value": "{color.teal.800}"
+      },
+      "subtle": {
+        "$value": "{color.teal.50}"
+      },
+      "content": {
+        "$value": "{color.teal.700}"
+      }
+    },
+    "border": {
+      "focus": {
+        "$value": "{color.teal.600}"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.teal.600}"
+      },
+      "2": {
+        "$value": "{color.blue.600}"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+*, *::before, *::after { box-sizing: border-box; }
+/* scrollbar-width does not inherit, so it goes on everything. Tables keep room for it, so a state change never shifts them. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--un-color-content-primary) 22%, transparent) transparent; }
+html:has(.demo-center) { scrollbar-gutter: stable both-edges; }
+html { color-scheme: light dark; background: var(--un-color-surface-subtle); }
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; background: var(--un-color-surface-base); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { background: var(--un-color-surface-base); } }
+html, body { margin: 0; }
+body {
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-md);
+  line-height: var(--un-font-line-height-normal);
+  color: var(--un-color-content-primary);
+  -webkit-font-smoothing: antialiased;
+}
+:lang(ar) body { font-family: var(--un-font-family-arabic); line-height: var(--un-font-line-height-arabic-normal); }
+button, input, select, textarea { font: inherit; color: inherit; }
+.preview-missing { margin: 0; padding: var(--un-space-8); color: var(--un-color-content-secondary); }
+
+/* First paint of a demo, and the cross-fade between two variants. */
+@media (prefers-reduced-motion: no-preference) {
+  .preview-root { animation: preview-in var(--un-duration-base) var(--un-ease-out); }
+}
+@keyframes preview-in { from { opacity: 0; } }
+::view-transition { pointer-events: none; }
+/* Short on purpose: two layouts on top of each other read as a smear if the fade lingers. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--un-duration-fast); animation-timing-function: var(--un-ease-out); }

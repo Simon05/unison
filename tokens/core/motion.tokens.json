@@ -1,0 +1,48 @@
+{
+  "$description": "Motion foundations shared by every kit. Sources and credits: THIRD-PARTY-NOTICES.md.",
+  "duration": {
+    "$type": "duration",
+    "instant":     { "$value": { "value": 0, "unit": "ms" }, "$description": "Keyboard actions and anything used hundreds of times a day." },
+    "press":       { "$value": { "value": 120, "unit": "ms" }, "$description": "Press feedback." },
+    "exit":        { "$value": { "value": 120, "unit": "ms" }, "$description": "Outgoing content in a tab or panel swap. Gone before the new content rises." },
+    "fast":        { "$value": { "value": 150, "unit": "ms" }, "$description": "Tooltips, small popovers." },
+    "base":        { "$value": { "value": 200, "unit": "ms" }, "$description": "Dropdowns, selects, all exits." },
+    "moderate":    { "$value": { "value": 250, "unit": "ms" }, "$description": "Default enter." },
+    "layout":      { "$value": { "value": 280, "unit": "ms" }, "$description": "Layout reflow (FLIP) and a new panel entering." },
+    "close":       { "$value": { "value": 320, "unit": "ms" }, "$description": "Accordion and expanded-card close. About 0.7x of open." },
+    "slow":        { "$value": { "value": 350, "unit": "ms" }, "$description": "Dialogs, sliding selection indicators." },
+    "open":        { "$value": { "value": 440, "unit": "ms" }, "$description": "Accordion open and card-to-dialog expand. Scale by the square root of the distance for short moves." },
+    "slower":      { "$value": { "value": 500, "unit": "ms" }, "$description": "Drawers, sheets, page changes, hover lift on cards." },
+    "depth":       { "$value": { "value": 700, "unit": "ms" }, "$description": "Shadow and background trailing a movement, so the light catches up after the object." },
+    "stagger":     { "$value": { "value": 40, "unit": "ms" }, "$description": "Delay between list items." },
+    "stagger-max": { "$value": { "value": 280, "unit": "ms" }, "$description": "Cap on the total stagger delay. Items after the cap share the last delay." }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out":        { "$value": [0.23, 1, 0.32, 1], "$description": "Default for enter and exit." },
+    "in-out":     { "$value": [0.77, 0, 0.175, 1], "$description": "Moving something already on screen." },
+    "drawer":     { "$value": [0.32, 0.72, 0, 1], "$description": "Sheets, drawers, accordions and sliding selection indicators: decisive start, very soft stop." },
+    "travel":     { "$value": [0.25, 0.8, 0.25, 1], "$description": "Shared-element moves: a card growing into a dialog and flying back." },
+    "standard":   { "$value": [0.2, 0, 0, 1], "$description": "Expanding layouts." },
+    "emphasized": { "$value": [0.05, 0.7, 0.1, 1], "$description": "Hero and page enters (marketing)." },
+    "linear":     { "$value": [0, 0, 1, 1], "$description": "Progress, spinners and skeleton shimmer only." }
+  },
+  "spring": {
+    "$type": "string",
+    "$description": "Presets for the motion library (motion/react). JSON strings so every platform can read them.",
+    "snappy":  { "$value": "{\"type\":\"spring\",\"visualDuration\":0.25,\"bounce\":0}", "$description": "Toggles, tabs, layout shifts." },
+    "default": { "$value": "{\"type\":\"spring\",\"visualDuration\":0.35,\"bounce\":0.1}", "$description": "Popovers, cards." },
+    "gentle":  { "$value": "{\"type\":\"spring\",\"duration\":0.5,\"bounce\":0.2}", "$description": "Drag release, sheets." },
+    "follow":  { "$value": "{\"type\":\"spring\",\"stiffness\":220,\"damping\":30}", "$description": "Pointer-driven motion (drag, cursor followers). Critically damped, no overshoot." }
+  },
+  "press": {
+    "scale": { "$type": "number", "$value": 0.97, "$description": "Scale on :active." }
+  },
+  "hover": {
+    "lift": { "$type": "dimension", "$value": { "value": 3, "unit": "px" }, "$description": "Lift on hover for clickable cards, pointer devices only. Buttons use press.scale instead." }
+  },
+  "enter": {
+    "scale": { "$type": "number", "$value": 0.95, "$description": "Start scale for popovers and dialogs. Never 0." },
+    "offset": { "$type": "dimension", "$value": { "value": 8, "unit": "px" }, "$description": "Start offset for slide-in enters." }
+  }
+}

@@ -1,0 +1,35 @@
+---
+title: FAQ
+description: Short answers to common questions.
+---
+### Can I use it for paid work?
+
+Yes. The code is under the MIT licence. The fonts are under the SIL Open Font License. `THIRD-PARTY-NOTICES.md` lists everything.
+
+### Do I have to rename it?
+
+No. If you want your own name, `docs/make-it-yours.md` lists every place.
+
+### Is it on npm?
+
+No. The packages live in your repo and your apps use them from there. You can publish them under your own scope later.
+
+### Can I use it without React?
+
+The tokens work anywhere that reads CSS. The components need React 19.
+
+### Does it use Tailwind?
+
+No. It is plain CSS with variables. You can use Tailwind next to it and point its theme at the same variables.
+
+### How is it different from shadcn/ui?
+
+Core components stay in a package and look different through tokens, so a fix reaches every app. Library pieces are copied into your app, as in shadcn/ui.
+
+### Is there a Figma file?
+
+Not yet. There is an optional script that writes the colours to a Figma file of yours. See `docs/figma.md`.
+
+### Why is the check so strict?
+
+A design system dies one exception at a time. A script is easier to argue with than a person.

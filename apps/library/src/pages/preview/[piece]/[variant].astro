@@ -1,0 +1,39 @@
+---
+// The page inside the preview frame: only the piece, nothing of the gallery.
+import '@unison/tokens/css';
+import '../../../styles/preview.css';
+import { PRELOAD } from '../../../lib/fonts';
+import PreviewHost from '../../../components/PreviewHost';
+import { PIECES, demoPath, defaultsOf } from '../../../lib/library';
+
+export function getStaticPaths() {
+  return PIECES.flatMap((piece) => piece.variants.map((variant) => ({ params: { piece: piece.id, variant: variant.id }, props: { piece, variant } })));
+}
+const { piece, variant } = Astro.props;
+---
+<!doctype html>
+<html lang="en" dir="ltr" data-kit="core">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{piece.name} · {variant.name}</title>
+  {PRELOAD.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  <script is:inline>
+    // Settings before first paint. Inside the gallery the frame reads them from the page around it, so it loads once.
+    (() => {
+      const r = document.documentElement, q = new URLSearchParams(location.search);
+      let outer = new URLSearchParams();
+      try { if (parent !== window && q.get('frame') !== 'still') { outer = new URLSearchParams(parent.location.search); if (q.get('frame') === 'live') r.setAttribute('data-live', ''); } } catch {}
+      const get = (k) => q.get(k) ?? outer.get(k);
+      const theme = get('theme') || localStorage.getItem('unison-theme');
+      if (theme) r.dataset.theme = theme;
+      if (get('dir') === 'rtl') { r.dir = 'rtl'; r.lang = 'ar'; }
+      window.__preview = Object.fromEntries([...(q.get('frame') === 'live' ? outer : []), ...q].filter(([k]) => k.startsWith('o.')).map(([k, v]) => [k.slice(2), v]));
+    })();
+  </script>
+</head>
+<body>
+  <PreviewHost client:only="react" path={demoPath(piece, variant)} defaults={defaultsOf(variant)} siblings={piece.variants.map((v) => demoPath(piece, v))} />
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+// Puts another kit on the whole page, the way an app does it: one attribute on <html>.
+import resolver from '../../../../tokens/resolver.json';
+const kits = Object.keys(resolver.modifiers.kit.contexts);
+---
+<div class="demo-bar not-content">
+  <fieldset class="pick" data-kit-picker>
+    <legend class="sr-only">Kit</legend>
+    {kits.map((k) => <label><input type="radio" name="kit" value={k} checked={k === 'core'} />{k[0].toUpperCase() + k.slice(1).replace(/-/g, ' ')}</label>)}
+  </fieldset>
+  <span>Changes this whole page with <code>data-kit</code> on the html element.</span>
+</div>
+<script>
+  document.querySelectorAll('[data-kit-picker]').forEach((box) => box.addEventListener('change', (e) => {
+    document.documentElement.dataset.kit = (e.target as HTMLInputElement).value;
+  }));
+</script>

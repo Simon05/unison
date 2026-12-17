@@ -1,0 +1,8 @@
+{
+  "id": "sidebar",
+  "name": "Sidebar",
+  "kind": "module",
+  "category": "navigation",
+  "summary": "The main navigation column of an app or tool. Five directions, from a calm labelled list to a command-first sidebar for keyboard users.",
+  "tags": ["dashboard", "app shell", "navigation"]
+}

@@ -1,0 +1,32 @@
+.un-badge {
+  --_bg: var(--un-color-surface-subtle);
+  --_fg: var(--un-color-content-secondary);
+  --_border: var(--un-color-border-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--un-space-1);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block: var(--un-space-1);
+  padding-inline: var(--un-space-2);
+  border: 1px solid var(--_border);
+  border-radius: var(--un-radius-full);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-xs);
+  font-weight: var(--un-font-weight-medium);
+  line-height: var(--un-font-line-height-snug);
+  white-space: nowrap;
+}
+.un-badge[data-variant="accent"] { --_bg: var(--un-color-accent-subtle); --_fg: var(--un-color-accent-content); --_border: transparent; }
+.un-badge[data-variant="success"] { --_bg: var(--un-color-status-success-bg); --_fg: var(--un-color-status-success-content); --_border: var(--un-color-status-success-border); }
+.un-badge[data-variant="warning"] { --_bg: var(--un-color-status-warning-bg); --_fg: var(--un-color-status-warning-content); --_border: var(--un-color-status-warning-border); }
+.un-badge[data-variant="error"] { --_bg: var(--un-color-status-error-bg); --_fg: var(--un-color-status-error-content); --_border: var(--un-color-status-error-border); }
+.un-badge[data-variant="info"] { --_bg: var(--un-color-status-info-bg); --_fg: var(--un-color-status-info-content); --_border: var(--un-color-status-info-border); }
+
+.un-badge__icon { display: inline-flex; align-items: center; }
+.un-badge__label { overflow: hidden; text-overflow: ellipsis; }
+
+.un-badge:lang(ar), [dir="rtl"] .un-badge { letter-spacing: 0; line-height: var(--un-font-line-height-arabic-snug); font-family: var(--un-font-family-arabic); }

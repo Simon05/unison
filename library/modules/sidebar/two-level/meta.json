@@ -1,0 +1,30 @@
+{
+  "id": "two-level",
+  "name": "Two-level",
+  "order": 3,
+  "tagline": "Areas on a rail, lists beside it",
+  "summary": "A rail for the big areas, plus a list column for the area you are in: views, groups and items with counts.",
+  "whenToUse": "Apps with several areas that each hold their own lists, like inboxes, CRMs, ticketing and team chat.",
+  "whenNotToUse": "Small tools with one level of pages; the second column then only adds weight.",
+  "goodFor": ["inboxes", "admin"],
+  "density": "comfortable",
+  "tags": ["rail", "list", "inbox", "groups"],
+  "motion": [
+    "Switching area: the new list fades in with duration.moderate, ease.out; nothing moves",
+    "Groups fold with duration.open and duration.close, ease.drawer",
+    "Hiding the list column: duration.layout, ease.out"
+  ],
+  "accessibility": [
+    "Rail is a labelled nav with aria-current on the area; list column is its own labelled nav",
+    "Group headers are buttons with aria-expanded; folded groups are inert",
+    "The hide-list button has a name and aria-expanded"
+  ],
+  "responsive": "Below 640px, put both columns in a drawer behind a menu button. From 641px up, people can hide the list column.",
+  "options": [
+    { "id": "list", "label": "List column", "values": ["shown", "hidden"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "0.1.0",
+  "created": "2026-12-17"
+}

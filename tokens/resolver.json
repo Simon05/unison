@@ -1,0 +1,56 @@
+{
+  "$description": "Which token sets combine into which outputs. Order matters: later sets override earlier ones. Paths are relative to tokens/.",
+  "base": [
+    "core/primitives.tokens.json",
+    "core/dimensions.tokens.json",
+    "core/typography.tokens.json",
+    "core/motion.tokens.json",
+    "core/elevation.tokens.json"
+  ],
+  "modifiers": {
+    "theme": {
+      "default": "light",
+      "contexts": {
+        "light": [
+          "core/theme.light.tokens.json"
+        ],
+        "dark": [
+          "core/theme.dark.tokens.json"
+        ]
+      }
+    },
+    "kit": {
+      "default": "core",
+      "contexts": {
+        "core": [],
+        "studio": [
+          "../kits/studio/kit.tokens.json"
+        ],
+        "editorial": [
+          "../kits/editorial/kit.tokens.json"
+        ]
+      }
+    },
+    "kitTheme": {
+      "$description": "Optional kit overrides for one theme only, on top of the kit file. Colours usually go here.",
+      "contexts": {
+        "studio": {
+          "light": [
+            "../kits/studio/theme.light.tokens.json"
+          ],
+          "dark": [
+            "../kits/studio/theme.dark.tokens.json"
+          ]
+        },
+        "editorial": {
+          "light": [
+            "../kits/editorial/theme.light.tokens.json"
+          ],
+          "dark": [
+            "../kits/editorial/theme.dark.tokens.json"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+html, body { background: var(--un-color-surface-base); }
+.sb-root {
+  background: var(--un-color-surface-base);
+  color: var(--un-color-content-primary);
+  font-family: var(--un-font-family-sans);
+  padding: var(--un-space-6);
+  min-inline-size: 100%;
+  box-sizing: border-box;
+}
+.sb-stack { display: flex; flex-direction: column; gap: var(--un-space-6); }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--un-space-4); }
+.sb-label { font-size: var(--un-font-size-xs); color: var(--un-color-content-tertiary); min-inline-size: var(--un-space-16); }

@@ -1,0 +1,20 @@
+---
+// Pictures of every Library piece, taken from the repo, each linking to its live preview.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import index from '../../../../library/index.json';
+import { SITES } from '../lib/site';
+const { only } = Astro.props as { only?: string };
+const pics = import.meta.glob<{ default: ImageMetadata }>('../../../../library/*/*/*/thumb{,-dark}.webp', { eager: true });
+const pic = (path: string, name: string) => Object.entries(pics).find(([k]) => k.endsWith(`${path}/${name}.webp`))?.[1].default;
+const tiles = index.pieces.filter((p) => !only || p.id === only).flatMap((p) => p.variants.map((v) => ({ href: `${SITES.library}/${p.id}/${v.id}/`, name: v.name, line: v.tagline, light: pic(v.path, 'thumb'), dark: pic(v.path, 'thumb-dark') })));
+---
+<ul class="pics not-content" role="list">
+  {tiles.map((t) => (
+    <li><a href={t.href}>
+      {t.light && <Image src={t.light} alt="" width={800} class="on-light" />}
+      {t.dark && <Image src={t.dark} alt="" width={800} class="on-dark" />}
+      <strong>{t.name}</strong><span>{t.line}</span>
+    </a></li>
+  ))}
+</ul>

@@ -1,0 +1,90 @@
+{
+  "$comment": "Hashed private names for scripts/no-leaks.mjs. Add one with: node scripts/no-leaks.mjs --add \"Some Name\". Starting your own project? Empty \"words\" and \"allow\", then add your own.",
+  "salt": "unison",
+  "longest": 4,
+  "words": [
+    "048b3bd05d698859",
+    "087349f9eaeb34a7",
+    "08e9b6adfe7e0395",
+    "0aa8fe1706c74076",
+    "12e7f4da02019951",
+    "13bfee675a92088d",
+    "156cfb61a201f661",
+    "15efe0bd6f66aca8",
+    "1d4dcede58a1aaa1",
+    "1f6bd4af5fb6fa7b",
+    "230784dcbbb6f30b",
+    "29578260a4cad2fd",
+    "2d1a32f134c159c1",
+    "32ac237fb1ee04e6",
+    "3537a36d4ec93ef5",
+    "377878acb63669e6",
+    "3dae24a1f5dfc266",
+    "407326d7d69a706b",
+    "41c5d2dd075e3557",
+    "4570df31a17b5d2b",
+    "4b77e6de675e97e4",
+    "4bf17b698c89db05",
+    "4c69e41b6a63f600",
+    "4e3e2848096dc772",
+    "506e91d667690dc6",
+    "52378e454e33a5cf",
+    "565423573f724e5b",
+    "5bbbf5560d7fc0a8",
+    "5d20ce02071dd18e",
+    "7a16612ecaaa80a7",
+    "7d37eb6338bbad1b",
+    "7d8a5d244b3d6fa5",
+    "827a7ea697167eab",
+    "89367f680d4e7473",
+    "89d8400909385cce",
+    "959f39be05b7364d",
+    "9c456cb57b5310ba",
+    "9f87d03b83c57e6f",
+    "a0f54890381a5dd1",
+    "a159c76bdc51a283",
+    "b09a4607808dd05f",
+    "b0a5168c1949b1d4",
+    "b312d064e8dbe30f",
+    "b4b892aa99a5f46d",
+    "b8924dfbea0cda84",
+    "bdc5190faedbcf2a",
+    "c34221ba9b8aef77",
+    "c55187b944879225",
+    "d5700d1e5f9bad44",
+    "d6299110e40f72bb",
+    "dca9b5e90307a6fc",
+    "e5542e2b30442fcc",
+    "ed2c64201af39699",
+    "ed2cca98f319c1f2",
+    "ef9f8f68d199753b",
+    "f47d09fa6cfef455"
+  ],
+  "allow": [
+    {
+      "file": "DESIGN.md",
+      "why": "Public credit and link to a skill the project recommends",
+      "words": [
+        "dca9b5e90307a6fc",
+        "97a1872547bf1c5f"
+      ]
+    },
+    {
+      "file": "plugins/unison/skills/unison/reference/design.md",
+      "why": "Public credit and link to a skill the project recommends",
+      "words": [
+        "dca9b5e90307a6fc",
+        "97a1872547bf1c5f"
+      ]
+    },
+    {
+      "file": "THIRD-PARTY-NOTICES.md",
+      "why": "Public credit and link to a skill the project recommends",
+      "words": [
+        "dca9b5e90307a6fc",
+        "97a1872547bf1c5f",
+        "7d8a5d244b3d6fa5"
+      ]
+    }
+  ]
+}

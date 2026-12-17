@@ -1,0 +1,10 @@
+.un-icon {
+  flex-shrink: 0;
+  inline-size: var(--un-icon-size-md);
+  block-size: var(--un-icon-size-md);
+}
+.un-icon[data-size="sm"] { inline-size: var(--un-icon-size-sm); block-size: var(--un-icon-size-sm); }
+.un-icon[data-size="lg"] { inline-size: var(--un-icon-size-lg); block-size: var(--un-icon-size-lg); }
+[dir="rtl"] .un-icon--mirror { transform: scaleX(-1); }
+/* Token-driven stroke overrides the SVG attribute. */
+.un-icon, .un-icon * { stroke-width: var(--un-icon-stroke, 1.5); }

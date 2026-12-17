@@ -1,0 +1,19 @@
+---
+title: Motion
+description: How things move in Unison, shown with the real tokens.
+---
+import Motion from '../../components/Motion.astro';
+
+Motion explains a change. If it does not, leave it out. Press a box to play it.
+
+<Motion />
+
+## Rules
+
+- Start fast and settle: `ease.out` for anything that enters. Never `ease-in` on interface parts.
+- Leaving is quicker than arriving.
+- Do not animate what people do many times a day, such as moving through a menu with the keyboard.
+- Never grow something from nothing. Start at `enter.scale`, close to full size.
+- Move with `transform` and `opacity`. Other properties make pages stutter.
+- Reversing half way must work: press again and it turns around from where it is.
+- When someone asks for less motion, movement stops. Short fades may stay.

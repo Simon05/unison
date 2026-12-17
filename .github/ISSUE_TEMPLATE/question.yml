@@ -1,0 +1,14 @@
+name: Question
+description: You are stuck or something is not clear
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: The answer may be in `docs/troubleshooting.md` or in the FAQ of the docs site.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Say what you want to do and what you tried.
+    validations:
+      required: true

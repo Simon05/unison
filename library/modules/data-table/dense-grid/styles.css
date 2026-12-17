@@ -1,0 +1,36 @@
+/* Dense grid. Local tokens point to Unison tokens. */
+.dg {
+  --dg-row: calc(var(--un-space-6) + var(--un-space-1));
+  --dg-hover: color-mix(in oklab, var(--un-color-content-primary) 4%, var(--un-color-surface-raised));
+  --dg-on: color-mix(in oklab, var(--un-color-content-primary) 8%, var(--un-color-surface-raised));
+  position: relative; overflow: auto; block-size: 100%;
+  scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--un-color-content-primary) 22%, transparent) transparent;
+  background: linear-gradient(var(--dg-hover) 0 0) no-repeat border-box 0 0 / 100% var(--dg-row), var(--un-color-surface-raised);
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-radius: var(--un-radius-md);
+  font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary);
+  font-variant-numeric: tabular-nums;
+  contain: strict;
+}
+.dg-row { display: grid; block-size: var(--dg-row); }
+.dg-body { position: relative; }
+.dg-body .dg-row { position: absolute; inset-inline: 0; inset-block-start: 0; }
+.dg-head { position: sticky; inset-block-start: 0; z-index: 2; }
+.dg-cell {
+  display: flex; align-items: center; min-inline-size: 0; padding-inline: var(--un-space-2);
+  border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  background: var(--un-color-surface-raised);
+}
+.dg-text { min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dg-cell[data-align='end'] { justify-content: flex-end; }
+.dg-head .dg-cell { background: var(--dg-hover); color: var(--un-color-content-secondary); font-weight: var(--un-font-weight-medium); border-block-end-color: var(--un-color-border-default); }
+.dg-cell[data-sticky] { position: sticky; inset-inline-start: 0; z-index: 1; color: var(--un-color-content-primary); font-family: var(--un-font-family-mono); border-inline-end-color: var(--un-color-border-default); }
+.dg-head .dg-cell[data-sticky] { z-index: 3; font-family: inherit; color: var(--un-color-content-secondary); }
+.dg-row[data-sel] .dg-cell { background: var(--dg-on); }
+.dg-cell[data-tone='neg'] { color: var(--un-color-status-error-content); }
+.dg-cell[data-tone='pos'] { color: var(--un-color-status-success-content); }
+.dg-cell:focus-visible, .dg-cell:focus { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: calc(var(--un-focus-ring-width) * -1); background: color-mix(in oklab, var(--un-color-accent-base) 10%, var(--un-color-surface-raised)); color: var(--un-color-content-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .dg-body .dg-row:not([data-sel]):hover .dg-cell { background: var(--dg-hover); }
+}

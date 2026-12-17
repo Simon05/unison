@@ -1,0 +1,81 @@
+---
+// Motion shown with the real tokens. Nothing moves until someone presses a button.
+import { core, cssVar } from '../lib/tokens';
+const ms = (k: string) => core[k].value as number;
+const DEMOS = [
+  { id: 'press', name: 'Press', say: 'A button gives a little while it is held.', dur: 'duration.press', ease: 'ease.out', from: 'transform: scale(var(--un-press-scale))' },
+  { id: 'tip', name: 'Tooltip', say: 'Small and quick. It should never make people wait.', dur: 'duration.fast', ease: 'ease.out', from: 'opacity: 0; transform: scale(var(--un-enter-scale))' },
+  { id: 'menu', name: 'Menu', say: 'Opens from the thing that was clicked.', dur: 'duration.base', ease: 'ease.out', from: 'opacity: 0; transform: scale(var(--un-enter-scale)); transform-origin: top' },
+  { id: 'dialog', name: 'Dialog', say: 'Bigger surface, a little more time.', dur: 'duration.slow', ease: 'ease.out', from: 'opacity: 0; transform: scale(var(--un-enter-scale))' },
+  { id: 'drawer', name: 'Drawer', say: 'Starts fast, settles slowly.', dur: 'duration.slower', ease: 'ease.drawer', from: 'transform: translateX(110%)' },
+  { id: 'move', name: 'Move', say: 'Something already on screen goes to a new place.', dur: 'duration.layout', ease: 'ease.in-out', from: 'transform: translateX(-120%)' },
+];
+const USE: Record<string, string> = { out: 'Anything that enters or answers a click. The default.', 'in-out': 'Something on screen moves to a new place.', drawer: 'Drawers and accordions.', travel: 'A card growing into a dialog.', standard: 'Small colour and opacity changes.', emphasized: 'Hero and section entrances on marketing pages.', linear: 'Progress bars and loaders only.' };
+const eases = Object.keys(core).filter((k) => k.startsWith('ease.')).map((k) => ({ k, b: core[k] as number[], use: USE[k.slice(5)] ?? '' }));
+const times = Object.keys(core).filter((k) => k.startsWith('duration.')).map((k) => ({ k, v: ms(k) })).sort((a, b) => a.v - b.v);
+const max = Math.max(...times.map((t) => t.v));
+---
+<style is:inline set:html={DEMOS.map((d) => `@keyframes mo-${d.id}{from{${d.from}}}`).join('')} />
+<ul class="mo not-content" role="list">
+  {DEMOS.map((d) => (
+    <li>
+      <button type="button" class="stage" data-play={d.id} aria-label={`Play ${d.name}`}>
+        <span class={`thing t-${d.id}`} style={`--a: mo-${d.id} var(${cssVar(d.dur)}) var(${cssVar(d.ease)}) backwards`} />
+      </button>
+      <strong>{d.name}</strong>
+      <span>{d.say}</span>
+      <code>{ms(d.dur)}ms, {d.ease}</code>
+    </li>
+  ))}
+</ul>
+<p class="mo-note" data-reduced hidden>Your system asks for less motion, so these stay still. That is the rule working.</p>
+
+<h2 id="curves">Curves</h2>
+<ul class="curves not-content" role="list">
+  {eases.map((e) => (
+    <li>
+      <svg viewBox="-4 -4 108 108" aria-hidden="true"><path class="box" d="M0,0V100H100" /><path d={`M0,100 C${e.b[0] * 100},${100 - e.b[1] * 100} ${e.b[2] * 100},${100 - e.b[3] * 100} 100,0`} /></svg>
+      <span><code>{e.k}</code><br />{e.use}</span>
+    </li>
+  ))}
+</ul>
+
+<h2 id="times">Times</h2>
+<dl class="times not-content">
+  {times.map((t) => <div><dt><code>{t.k}</code></dt><dd><span style={`inline-size:${(t.v / max) * 70}%`} />{t.v}ms</dd></div>)}
+</dl>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const note = document.querySelector<HTMLElement>('[data-reduced]');
+  const sync = () => { if (note) note.hidden = !calm.matches; };
+  sync(); calm.addEventListener('change', sync);
+  document.querySelectorAll<HTMLElement>('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    const el = b.querySelector<HTMLElement>('.thing')!;
+    el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  }));
+</script>
+<style>
+  .mo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--un-space-6) var(--un-space-5); padding: 0; list-style: none; margin-block: var(--un-space-6) var(--un-space-12); }
+  .mo li { display: grid; gap: var(--un-space-1); align-content: start; font-size: var(--un-font-size-sm); }
+  .mo strong { color: var(--un-color-content-primary); font-size: var(--un-font-size-md); }
+  code { font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary); background: none; padding: 0; }
+  .stage { display: grid; place-items: center; block-size: calc(var(--un-space-32) + var(--un-space-4)); margin-block-end: var(--un-space-2); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-surface-subtle); overflow: hidden; cursor: pointer; }
+  .stage:hover { border-color: var(--un-color-border-strong); }
+  .thing { display: block; background: var(--un-color-surface-raised); border: var(--un-border-width-default) solid var(--un-color-border-default); box-shadow: var(--un-shadow-md); border-radius: var(--un-radius-md); }
+  .t-press { inline-size: var(--un-space-24); block-size: var(--un-space-10); background: var(--un-color-accent-base); border: 0; }
+  .t-tip { inline-size: var(--un-space-20); block-size: var(--un-space-6); background: var(--un-color-surface-inverse); border-radius: var(--un-radius-sm); }
+  .t-menu { inline-size: var(--un-space-32); block-size: var(--un-space-20); }
+  .t-dialog { inline-size: calc(var(--un-space-32) * 1.2); block-size: var(--un-space-24); border-radius: var(--un-radius-lg); box-shadow: var(--un-shadow-lg); }
+  .t-drawer { justify-self: end; inline-size: 45%; block-size: 100%; border-radius: 0; }
+  .t-move { justify-self: end; margin-inline-end: var(--un-space-8); inline-size: var(--un-space-12); block-size: var(--un-space-12); background: var(--un-color-accent-base); border: 0; }
+  @media (prefers-reduced-motion: no-preference) { .thing.go { animation: var(--a); } }
+  .curves { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--un-space-5); padding: 0; list-style: none; font-size: var(--un-font-size-sm); }
+  .curves li { display: flex; gap: var(--un-space-4); align-items: center; }
+  .curves svg { flex: none; inline-size: var(--un-space-16); block-size: var(--un-space-16); fill: none; stroke: var(--un-color-accent-base); stroke-width: 3; stroke-linecap: round; overflow: visible; }
+  .curves .box { stroke: var(--un-color-border-default); stroke-width: 1.5; }
+  .times { font-size: var(--un-font-size-sm); margin: 0; }
+  .times > div { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; align-items: center; padding-block: var(--un-space-1); }
+  .times dd { display: flex; align-items: center; gap: var(--un-space-3); margin: 0; font-variant-numeric: tabular-nums; }
+  .times dd span { block-size: var(--un-space-2); border-radius: var(--un-radius-full); background: var(--un-color-accent-base); }
+</style>

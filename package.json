@@ -1,0 +1,26 @@
+{
+  "name": "unison",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Unison: an open design system. One source, one core, many looks, one check.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.23.4", "pnpm": ">=10.16.0" },
+  "scripts": {
+    "storybook": "pnpm --filter @unison/core storybook",
+    "library": "pnpm --filter @unison/library dev",
+    "portal": "pnpm --filter @unison/portal dev",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-plugin.mjs && node scripts/build-library.mjs",
+    "check": "node scripts/check.mjs",
+    "sync": "pnpm run tokens && node scripts/library-thumbs.mjs --stale && pnpm run tokens && pnpm run check",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "build": "pnpm run build:portal && pnpm run build:storybook && pnpm run build:library",
+    "build:portal": "pnpm --filter @unison/portal build",
+    "build:storybook": "pnpm --filter @unison/core build-storybook",
+    "build:library": "pnpm --filter @unison/library build",
+    "new-kit": "node scripts/new-kit.mjs",
+    "new-app": "node scripts/new-app.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  }
+}

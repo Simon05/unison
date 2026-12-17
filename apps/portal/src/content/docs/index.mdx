@@ -1,0 +1,32 @@
+---
+title: One core, many looks
+description: An open design system with tokens, React components, page patterns and an agent plugin. Take it and make it yours.
+template: splash
+hero:
+  tagline: Unison is an open design system you can take and build on. Tokens, React components, ready page parts and one check that keeps them honest.
+  actions:
+    - text: Get started
+      link: ./getting-started/
+      icon: right-arrow
+    - text: See the parts
+      link: ./patterns/
+      variant: minimal
+---
+import Live from '../../components/Live';
+import KitPicker from '../../components/KitPicker.astro';
+
+## Try it here
+
+These are the real components. Pick a kit and watch the same code change its look.
+
+<KitPicker />
+<div class="demo not-content"><Live client:load /></div>
+
+## How it works
+
+1. **One source.** Every colour, size and speed is a token in a JSON file. The CSS and the docs are built from it.
+2. **One core.** Components read tokens, never raw values.
+3. **Many looks.** A kit changes token values. It never copies a component.
+4. **One check.** `pnpm check` finds broken names, weak contrast and raw values before you push.
+
+[Start in five steps](./getting-started/), [make a kit](./making-a-kit/), or [let an agent build with it](./using-with-ai/).

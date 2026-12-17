@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Browse from '../components/Browse';
+import { PIECES } from '../lib/library';
+import { thumbOf } from '../lib/thumbs';
+const thumbs = Object.fromEntries(PIECES.flatMap((p) => p.variants.map((v) => [`${p.id}/${v.id}`, thumbOf(v)])));
+---
+<Base>
+  <main id="main" class="home">
+    <header class="hero">
+      <h1>Library</h1>
+      <p class="lead">Working pieces for your project, ready in light, dark, English and Arabic. Open one, try it, then hand it to Claude.</p>
+    </header>
+    <Browse client:load pieces={PIECES} thumbs={thumbs} />
+  </main>
+</Base>

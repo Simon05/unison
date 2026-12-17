@@ -1,32 +1,53 @@
 ---
 title: One core, many looks
-description: An open design system with tokens, React components, page patterns and an agent plugin. Take it and make it yours.
+description: An open design system with tokens, React components, ready page parts and a Claude Code plugin. Take it and make it yours.
 template: splash
 hero:
-  tagline: Unison is an open design system you can take and build on. Tokens, React components, ready page parts and one check that keeps them honest.
+  tagline: An open design system you can take and build on. Tokens, React components and ready page parts, in light and dark, English and Arabic. Free under MIT.
   actions:
-    - text: Get started
-      link: ./getting-started/
+    - text: Start in three steps
+      link: '#start'
       icon: right-arrow
-    - text: See the parts
-      link: ./patterns/
+    - text: Read the guide
+      link: ./getting-started/
       variant: minimal
 ---
-import Live from '../../components/Live';
-import KitPicker from '../../components/KitPicker.astro';
+import StartCards from '../../components/StartCards.astro';
 
-## Try it here
+<StartCards />
 
-These are the real components. Pick a kit and watch the same code change its look.
+<h2 id="start">Start in three steps</h2>
 
-<KitPicker />
-<div class="demo not-content"><Live client:load /></div>
+<ol class="start-steps not-content">
+  <li>
+    <strong>Open Claude Code in an empty folder.</strong>
+    <span>You need <a href="https://nodejs.org">Node</a> 22 or newer and <a href="https://code.claude.com/docs/en/overview">Claude Code</a>.</span>
+  </li>
+  <li>
+    <strong>Paste this first prompt.</strong>
+    <span>Claude gets the code, installs it, checks your setup and adds the Unison plugin.</span>
+  </li>
+</ol>
 
-## How it works
+```text title="First prompt" wrap
+Set up Unison for me from https://github.com/Simon05/unison.
+1. Clone it into this folder.
+2. Run corepack enable, pnpm install and pnpm run doctor. Fix anything doctor reports.
+3. Add the plugin: claude plugin marketplace add Simon05/unison, then claude plugin install unison@unison.
+4. Start Storybook with pnpm storybook and give me its address.
+Then tell me in three short steps how to build my first screen with Unison.
+```
 
-1. **One source.** Every colour, size and speed is a token in a JSON file. The CSS and the docs are built from it.
-2. **One core.** Components read tokens, never raw values.
-3. **Many looks.** A kit changes token values. It never copies a component.
-4. **One check.** `pnpm check` finds broken names, weak contrast and raw values before you push.
+<ol class="start-steps not-content" start="3">
+  <li>
+    <strong>Restart Claude Code and type <code>/unison:start</code>.</strong>
+    <span>It asks what you want to make and guides you one step at a time.</span>
+  </li>
+</ol>
 
-[Start in five steps](./getting-started/), [make a kit](./making-a-kit/), or [let an agent build with it](./using-with-ai/).
+<aside class="start-tip not-content">
+  <strong>Design in Figma too?</strong>
+  <span>Duplicate the Unison Figma file and give Claude access to it with the <a href="https://developers.figma.com/docs/figma-mcp-server/">Figma connector</a>. Design and code then share the same tokens and parts, so what you draw is what Claude builds.</span>
+</aside>
+
+Want your own repo instead? On GitHub press **Use this template**, then give Claude your repo's address in the prompt. Prefer to do it by hand? Follow the [full guide](./getting-started/).

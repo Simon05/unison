@@ -54,3 +54,27 @@ h1, h2, h3 { letter-spacing: var(--un-font-letter-spacing-tight); text-wrap: bal
 .hero { padding-block: var(--un-space-12) var(--un-space-8); }
 .hero h1 { font-size: var(--un-font-size-5xl); line-height: var(--un-font-line-height-tight); }
 .hero .tagline { color: var(--un-color-content-secondary); font-size: var(--un-font-size-lg); }
+
+/* Home: the five cards, the steps and the Figma tip. */
+.start-cards { display: grid; grid-template-columns: 1fr; gap: var(--un-space-4); padding: 0; margin: 0 0 var(--un-space-12); list-style: none; }
+.start-cards li { display: flex; }
+@media (min-width: 36rem) { .start-cards { grid-template-columns: repeat(2, 1fr); } .start-cards li:last-child { grid-column: span 2; } }
+@media (min-width: 60rem) { .start-cards { grid-template-columns: repeat(6, 1fr); } .start-cards li { grid-column: span 2; } .start-cards li:nth-child(n + 4) { grid-column: span 3; } }
+.start-card { display: grid; align-content: start; gap: var(--un-space-2); inline-size: 100%; padding: var(--un-space-5); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-surface-subtle); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); text-decoration: none; transition: border-color var(--un-duration-fast) var(--un-ease-standard), background-color var(--un-duration-fast) var(--un-ease-standard); }
+a.start-card:hover { border-color: var(--un-color-border-strong); background: var(--un-color-surface-raised); }
+.start-card__icon { display: inline-grid; place-items: center; inline-size: var(--un-space-10); block-size: var(--un-space-10); margin-block-end: var(--un-space-2); border-radius: var(--un-radius-md); background: var(--un-color-accent-subtle); color: var(--un-color-accent-content); }
+.start-card__title { display: flex; align-items: center; gap: var(--un-space-1); color: var(--un-color-content-primary); font-size: var(--un-font-size-md); font-weight: var(--un-font-weight-semibold); }
+.start-card__out { color: var(--un-color-content-tertiary); }
+.start-card__soon { margin-inline-start: auto; padding-inline: var(--un-space-2); border-radius: var(--un-radius-full); background: var(--un-color-surface-sunken); color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium); }
+.start-card[aria-disabled='true'] .start-card__icon { background: var(--un-color-surface-sunken); color: var(--un-color-content-tertiary); }
+
+.start-steps { display: grid; gap: var(--un-space-5); padding: 0; margin-block: var(--un-space-6); list-style: none; counter-reset: step calc(var(--start, 1) - 1); }
+.start-steps[start='3'] { --start: 3; }
+.start-steps li { display: grid; grid-template-columns: var(--un-space-8) 1fr; column-gap: var(--un-space-4); counter-increment: step; }
+.start-steps li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; inline-size: var(--un-space-8); block-size: var(--un-space-8); border-radius: var(--un-radius-full); background: var(--un-color-accent-subtle); color: var(--un-color-accent-content); font-weight: var(--un-font-weight-semibold); font-size: var(--un-font-size-sm); }
+.start-steps strong { color: var(--un-color-content-primary); font-weight: var(--un-font-weight-semibold); }
+.start-steps span { color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
+.start-steps code { font-size: 0.9em; }
+
+.start-tip { display: grid; gap: var(--un-space-1); margin-block: var(--un-space-10) var(--un-space-6); padding: var(--un-space-5); border-inline-start: var(--un-space-1) solid var(--un-color-accent-base); border-radius: var(--un-radius-md); background: var(--un-color-surface-subtle); font-size: var(--un-font-size-sm); }
+.start-tip strong { color: var(--un-color-content-primary); }

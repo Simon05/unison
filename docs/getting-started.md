@@ -1,6 +1,6 @@
 # Getting started
 
-From nothing to a running Storybook in five steps. Works on macOS, Linux and Windows. Type the commands in a terminal, one at a time.
+From nothing to a running Storybook in five steps. Tested on macOS and Linux. On Windows, use WSL (see [troubleshooting](troubleshooting.md#windows)). Type the commands in a terminal, one at a time.
 
 ## 1. Get the code
 

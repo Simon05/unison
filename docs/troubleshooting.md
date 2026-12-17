@@ -43,8 +43,10 @@ No Chrome at all? Run `pnpm tokens` and `pnpm check` instead. The pictures stay 
 
 ## Windows
 
+Windows is not tested. On native Windows, `pnpm check` can report `Library: out of date` even right after `pnpm tokens`. The safe path is WSL (Ubuntu), which works like Linux.
+
 - Put the repo in a short path, such as `C:\code\unison`. Very long paths can fail.
-- All scripts are Node scripts. You do not need WSL or Git Bash.
+- All scripts are Node scripts, so most things run without WSL. Only the check above is known to fail.
 - If every file looks changed after cloning, run `git config core.autocrlf false` and clone again.
 
 ## A failed check

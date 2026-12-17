@@ -78,3 +78,10 @@ a.start-card:hover { border-color: var(--un-color-border-strong); background: va
 
 .start-tip { display: grid; gap: var(--un-space-1); margin-block: var(--un-space-10) var(--un-space-6); padding: var(--un-space-5); border-inline-start: var(--un-space-1) solid var(--un-color-accent-base); border-radius: var(--un-radius-md); background: var(--un-color-surface-subtle); font-size: var(--un-font-size-sm); }
 .start-tip strong { color: var(--un-color-content-primary); }
+
+.start-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--un-space-4) var(--un-space-6); margin-block: var(--un-space-12) var(--un-space-6); padding: var(--un-space-6); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-accent-subtle); font-size: var(--un-font-size-sm); }
+.start-invite div { display: grid; gap: var(--un-space-1); flex: 1 1 24rem; }
+.start-invite strong { color: var(--un-color-content-primary); font-size: var(--un-font-size-md); font-weight: var(--un-font-weight-semibold); }
+.start-invite span { color: var(--un-color-content-secondary); }
+.start-invite__link { display: inline-flex; align-items: center; min-block-size: var(--un-control-height-md); padding-inline: var(--un-space-4); border-radius: var(--un-radius-full); background: var(--un-color-surface-raised); color: var(--un-color-content-primary); font-weight: var(--un-font-weight-medium); text-decoration: none; white-space: nowrap; }
+.start-invite__link:hover { background: var(--un-color-surface-base); }

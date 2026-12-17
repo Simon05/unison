@@ -4,6 +4,8 @@ An open design system you can take and make your own.
 One core of tokens and React components, many looks through small kits, and one check that keeps everything honest.
 It comes with a pattern Library, a docs site and a plugin for AI agents. English and Arabic, light and dark.
 
+**Docs:** [unison-ds-docs.pages.dev](https://unison-ds-docs.pages.dev) · **Storybook:** [unison-ds-storybook.pages.dev](https://unison-ds-storybook.pages.dev) · **Library:** [unison-ds-library.pages.dev](https://unison-ds-library.pages.dev) · **Figma:** [download the file](https://github.com/Simon05/unison/releases/latest/download/Unison-Core-Components.fig)
+
 ![The same dashboard in three kits: Core in blue, Studio in teal and compact, Editorial in orange and large](docs/screenshot.webp)
 
 ## Start
@@ -48,6 +50,10 @@ The components open at http://localhost:6006. Each step with its expected output
 - [Contributing](CONTRIBUTING.md), [changes](CHANGELOG.md)
 
 The same with live examples: run `pnpm portal` and open http://localhost:4321.
+
+## Join in
+
+Unison grows with the people who use it. Fix something small, improve a component or add a piece to the Library: every pull request is welcome. With the Claude Code plugin, `/unison:inspire` builds a new Library piece and `/unison:contribute` turns your work into a clean pull request. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

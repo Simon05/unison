@@ -1,0 +1,59 @@
+{
+  "id": "confirm",
+  "name": "Confirm",
+  "order": 2,
+  "tagline": "Ask before something that matters",
+  "summary": "An alert dialog for a decision: a question, what will happen, and two named buttons. Focus starts on the safe one, an outside press never closes it, and a confirm that takes time shows a spinner and keeps the dialog open until it is done.",
+  "whenToUse": "Before deleting, cancelling a plan, revoking access, pausing something people rely on.",
+  "whenNotToUse": "Anything that can be undone (an Undo toast is kinder). Forms (use the Form variant).",
+  "goodFor": [
+    "admin",
+    "dashboards",
+    "data-work"
+  ],
+  "tags": [
+    "alert dialog",
+    "confirm",
+    "delete",
+    "danger"
+  ],
+  "motion": [
+    "Backdrop fades in duration.slow; the card scales up from enter.scale at the centre in duration.slow on ease.out and leaves faster, in duration.base",
+    "Under 520px of room it is a sheet: slides up from the bottom edge in duration.slower on ease.drawer and back down in duration.close",
+    "Reduced motion: fades only",
+    "The confirm button keeps its width while its label swaps for a spinner"
+  ],
+  "accessibility": [
+    "Base UI Dialog: focus moves inside and stays there, Escape closes, focus goes back to what opened it",
+    "Named by its title and described by its description",
+    "Close button and every action have a 44px touch target",
+    "role alertdialog; focus starts on the safe button",
+    "While busy the confirm sets aria-busy and Escape does nothing"
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20",
+  "density": "comfortable",
+  "options": [
+    {
+      "id": "tone",
+      "label": "Tone",
+      "values": [
+        "danger",
+        "neutral"
+      ],
+      "default": "danger"
+    },
+    {
+      "id": "screen",
+      "label": "Screen",
+      "values": [
+        "desktop",
+        "phone"
+      ],
+      "default": "desktop"
+    }
+  ],
+  "responsive": "Under 520px of room it becomes a sheet from the bottom with the actions sharing the row; long titles and words wrap."
+}

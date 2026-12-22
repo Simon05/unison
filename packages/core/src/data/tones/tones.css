@@ -1,0 +1,14 @@
+/* Shared colour recipes for Chip and Avatar. A component reads --_solid (fill) with --_on-solid (text on it), --_soft (tint), --_ink (text on the tint) and --_line. */
+.un-toned[data-tone] {
+  --_on-solid: var(--un-color-content-inverse);
+  --_solid: var(--un-color-surface-inverse);
+  --_soft: var(--un-color-surface-sunken);
+  --_soft-strong: var(--un-color-surface-sunken);
+  --_ink: var(--un-color-content-secondary);
+  --_line: var(--un-color-border-divider);
+}
+.un-toned[data-tone="accent"] { --_on-solid: var(--un-color-content-on-accent); --_solid: var(--un-color-accent-base); --_soft: var(--un-color-accent-subtle); --_soft-strong: var(--un-color-accent-subtle); --_ink: var(--un-color-accent-content); --_line: var(--un-color-border-default); }
+.un-toned[data-tone="success"] { --_on-solid: var(--un-color-content-on-accent); --_solid: var(--un-color-status-success-solid); --_soft: var(--un-color-status-success-bg); --_soft-strong: var(--un-color-status-success-bg); --_ink: var(--un-color-status-success-content); --_line: var(--un-color-status-success-border); }
+.un-toned[data-tone="warning"] { --_on-solid: var(--un-color-content-inverse); --_solid: var(--un-color-status-warning-content); --_soft: var(--un-color-status-warning-bg); --_soft-strong: var(--un-color-status-warning-bg); --_ink: var(--un-color-status-warning-content); --_line: var(--un-color-status-warning-border); }
+.un-toned[data-tone="error"] { --_on-solid: var(--un-color-content-on-accent); --_solid: var(--un-color-status-error-solid); --_soft: var(--un-color-status-error-bg); --_soft-strong: var(--un-color-status-error-bg); --_ink: var(--un-color-status-error-content); --_line: var(--un-color-status-error-border); }
+.un-toned[data-tone="info"] { --_on-solid: var(--un-color-content-on-accent); --_solid: var(--un-color-status-info-solid); --_soft: var(--un-color-status-info-bg); --_soft-strong: var(--un-color-status-info-bg); --_ink: var(--un-color-status-info-content); --_line: var(--un-color-status-info-border); }

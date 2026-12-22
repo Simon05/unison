@@ -18,13 +18,21 @@ export default defineConfig({
       description: 'An open design system: one core, many looks.',
       logo: { src: './public/favicon.svg', alt: '' },
       favicon: '/favicon.svg',
-      customCss: ['@unison/tokens/fonts', '@unison/tokens/css', './src/styles/portal.css'],
-      components: { SocialIcons: './src/components/SiteLinks.astro' },
+      customCss: ['@unison/tokens/fonts', '@unison/tokens/css', './src/styles/portal.css', './src/styles/shell.css'],
+      // The frame of the site: a short menu, a quiet top bar and a calm page header.
+      components: Object.fromEntries(['PageTitle', 'Pagination', 'Sidebar', 'SiteTitle', 'SocialIcons'].map((n) => [n, `./src/components/overrides/${n}.astro`])),
+      // In the page itself, not the stylesheet: the browser checks this before the stylesheet has arrived.
+      head: [{ tag: 'style', content: '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }' }],
       pagination: true,
+      // Eight rows with Home. What only some people need folds away.
       sidebar: [
-        { label: 'Start', items: [{ slug: 'getting-started' }, { slug: 'making-a-kit' }, { slug: 'using-with-ai' }] },
-        { label: 'System', items: [{ slug: 'tokens' }, { slug: 'components' }, { slug: 'patterns' }, { slug: 'motion' }, { slug: 'arabic-and-rtl' }] },
-        { label: 'Help', items: [{ slug: 'contributing' }, { slug: 'faq' }] },
+        { slug: 'getting-started', label: 'Get started' },
+        { slug: 'using-with-ai', label: 'Claude plugin' },
+        { slug: 'making-a-kit', label: 'Kits' },
+        { slug: 'tokens' },
+        { slug: 'components' },
+        { label: 'Guidelines', items: [{ slug: 'patterns' }, { slug: 'motion' }, { slug: 'arabic-and-rtl' }] },
+        { label: 'Help', items: [{ slug: 'contributing' }, { slug: 'faq', label: 'Questions' }] },
       ],
     }),
   ],

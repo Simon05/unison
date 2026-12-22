@@ -3,6 +3,10 @@
   "color": {
     "$type": "color",
     "surface": {
+      "canvas": {
+        "$value": "{color.ink.900}",
+        "$description": "The page behind cards. Cards (surface.raised) read by tone on it."
+      },
       "base": {
         "$value": "{color.ink.900}"
       },
@@ -43,6 +47,14 @@
       }
     },
     "border": {
+      "card": {
+        "$value": { "colorSpace": "oklch", "components": [0.9, 0.02, 260], "alpha": 0.08 },
+        "$description": "The soft edge of a card, table, menu or panel. See-through, so it blends on every layer."
+      },
+      "divider": {
+        "$value": { "colorSpace": "oklch", "components": [0.9, 0.02, 260], "alpha": 0.055 },
+        "$description": "A line inside a card, between rows or groups. Always fainter than the edge around it."
+      },
       "subtle": {
         "$value": "{color.ink.700}"
       },
@@ -168,19 +180,29 @@
         "$value": "{color.blue.400}"
       },
       "2": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.teal.600}"
       },
       "3": {
-        "$value": "{color.orange.400}"
+        "$value": "{color.orange.600}"
       },
       "4": {
-        "$value": "{color.violet.400}"
+        "$value": "{color.amber.400}"
       },
       "5": {
-        "$value": "{color.green.400}"
+        "$value": "{color.violet.500}"
       },
       "6": {
-        "$value": "{color.sand.400}"
+        "$value": "{color.green.400}"
+      }
+    },
+    "chart": {
+      "grid": {
+        "$value": "{color.ink.700}",
+        "$description": "Gridlines in a chart plot."
+      },
+      "track": {
+        "$value": "{color.ink.700}",
+        "$description": "The empty part of a progress or segmented track."
       }
     },
     "shadow": {

@@ -1,0 +1,12 @@
+---
+// Previous and next as two calm cards. Arrows mirror in right-to-left.
+import { Icon } from '@unison/icons';
+import { ArrowLeft02Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
+const { dir, pagination: { prev, next } } = Astro.locals.starlightRoute;
+---
+{(prev || next) && (
+  <nav class="pg print:hidden" dir={dir} aria-label="Pages">
+    {prev ? <a href={prev.href} rel="prev"><span class="pg-k"><Icon icon={ArrowLeft02Icon} size="sm" mirrorInRtl className="pg-back" />{Astro.locals.t('page.previousLink')}</span><span class="pg-t">{prev.label}</span></a> : <span />}
+    {next && <a href={next.href} rel="next"><span class="pg-k">{Astro.locals.t('page.nextLink')}<Icon icon={ArrowRight02Icon} size="sm" mirrorInRtl className="pg-fwd" /></span><span class="pg-t">{next.label}</span></a>}
+  </nav>
+)}

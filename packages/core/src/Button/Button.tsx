@@ -49,3 +49,21 @@ export function Button({
     </BaseButton>
   );
 }
+
+export interface IconButtonProps extends Omit<ButtonProps, "size" | "startIcon" | "endIcon" | "children"> {
+  /** Accessible name. Required: the icon alone says nothing to a screen reader. */
+  label: string;
+  /** Pass an `<Icon />`. */
+  icon: ReactNode;
+  /** xs 24 is for a helper inside another part, such as the clear button of a field. */
+  size?: "xs" | ButtonSize;
+}
+
+/** A square button with only an icon. Pair it with a Tooltip when the icon is not obvious. */
+export function IconButton({ label, icon, size = "md", variant = "ghost", className, ...rest }: IconButtonProps) {
+  return (
+    <Button {...rest} variant={variant} size={size as ButtonSize} aria-label={label} className={["un-icon-button", className ?? ""].filter(Boolean).join(" ")}>
+      <span className="un-icon-button__icon" aria-hidden="true">{icon}</span>
+    </Button>
+  );
+}

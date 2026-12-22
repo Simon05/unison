@@ -10,6 +10,7 @@ const PARTS = [
   ['Agent plugin references', 'build-plugin.mjs', '--check'],
   ['Library pieces', 'build-library.mjs', '--check'],
   ['Rules in components and kits', 'lint.mjs'],
+  ['Finish and guides', 'check-finish.mjs'],
   ['Private names', 'no-leaks.mjs'],
 ];
 const failed = [];

@@ -1,0 +1,8 @@
+{
+  "id": "project-card",
+  "name": "Project card",
+  "kind": "module",
+  "category": "data",
+  "summary": "A project in two quiet lines that unfolds in place: a ring with one part per step, its status, its date and its people. Open it to tick steps and change the status, alone or in a board column that never jumps.",
+  "tags": ["project", "task", "kanban", "progress", "checklist"]
+}

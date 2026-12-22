@@ -1,0 +1,48 @@
+---
+// The drawings of "See how it works", one per step, from the same solid blocks as the rest of Home.
+import Solid from './Solid.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+const flat = (cx: number, cy: number) => `matrix(0.866 0.36 -0.866 0.36 ${cx} ${cy})`;
+const B = { cx: 170, cy: 190 };
+---
+<svg class="art how-svg" viewBox="0 40 340 260" aria-hidden="true">
+  {id === 'idea' && <g>
+    <rect class="shade" x="-78" y="-78" width="156" height="156" transform={flat(170, 222)} filter="url(#gl-blur-s)" />
+    <Solid {...B} i={0} x={-88} y={-88} w={176} h={176} r={20} tone="accent" depth={14} />
+    <Solid {...B} class="sc sc-1" i={1} z={34} x={-68} y={-68} w={60} h={60} r={5} tone="paper" depth={34} />
+    <Solid {...B} class="sc sc-2" i={2} z={62} x={8} y={-68} w={60} h={60} r={30} tone="soft" depth={62} />
+    <Solid {...B} class="sc sc-3" i={3} z={18} x={-68} y={8} w={60} h={60} r={18} tone="ink" depth={18} />
+    <Solid {...B} class="sc sc-4" i={4} z={28} x={8} y={8} w={60} h={60} r={12} tone="paper" depth={28} />
+  </g>}
+  {id === 'core' && <g>
+    <rect class="shade" x="-78" y="-78" width="156" height="156" transform={flat(170, 212)} filter="url(#gl-blur-s)" />
+    <Solid cx={170} cy={172} i={0} x={-90} y={-90} w={180} h={180} r={20} tone="accent" depth={22} />
+    <path class="how-grid" d={[-60, -30, 0, 30, 60].map((v) => `M${v} -89V89M-89 ${v}H89`).join('')} transform={flat(170, 172)} />
+  </g>}
+  {id === 'kits' && <g>
+    {[[70, 'paper', 5, 'ink'], [170, 'soft', 29, 'accent'], [270, 'ink', 16, 'soft']].map(([cx, tone, r, top], i) => <g>
+      <rect class="shade" x="-28" y="-28" width="56" height="56" transform={flat(Number(cx), 226)} filter="url(#gl-blur-s)" />
+      <Solid cx={Number(cx)} cy={208} i={i} x={-28} y={-28} w={56} h={56} r={8} tone="accent" depth={12} />
+      <Solid cx={Number(cx)} cy={208} i={i + 2} z={[70, 46, 94][i]} x={-20} y={-20} w={40} h={40} r={Math.min(Number(r), 20)} tone={String(tone)} depth={[70, 46, 94][i]} />
+      <Solid cx={Number(cx)} cy={208} i={i + 4} z={[78, 54, 102][i]} x={-14} y={-14} w={28} h={28} r={Math.min(Number(r), 14)} tone={String(top)} depth={8} />
+    </g>)}
+  </g>}
+  {id === 'places' && <g>
+    <rect class="shade" x="-44" y="-44" width="88" height="88" transform={flat(92, 206)} filter="url(#gl-blur-s)" />
+    <Solid cx={92} cy={184} i={0} x={-48} y={-48} w={96} h={96} r={12} tone="paper" depth={8} />
+    <Solid cx={92} cy={184} i={1} z={6} x={-34} y={-33} w={68} h={28} r={14} tone="accent" depth={6} />
+    <Solid cx={92} cy={184} i={2} z={10} x={11} y={-29} w={20} h={20} r={10} tone="paper" depth={4} />
+    <Solid cx={92} cy={184} i={3} z={5} x={-34} y={8} w={30} h={26} r={6} tone="soft" depth={5} />
+    <Solid cx={92} cy={184} i={4} z={5} x={4} y={8} w={30} h={26} r={6} tone="soft" depth={5} />
+    <rect class="shade" x="-44" y="-44" width="88" height="88" transform={flat(250, 206)} filter="url(#gl-blur-s)" />
+    {['paper', 'soft', 'paper', 'ink', 'accent'].map((tone, i) => <Solid cx={250} cy={188} i={i + 2} z={i * 17} x={-42} y={-42} w={84} h={84} r={11} tone={tone} depth={6} />)}
+  </g>}
+  {id === 'claude' && <g>
+    <rect class="shade" x="-72" y="-72" width="144" height="144" transform={flat(170, 216)} filter="url(#gl-blur-s)" />
+    <Solid {...B} i={0} x={-76} y={-76} w={72} h={72} r={14} tone="paper" depth={13} />
+    <Solid {...B} i={1} x={4} y={-76} w={72} h={72} r={14} tone="soft" depth={13} />
+    <Solid {...B} i={2} x={-76} y={4} w={72} h={72} r={14} tone="soft" depth={13} />
+    <Solid {...B} i={6} class="how-drop" x={4} y={4} w={72} h={72} r={14} tone="accent" depth={13} />
+  </g>}
+</svg>

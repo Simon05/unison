@@ -84,7 +84,7 @@ function componentsOf(pkgDir, label) {
   const stories = walk(src).filter((f) => f.endsWith('.stories.tsx'));
   return stories.map((story) => {
     const storySrc = readFileSync(story, 'utf8');
-    const title = /title:\s*"([^"]+)"/.exec(storySrc)?.[1];
+    const title = /title:\s*"([^"/]+\/[^"]+)"/.exec(storySrc)?.[1];
     // Story ids follow Storybook: kebab-case of the export name.
     const stories = [...storySrc.matchAll(/^export const (\w+)\s*:/gm)].map((m) => m[1].replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase());
     const impl = story.replace('.stories.tsx', '.tsx');
@@ -99,8 +99,8 @@ function componentsOf(pkgDir, label) {
 const core = componentsOf('packages/core', 'core');
 const kitComponents = kits.filter((k) => k.package).flatMap((k) => componentsOf(k.package, k.id));
 let compMd = HEAD('packages/core/src and kits/*/src (stories and component files)');
-compMd += `# Components\n\nImport from \`@unison/core\`. Props live in the component file: read the source path given below (the package ships its TypeScript source). Every component has a Storybook page with live controls, a kit switcher, dark mode and RTL.\n\nNever hand-roll a button, input, select, menu, dialog, drawer, popover, tooltip, toast, tabs, table, badge, callout or empty/loading/error state: use these.\n\n`;
-compMd += `Also exported: \`DirectionProvider\` (wrap the app so arrow keys follow \`dir\`), \`Icon\` from \`@unison/icons\` (Hugeicons, mirrored in RTL when directional).\n\n`;
+compMd += `# Components\n\nImport from \`@unison/core\`. Props live in the component file: read the source path given below (the package ships its TypeScript source). Every component has a Storybook page with live controls, a kit switcher, dark mode and RTL.\n\nNever hand-roll a button, input, select, menu, dialog, drawer, popover, tooltip, toast, tabs, table, badge, callout, card, chip, date field, file upload, breadcrumbs, pagination, accordion, command palette or empty/loading/error state: use these.\n\nClose pairs: Select for a few fixed options, Combobox for a long list. Callout beside one thing, Alert for a page or section, Toast for a message that passes. Badge for a status, Chip for a filter or chosen value, Tag for a keyword. Tabs for separate panels, SegmentedControl to show the same thing another way.\n\n`;
+compMd += `Also exported: \`DirectionProvider\` (wrap the app so arrow keys follow \`dir\`), \`LocaleProvider\` (\`lang\` "en" or "ar": built-in words, dates and numbers follow it), \`formatDate\`, \`formatNumber\`, \`Icon\` from \`@unison/icons\` (Hugeicons, mirrored in RTL when directional).\n\n`;
 const base = `${LINKS.storybook}/`;
 const section = (rows) => rows.map((c) => `### ${c.title.split('/').pop()}\n\n- Exports: ${c.values.map((v) => `\`${v}\``).join(', ')}${c.types.length ? `\n- Types: ${c.types.map((v) => `\`${v}\``).join(', ')}` : ''}\n- Source: \`${c.source}\`\n- Storybook: ${base}?path=/docs/${storyId(c.title)}--docs\n- Stories (open one with \`${base}?path=/story/${storyId(c.title)}--<story>\`): ${c.stories.map((s) => `\`${s}\``).join(', ')}${c.doc ? `\n- ${c.doc}` : ''}\n`).join('\n');
 compMd += `## Core (\`@unison/core\`)\n\n${section(core)}`;

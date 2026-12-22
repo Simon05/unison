@@ -72,7 +72,7 @@ createRoot(document.getElementById("root")!).render(
 );
 `,
   'src/App.tsx': `import { useEffect, useState } from "react";
-import { Button, DirectionProvider, EmptyState, Navigation, ToastProvider, useToast } from "@unison/core";
+import { Button, DirectionProvider, EmptyState, LocaleProvider, Navigation, ToastProvider, useToast } from "@unison/core";
 
 type Lang = "en" | "ar";
 const copy = {
@@ -89,9 +89,11 @@ export function App() {
   }, [lang, dir]);
   return (
     <DirectionProvider direction={dir}>
-      <ToastProvider dir={dir} closeLabel={copy[lang].close}>
-        <Screen lang={lang} onLang={() => setLang(lang === "en" ? "ar" : "en")} />
-      </ToastProvider>
+      <LocaleProvider lang={lang}>
+        <ToastProvider dir={dir} closeLabel={copy[lang].close}>
+          <Screen lang={lang} onLang={() => setLang(lang === "en" ? "ar" : "en")} />
+        </ToastProvider>
+      </LocaleProvider>
     </DirectionProvider>
   );
 }

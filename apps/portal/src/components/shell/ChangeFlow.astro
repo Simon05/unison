@@ -1,0 +1,29 @@
+---
+// What happens to a change: one source, one check, every place. It plays twice when it comes into view, then rests on
+// its finished state; "Play again" starts it over. The checks are the parts of scripts/check.mjs.
+import FlowScene from './FlowScene.astro';
+const parts = [
+  ['One source', 'A colour, a size, a movement: each is set in one place only.'],
+  ['One check', 'Every change is tested before it goes in. If it breaks a rule, it is sent back with the reason.'],
+  ['Every place', 'Storybook, the Library, these pages and Claude all follow, in every look.'],
+];
+---
+<section class="fl" data-fl aria-labelledby="hm-flow">
+  <header class="fl-h">
+    <h2 class="hm-h" id="hm-flow">Change it once, and nothing drifts apart</h2>
+    <button type="button" class="fl-again" data-fl-again>Play again</button>
+  </header>
+  <ol class="fl-parts">
+    {parts.map(([t, d], i) => <li><FlowScene part={(i + 1) as 1 | 2 | 3} /><b>{t}</b><span>{d}</span></li>)}
+  </ol>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-fl]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const play = () => { root.removeAttribute('data-run'); void root.offsetWidth; root.setAttribute('data-run', ''); };
+    root.addEventListener('animationend', (e) => { if (e.animationName === 'fx-made') root.removeAttribute('data-run'); });
+    root.querySelector('[data-fl-again]')?.addEventListener('click', play);
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); play(); } }, { threshold: 0.5 });
+    seen.observe(root);
+  }
+</script>

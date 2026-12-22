@@ -41,7 +41,19 @@ Not React? Use the CSS variables from `@unison/tokens/css` and copy the look and
 5. **Dark mode works** without extra CSS.
 6. **Everyone can use it.** Keyboard path, visible focus, labels, 44px touch targets, AA contrast.
 7. **Motion comes from tokens.** Ease out, small distances, exits faster than enters, still when someone asks for less motion.
-8. **A look is a kit**, not custom CSS spread through an app.
+8. **A look is a kit**, not custom CSS spread through an app. A kit can change colour, type, size, and the corners of one kind of component through `shape.*`.
+9. **Calm surfaces.** `surface.raised` with `border.card` around it and `border.divider` inside. A line or a shadow, never both. No card inside a card.
+10. **Words come from the locale.** `LocaleProvider` gives the built-in words, dates and numbers in English or Arabic. Use `formatNumber` and `formatDate`, never a hand-made format.
+
+## Pick a look
+
+| Kit | Good for | How it feels |
+| --- | --- | --- |
+| `core` | Anything, and when you are not sure | Calm, neutral, blue |
+| `studio` | Tools people use all day: tables, admin, planning | Dense and precise. Small text, crisp corners, white panels on cool grey, teal |
+| `editorial` | Reading, marketing, a shop, a story | Warm and roomy. Serif titles, pill buttons, big type on paper, burnt orange |
+
+See all three next to each other in Storybook, **Kits / Side by side**.
 
 ## Read when needed
 
@@ -57,9 +69,12 @@ These are built from the repo. Never edit them.
 ## Build a screen
 
 1. Set `lang`, `dir` and `data-kit` on the html element. Leave `data-theme` out to follow the system.
-2. Import `@unison/tokens/fonts` and `@unison/tokens/css` once. Wrap the app in `DirectionProvider`, and in `ToastProvider` if it uses toasts.
+2. Import `@unison/tokens/fonts` and `@unison/tokens/css` once. Wrap the app in `DirectionProvider` and `LocaleProvider`, and in `ToastProvider` if it uses toasts.
 3. Compose Core components. Layout uses `--un-space-*` and `--un-layout-*`. Text uses the `.un-text-*` classes.
 4. One focal point, one accent, text aligned to the start.
+   - One title per page: `PageHeader`. Titles use the display font by themselves.
+   - Charts: `ChartCard`, `KpiStat` and `DataList`. Colours come from `color.data.*` in order, and each chart has a legend or labels, never colour alone.
+   - A question before something that cannot be undone: `AlertDialog`. Everything else: `Dialog`.
 5. Real words. Test long names, Arabic, empty, loading and error.
 6. Run `/unison:review`.
 

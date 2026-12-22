@@ -5,12 +5,12 @@
   --ct-hover: color-mix(in oklab, var(--un-color-content-primary) 4%, var(--un-color-surface-raised));
   --ct-track: color-mix(in oklab, var(--un-color-content-primary) 10%, transparent);
   display: grid; overflow: hidden;
-  border-radius: var(--un-radius-lg);
+  border-radius: var(--un-shape-card);
   background: var(--un-color-surface-raised);
-  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
   font-size: var(--un-font-size-sm);
 }
-.ct-toolbar { display: flex; align-items: center; gap: var(--un-space-3); padding: var(--un-space-3) var(--un-space-4); border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+.ct-toolbar { display: flex; align-items: center; gap: var(--un-space-3); padding: var(--un-space-3) var(--un-space-4); border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider); }
 /* Twelve rows tall unless the page sets --ct-height. The tint continues behind the scrollbar, so the header is never cut. */
 .ct-scroll { --ct-fit: min(var(--ct-height, calc(var(--ct-row) * 12 + var(--ct-head))), calc(var(--ct-row) * 20 + var(--ct-head))); max-block-size: var(--ct-fit); overflow: auto; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--un-color-content-primary) 22%, transparent) transparent; background: linear-gradient(var(--ct-hover) 0 0) no-repeat border-box 0 0 / 100% var(--ct-head); }
 /* With several pages the height stays put, so the pager does not move under the pointer on a short last page. */
@@ -25,14 +25,14 @@
   position: sticky; inset-block-start: 0; z-index: 1; block-size: var(--ct-head);
   background: var(--ct-hover); color: var(--un-color-content-secondary);
   font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium);
-  border-block-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider);
 }
-.ct tbody td { border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+.ct tbody td { border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider); }
 .ct-message { block-size: calc(var(--un-space-32) + var(--un-space-8)) !important; text-align: center !important; white-space: normal !important; }
 .ct-error > span { display: block; color: var(--un-color-status-error-content); }
 .ct-retry { margin-block-start: var(--un-space-3); min-block-size: var(--un-control-height-md); padding-inline: var(--un-space-4); border: var(--un-border-width-default) solid var(--un-color-border-strong); border-radius: var(--un-radius-md); background: transparent; color: var(--un-color-content-primary); font: inherit; font-weight: var(--un-font-weight-medium); cursor: pointer; }
 .ct-skeleton span { display: inline-block; inline-size: 70%; block-size: var(--un-space-2); border-radius: var(--un-radius-full); background: var(--ct-track); }
-.ct-foot { display: flex; align-items: center; justify-content: space-between; padding: var(--un-space-2) var(--un-space-4); border-block-start: var(--un-border-width-default) solid var(--un-color-border-subtle); color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
+.ct-foot { display: flex; align-items: center; justify-content: space-between; padding: var(--un-space-2) var(--un-space-4); border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
 .ct-pager { display: flex; gap: var(--un-space-1); }
 .ct-pager button { display: grid; place-items: center; padding: 0; inline-size: var(--un-control-height-sm); block-size: var(--un-control-height-sm); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-md); background: var(--un-color-surface-raised); color: var(--un-color-content-secondary); cursor: pointer; }
 .ct-pager button[aria-disabled='true'] { color: var(--un-color-content-disabled); border-color: var(--un-color-border-subtle); cursor: not-allowed; }

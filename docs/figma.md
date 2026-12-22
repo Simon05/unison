@@ -1,6 +1,6 @@
 # Figma (optional)
 
-Unison works without Figma. If you design in Figma, there is a ready file with the same tokens as variables, in light and dark, and the core components.
+Unison works without Figma. If you design in Figma, there is a ready file with the tokens as variables, in light and dark, and the core components. It still shows version 0.1.0: the newer components and the new Studio and Editorial are not in it yet.
 
 ## The Unison Figma file
 

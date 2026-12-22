@@ -1,7 +1,7 @@
 .un-drawer__backdrop { transition-duration: var(--un-duration-slower); transition-timing-function: var(--un-ease-drawer); }
 .un-drawer__backdrop[data-swiping] { transition-duration: var(--un-duration-instant); }
 
-.un-drawer__viewport { position: fixed; inset: 0; display: flex; pointer-events: none; }
+.un-drawer__viewport { position: fixed; inset: 0; display: flex; pointer-events: none; overflow: clip; /* focus moving into a drawer mid-slide must not scroll it into place */ }
 .un-drawer__viewport[data-side="inline-end"] { justify-content: flex-end; }
 .un-drawer__viewport[data-side="inline-start"] { justify-content: flex-start; }
 .un-drawer__viewport[data-side="bottom"] { align-items: flex-end; }
@@ -47,8 +47,8 @@
 .un-drawer[data-side="bottom"] {
   inline-size: 100%;
   max-block-size: calc(100% - var(--un-space-12));
-  border-start-start-radius: var(--un-radius-xl);
-  border-start-end-radius: var(--un-radius-xl);
+  border-start-start-radius: var(--un-shape-dialog);
+  border-start-end-radius: var(--un-shape-dialog);
   border-block-start: 1px solid var(--un-color-border-subtle);
   transform: translateY(var(--drawer-swipe-movement-y, 0px));
 }

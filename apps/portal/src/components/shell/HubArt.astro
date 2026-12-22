@@ -1,0 +1,48 @@
+---
+// One small object per hub, in the same style as the system picture, so each card is told apart by its shape.
+// On hover the parts move the way that hub works: pieces fan out, a switch slides, a missing piece drops in.
+import Solid from './Solid.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+const at = { cx: 160, cy: 78 };
+const flat = (cy: number) => `matrix(0.866 0.36 -0.866 0.36 160 ${cy})`;
+---
+<svg class={`art art-${id}`} viewBox="0 0 320 160" aria-hidden="true">
+  {id === 'kits' && <g>
+    <rect class="shade" x="-24" y="-24" width="48" height="48" transform={`${flat(104)} matrix(2 -1 -1 2 0 0)`} filter="url(#gl-blur-s)" />
+    <Solid {...at} class="up" i={0} x={-83} y={29} w={54} h={54} r={5} tone="paper" depth={14} />
+    <Solid {...at} class="up" i={1} x={-27} y={-27} w={54} h={54} r={16} tone="accent" depth={14} />
+    <Solid {...at} class="up" i={2} x={29} y={-83} w={54} h={54} r={27} tone="soft" depth={14} />
+  </g>}
+  {id === 'storybook' && <g>
+    <rect class="shade" x="-60" y="-60" width="120" height="120" transform={flat(104)} filter="url(#gl-blur-s)" />
+    <Solid {...at} x={-66} y={-66} w={132} h={132} r={14} tone="paper" depth={8} />
+    <Solid {...at} z={7} x={-46} y={-44} w={92} h={40} r={20} tone="accent" depth={7} />
+    <Solid {...at} class="knob" z={11} x={-41} y={-39} w={30} h={30} r={15} tone="paper" depth={4} />
+    <Solid {...at} z={5} x={-46} y={14} w={40} h={32} r={8} tone="soft" depth={5} />
+    <Solid {...at} z={5} x={6} y={14} w={40} h={32} r={8} tone="soft" depth={5} />
+  </g>}
+  {id === 'library' && <g>
+    <rect class="shade" x="-46" y="-46" width="92" height="92" transform={flat(114)} filter="url(#gl-blur-s)" />
+    {['paper', 'soft', 'paper', 'accent'].map((tone, i) => <Solid cx={160} cy={100} class="leaf" i={i} z={i * 15} x={-48} y={-48} w={96} h={96} r={13} tone={tone} depth={6} />)}
+  </g>}
+  {id === 'plugin' && <g>
+    <rect class="shade" x="-58" y="-58" width="116" height="116" transform={flat(106)} filter="url(#gl-blur-s)" />
+    <Solid {...at} cy={86} x={-61} y={-61} w={58} h={58} r={12} tone="paper" depth={11} />
+    <Solid {...at} cy={86} x={3} y={-61} w={58} h={58} r={12} tone="soft" depth={11} />
+    <Solid {...at} cy={86} x={-61} y={3} w={58} h={58} r={12} tone="paper" depth={11} />
+    <Solid {...at} cy={86} class="drop" z={26} x={3} y={3} w={58} h={58} r={12} tone="accent" depth={11} />
+  </g>}
+  {id === 'tokens' && <g>
+    <rect class="shade" x="-22" y="-22" width="44" height="44" transform={`${flat(116)} matrix(2 -1 -1 2 0 0)`} filter="url(#gl-blur-s)" />
+    {[['paper', 10], ['soft', 24], ['accent', 40], ['ink', 58]].map(([tone, h], i) => <Solid cx={70 + i * 60} cy={112} class="grow" i={i} z={Number(h)} x={-21} y={-21} w={42} h={42} r={21} tone={String(tone)} depth={Number(h)} />)}
+  </g>}
+  {id === 'guides' && <g>
+    <rect class="shade" x="-60" y="-60" width="120" height="120" transform={flat(104)} filter="url(#gl-blur-s)" />
+    <Solid {...at} x={-66} y={-66} w={132} h={132} r={14} tone="paper" depth={8} />
+    {[-46, -11, 24].map((y, i) => <g>
+      <Solid {...at} class="up" i={i} z={6} x={-48} y={y} w={22} h={22} r={11} tone="accent" depth={6} />
+      <Solid {...at} z={4} x={-14} y={y + 4} w={[62, 46, 54][i]} h={14} r={7} tone="soft" depth={4} />
+    </g>)}
+  </g>}
+</svg>

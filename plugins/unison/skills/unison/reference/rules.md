@@ -20,6 +20,8 @@ Unison is one **Core** that every app shares, plus **kits** that change token va
 10. **No secrets and no real people or companies** in code, demos or pictures. The check looks for words on the private list in `scripts/no-leaks.json`.
 11. **Turn a correction into a check.** If a script can catch a mistake, write the script. If not, add a rule to `DESIGN.md`.
 12. **`pnpm check` passes before every commit.**
+13. **Ask before you add.** Build what was asked. No extra pages, sections, options or names "while you are there".
+14. **Verify, never guess.** Read a value, path or count from the repo before writing it anywhere.
 
 ## Commands
 

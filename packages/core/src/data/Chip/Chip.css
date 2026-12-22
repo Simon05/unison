@@ -1,0 +1,100 @@
+.un-chip {
+  --_bg: var(--_soft);
+  --_fg: var(--_ink);
+  --_border: transparent;
+  --_h: var(--un-control-height-sm);
+  --_px: var(--un-space-3);
+  --_fs: var(--un-font-size-sm);
+  --_touch: calc(var(--un-space-10) + var(--un-space-1));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  block-size: var(--_h);
+  border: var(--un-border-width-default) solid var(--_border);
+  border-radius: var(--un-shape-chip);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--_fs);
+  font-weight: var(--un-font-weight-medium);
+  line-height: var(--un-font-line-height-snug);
+  white-space: nowrap;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: var(--un-duration-fast);
+  transition-timing-function: var(--un-ease-out);
+}
+.un-chip[data-size="sm"] { --_h: var(--un-control-height-xs); --_px: var(--un-space-2); --_fs: var(--un-font-size-xs); }
+
+.un-chip[data-appearance="solid"] { --_bg: var(--_solid); --_fg: var(--_on-solid); }
+.un-chip[data-appearance="flat"] { --_bg: var(--_soft); --_fg: var(--_ink); }
+.un-chip[data-appearance="outline"] { --_bg: transparent; --_fg: var(--_ink); --_border: var(--_line); }
+.un-chip[data-appearance="faded"] { --_bg: var(--_soft); --_fg: var(--_ink); --_border: var(--_line); }
+.un-chip[data-selected] { --_bg: var(--_solid); --_fg: var(--_on-solid); --_border: transparent; }
+.un-chip[data-disabled] { --_bg: var(--un-color-surface-subtle); --_fg: var(--un-color-content-disabled); --_border: transparent; }
+
+.un-chip__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--un-space-1);
+  min-inline-size: 0;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: var(--_px);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.un-chip[data-removable] .un-chip__main { padding-inline-end: var(--un-space-1); }
+button.un-chip__main { cursor: pointer; position: relative; }
+button.un-chip__main::before { content: ""; position: absolute; inset-inline: 0; inset-block: min(0px, calc((var(--_h) - var(--_touch)) / 2)); }
+@media (pointer: fine) { button.un-chip__main::before { content: none; } }
+.un-chip[data-disabled] .un-chip__main { cursor: not-allowed; }
+.un-chip__label { overflow: hidden; text-overflow: ellipsis; padding-block: calc(var(--un-space-1) / 2); line-height: var(--un-font-line-height-snug); }
+.un-chip__icon { display: inline-flex; align-items: center; flex: none; }
+
+.un-chip__remove {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--_h) - var(--un-space-2));
+  block-size: calc(var(--_h) - var(--un-space-2));
+  margin-inline-end: var(--un-space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--un-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--un-duration-fast);
+  transition-timing-function: var(--un-ease-out);
+}
+.un-chip__remove::before { content: ""; position: absolute; inset: calc(var(--un-space-1) * -1); }
+.un-chip__remove:disabled { cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) {
+  .un-chip[data-selectable]:not([data-selected]):not([data-disabled]):hover { background-color: var(--_soft-strong); }
+  .un-chip[data-selectable][data-appearance="solid"]:not([data-disabled]):hover { filter: brightness(0.92); }
+  .un-chip__remove:not(:disabled):hover { background-color: color-mix(in srgb, currentColor 16%, transparent); }
+}
+.un-chip__main:active:not(:disabled) { transform: scale(var(--un-press-scale)); }
+.un-chip:has(.un-chip__main:focus-visible),
+.un-chip:has(.un-chip__remove:focus-visible) {
+  box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus);
+}
+.un-chip__main:focus-visible, .un-chip__remove:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .un-chip, .un-chip__remove { transition-duration: var(--un-duration-instant); } .un-chip__main:active { transform: none; } }
+
+.un-chip:lang(ar), [dir="rtl"] .un-chip { letter-spacing: 0; }

@@ -1,14 +1,14 @@
 // What a variant is for, how it behaves and what it is made of. The long parts stay folded until someone wants them.
-import { useRef, useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Ico } from './Ico';
-import { GOOD_FOR, at, cap, kindLabel, type Piece, type Variant } from '../lib/library';
+import { GOOD_FOR, cap, kindLabel, type Piece, type Variant } from '../lib/library';
 import { useCopy } from './controls';
 
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
-function Fold({ title, note, children, onOpen }: { title: string; note?: string; children: ReactNode; onOpen?: () => void }) {
+function Fold({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
-    <details className="fold" onToggle={(e) => e.currentTarget.open && onOpen?.()}>
+    <details className="fold">
       <summary><span className="fold-title">{title}</span>{note && <span className="fold-note">{note}</span>}<Ico name="chevron-down" className="fold-arrow" /></summary>
       <div className="fold-body">{children}</div>
     </details>
@@ -28,17 +28,6 @@ function Token({ name }: { name: string }) {
 }
 
 export function Details({ piece, variant }: { piece: Piece; variant: Variant }) {
-  const [code, setCode] = useState<string | 'error' | null>(null);
-  const asked = useRef(false);
-  const loadCode = async () => {
-    if (asked.current) return;
-    asked.current = true;
-    try {
-      const res = await fetch(at(`/code/${piece.id}/${variant.id}/`));
-      if (!res.ok) throw new Error(String(res.status));
-      setCode(await res.text());
-    } catch { asked.current = false; setCode('error'); }
-  };
   const groups = Object.entries(variant.tokens.reduce<Record<string, string[]>>((all, t) => {
     const g = t.replace('--un-', '').split('-')[0];
     (all[g] ??= []).push(t);
@@ -51,6 +40,7 @@ export function Details({ piece, variant }: { piece: Piece; variant: Variant }) 
     ['Good for', variant.goodFor.map((g, i) => (i ? GOOD_FOR[g].toLowerCase() : GOOD_FOR[g])).join(', ')],
     ['Needs', variant.libraries.length ? variant.libraries.join(', ') : 'React only'],
     ...(variant.uses?.length ? [['Built with', variant.uses.join(', ')] as [string, ReactNode]] : []),
+    ['Files', variant.files.join(', ')],
     ['Version', variant.version],
     ['Added', `${day(variant.created)} by ${variant.author}`],
     ...(variant.inspiration?.url ? [['Inspired by', <a href={variant.inspiration.url} target="_blank" rel="noopener">Reference</a>] as [string, ReactNode]] : []),
@@ -62,8 +52,8 @@ export function Details({ piece, variant }: { piece: Piece; variant: Variant }) 
         <h2>{variant.name}</h2>
         <p className="lead">{variant.summary}</p>
         <div className="when">
-          <section><h3>Use it for</h3><p>{variant.whenToUse}</p></section>
-          {variant.whenNotToUse && <section><h3>Skip it for</h3><p>{variant.whenNotToUse}</p></section>}
+          <section><h3>When to use</h3><p>{variant.whenToUse}</p></section>
+          {variant.whenNotToUse && <section><h3>When not to use</h3><p>{variant.whenNotToUse}</p></section>}
         </div>
         <div className="folds">
           {variant.motion?.length ? <Fold title="Motion"><ul>{variant.motion.map((m) => <li key={m}>{m}</li>)}</ul></Fold> : null}
@@ -76,11 +66,6 @@ export function Details({ piece, variant }: { piece: Piece; variant: Variant }) 
                 <div className="token-group" key={g}><h4>{cap(g)}</h4><div className="tokens">{all.map((t) => <Token key={t} name={t} />)}</div></div>
               ))}
             </div>
-          </Fold>
-          <Fold title="Code" note={variant.files.join(', ')} onOpen={loadCode}>
-            {code === 'error' ? <p>The code could not load. Close this and open it again.</p>
-              : code ? <div className="code" dangerouslySetInnerHTML={{ __html: code }} />
-              : <p role="status" className="code-wait">Loading the code</p>}
           </Fold>
         </div>
       </div>

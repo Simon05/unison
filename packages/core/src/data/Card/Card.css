@@ -1,0 +1,54 @@
+.un-card {
+  --_pad: var(--un-space-4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
+  border-radius: var(--un-shape-card);
+  background-color: var(--un-color-surface-raised);
+  color: var(--un-color-content-primary);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-md);
+  line-height: var(--un-font-line-height-normal);
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: var(--un-duration-base);
+  transition-timing-function: var(--un-ease-out);
+}
+.un-card[data-padding="none"] { --_pad: 0px; }
+.un-card[data-padding="sm"] { --_pad: var(--un-space-3); }
+.un-card[data-padding="lg"] { --_pad: var(--un-space-6); }
+/* Shadow instead of a line, never both. The border stays in layout as transparent so nothing shifts. */
+.un-card[data-appearance="shadow"] { border-color: transparent; box-shadow: var(--un-shadow-sm); }
+
+.un-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--un-space-3); padding: var(--_pad) var(--_pad) 0; }
+.un-card__heading { display: flex; flex-direction: column; gap: calc(var(--un-space-1) / 2); min-inline-size: 0; }
+.un-card__title { font-family: var(--un-font-family-display); margin: 0; font-size: var(--un-font-size-lg); font-weight: var(--un-font-weight-semibold); line-height: var(--un-font-line-height-snug); overflow-wrap: anywhere; }
+.un-card__description { margin: 0; font-size: var(--un-font-size-sm); color: var(--un-color-content-secondary); }
+.un-card__header-action { position: relative; z-index: 1; flex: none; }
+.un-card__body { padding: var(--_pad); }
+.un-card__header + .un-card__body { padding-block-start: var(--un-space-3); }
+.un-card__footer { padding: var(--un-space-3) var(--_pad); border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
+
+/* The one link covers the card. Anything that must stay clickable sits above it (header action, footer buttons). */
+.un-card__link { color: inherit; text-decoration: none; }
+.un-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.un-card__footer :is(a, button) { position: relative; z-index: 1; }
+.un-card__link:focus-visible { outline: none; }
+.un-card__link:focus-visible::after {
+  box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .un-card[data-interactive]:hover { transform: translateY(calc(var(--un-hover-lift) * -1)); border-color: transparent; box-shadow: var(--un-shadow-md); }
+}
+.un-card[data-interactive]:active { transform: scale(var(--un-press-scale)); }
+.un-card[data-selected] { border-color: var(--un-color-accent-base); background-color: var(--un-color-accent-subtle); }
+.un-card[data-selected][data-appearance="shadow"] { border-color: transparent; box-shadow: 0 0 0 var(--un-border-width-strong) var(--un-color-accent-base); }
+@media (prefers-reduced-motion: reduce) {
+  .un-card { transition-duration: var(--un-duration-instant); }
+  .un-card[data-interactive]:hover, .un-card[data-interactive]:active { transform: none; }
+}
+.un-card:lang(ar), [dir="rtl"] .un-card { letter-spacing: 0; }

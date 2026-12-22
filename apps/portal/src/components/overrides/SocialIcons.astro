@@ -1,0 +1,11 @@
+---
+// Top bar: the two sister sites as quiet buttons, then the code.
+import { Icon } from '@unison/icons';
+import { BookOpen01Icon, DashboardSquare01Icon, GithubIcon } from '@hugeicons/core-free-icons';
+import { REPO, SITES } from '../../lib/site';
+---
+<nav class="tb" aria-label="Other Unison sites">
+  <a class="tb-btn" href={`${SITES.library}/`}><Icon icon={DashboardSquare01Icon} size="sm" /><span>Library</span></a>
+  <a class="tb-btn" href={`${SITES.storybook}/`}><Icon icon={BookOpen01Icon} size="sm" /><span>Storybook</span></a>
+  {REPO && <a class="tb-icon" href={REPO} aria-label="GitHub"><Icon icon={GithubIcon} size="md" /></a>}
+</nav>

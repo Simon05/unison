@@ -21,7 +21,7 @@
   min-block-size: calc(var(--un-space-10) + var(--un-space-1));
   padding-inline: var(--un-space-4);
   border: 0;
-  border-radius: var(--un-radius-sm);
+  border-radius: var(--un-shape-tab);
   background: transparent;
   color: var(--un-color-content-secondary);
   font-family: inherit;
@@ -58,7 +58,7 @@
   transform: translateX(var(--active-tab-left));
   transition-property: transform, inline-size, block-size;
   /* Sliding selection indicator: duration.slow + ease.drawer (decisive start, soft stop). */
-  transition-duration: var(--un-duration-slow);
+  transition-duration: var(--un-duration-moderate);
   transition-timing-function: var(--un-ease-drawer);
   pointer-events: none;
 }

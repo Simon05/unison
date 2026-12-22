@@ -1,0 +1,425 @@
+/* The ring's place and the chip's progress are plain numbers that transition; lengths are worked out from them.
+   So a move glides from wherever it is, while a resize, which changes only the lengths, lands at once. */
+@property --_otp-slot { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --_otp-past { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --_otp-morph { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.un-otp-input {
+  --_text-line: var(--un-font-line-height-snug);
+  --_box-max: var(--un-control-height-md);
+  --_radius: var(--un-radius-md);
+  --_digit: var(--un-font-size-lg);
+  --_box-gap: var(--un-space-2);
+  --_justify: flex-start;
+  container: un-otp-input / inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  font-family: var(--un-font-family-sans);
+  color: var(--un-color-content-primary);
+}
+.un-otp-input *,
+.un-otp-input *::before,
+.un-otp-input *::after { box-sizing: border-box; }
+.un-otp-input[data-size="sm"] {
+  --_box-max: var(--un-control-height-sm);
+  --_radius: var(--un-radius-sm);
+  --_digit: var(--un-font-size-md);
+  --_box-gap: calc(var(--un-space-1) * 1.5);
+}
+.un-otp-input[data-size="lg"] {
+  --_box-max: var(--un-control-height-lg);
+  --_radius: var(--un-radius-md);
+  --_digit: var(--un-font-size-2xl);
+  --_box-gap: var(--un-space-3);
+}
+.un-otp-input[data-align="center"] { --_justify: center; }
+.un-otp-input:lang(ar),
+[dir="rtl"] .un-otp-input { --_text-line: var(--un-font-line-height-arabic-snug); letter-spacing: 0; }
+
+/* ---------- Boxes ---------- */
+
+.un-otp-input__stage {
+  --_gap: var(--_box-gap);
+  --_dash: var(--un-space-2);
+  --_edge: var(--un-focus-ring-width);
+  --_gaps: calc((var(--_boxes) + var(--_dashes) - 1) * var(--_gap));
+  /* Every box gives up the same share when the row would not fit. */
+  --_box: max(0px, min(var(--_box-max), (100cqi - 2 * var(--_edge) - var(--_dashes) * var(--_dash) - var(--_gaps)) / var(--_boxes)));
+  --_tall: calc(var(--_box) + var(--un-space-1));
+  --_row: calc(var(--_boxes) * var(--_box) + var(--_dashes) * var(--_dash) + var(--_gaps));
+  position: relative;
+  display: flex;
+  justify-content: var(--_justify);
+  padding: var(--_edge);
+}
+@container un-otp-input (width < 340px) {
+  .un-otp-input__stage {
+    --_gap: calc(var(--un-space-1) * 1.5);
+    --_dash: calc(var(--un-space-1) * 1.5);
+  }
+}
+
+.un-otp-input__row { position: relative; flex: none; inline-size: var(--_row); }
+.un-otp-input__boxes { display: flex; align-items: center; gap: var(--_gap); }
+
+.un-otp-input__box {
+  --_start: calc(var(--_index) * (var(--_box) + var(--_gap)) + var(--_past) * (var(--_dash) + var(--_gap)));
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_box);
+  block-size: var(--_tall);
+  overflow: clip;
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--un-color-surface-raised);
+  color: var(--un-color-content-primary);
+  font-size: min(var(--_digit), var(--_box) * 0.45);
+  font-weight: var(--un-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition:
+    background-color var(--un-duration-base) var(--un-ease-out),
+    border-color var(--un-duration-base) var(--un-ease-out),
+    color var(--un-duration-base) var(--un-ease-out),
+    transform var(--un-duration-layout) var(--un-ease-out),
+    opacity var(--un-duration-fast) var(--un-ease-out);
+}
+.un-otp-input__dash {
+  flex: none;
+  inline-size: var(--_dash);
+  block-size: var(--un-border-width-strong);
+  border-radius: var(--un-radius-full);
+  background-color: var(--un-color-border-strong);
+  transition: opacity var(--un-duration-fast) var(--un-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .un-otp-input[data-look="idle"]:not([data-disabled]) .un-otp-input__row:hover .un-otp-input__box { border-color: var(--un-color-border-strong); }
+}
+
+/* The real text field lies over the boxes and takes every click, key and paste; its own drawing stays invisible. */
+.un-otp-input__field {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  outline: none;
+  appearance: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  text-shadow: none;
+  /* iOS zooms into any field with text under 16px. */
+  font-size: var(--un-font-size-lg);
+  font-family: inherit;
+  cursor: text;
+}
+.un-otp-input__field::selection { background: transparent; color: transparent; }
+/* The browser's autofill tint would cover the boxes. */
+.un-otp-input__field:autofill { opacity: 0; }
+.un-otp-input__field:read-only,
+.un-otp-input__field:disabled { cursor: default; }
+@media (forced-colors: active) { .un-otp-input__field { opacity: 0; } }
+
+/* ---------- Ring and caret ---------- */
+
+.un-otp-input__ring {
+  --_line: var(--un-color-border-focus);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--_box);
+  block-size: var(--_tall);
+  border: var(--un-border-width-default) solid var(--_line);
+  border-radius: var(--_radius);
+  box-shadow: 0 0 0 var(--un-focus-ring-width) color-mix(in oklab, var(--_line) 28%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--_otp-slot) * (var(--_box) + var(--_gap)) + var(--_otp-past) * (var(--_dash) + var(--_gap))));
+  transition:
+    --_otp-slot var(--un-duration-layout) var(--un-ease-standard),
+    --_otp-past var(--un-duration-layout) var(--un-ease-standard),
+    opacity var(--un-duration-fast) var(--un-ease-out);
+}
+.un-otp-input__ring[data-shown] { opacity: 1; }
+.un-otp-input__caret {
+  inline-size: calc(var(--un-border-width-strong) * 0.75);
+  block-size: min(var(--un-space-5), var(--_box) * 0.45);
+  border-radius: var(--un-radius-full);
+  background-color: var(--un-color-border-focus);
+  animation: un-otp-input-blink calc(var(--un-duration-slower) * 2.2) var(--un-ease-in-out) infinite;
+}
+@keyframes un-otp-input-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---------- Characters ---------- */
+
+.un-otp-input__glyph { display: grid; place-items: center; }
+.un-otp-input__dot {
+  inline-size: calc(var(--_box) * 0.22);
+  block-size: calc(var(--_box) * 0.22);
+  border-radius: var(--un-radius-full);
+  background-color: currentColor;
+}
+.un-otp-input__glyph[data-motion="enter"] {
+  animation: un-otp-input-enter var(--un-duration-moderate) var(--un-ease-out) backwards;
+  animation-delay: min(var(--_rank) * var(--un-duration-stagger), var(--un-duration-stagger-max));
+}
+.un-otp-input__glyph[data-motion="leave"] {
+  animation: un-otp-input-leave var(--un-duration-base) var(--un-ease-out) forwards;
+  animation-delay: calc(var(--_from-end) * var(--un-duration-stagger) / 1.5);
+}
+@keyframes un-otp-input-enter {
+  from { opacity: 0; filter: blur(calc(var(--un-space-1) / 2)); transform: translateY(var(--un-space-1)) scale(var(--un-enter-scale)); }
+}
+@keyframes un-otp-input-leave {
+  to { opacity: 0; filter: blur(calc(var(--un-space-1) / 2)); transform: translateY(calc(var(--un-space-1) * -1)) scale(var(--un-enter-scale)); }
+}
+
+/* ---------- Verifying ---------- */
+
+.un-otp-input[data-look="verifying"] .un-otp-input__box {
+  background-color: var(--un-color-surface-subtle);
+  border-color: var(--un-color-border-subtle);
+  color: var(--un-color-content-secondary);
+}
+.un-otp-input[data-look="verifying"] .un-otp-input__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--un-color-surface-raised) 80%, transparent) 50%, transparent 80%);
+  transform: translateX(-120%);
+  animation: un-otp-input-light calc(var(--un-duration-slower) * 2.6) var(--un-ease-linear) infinite;
+  animation-delay: calc(var(--_index) * var(--un-duration-stagger) * 2);
+}
+@keyframes un-otp-input-light {
+  from { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+
+/* ---------- Error ---------- */
+
+.un-otp-input[data-look="error"] .un-otp-input__box {
+  background-color: color-mix(in oklab, var(--un-color-status-error-bg) 45%, var(--un-color-surface-raised));
+  border-color: color-mix(in oklab, var(--un-color-status-error-border) 60%, var(--un-color-surface-raised));
+  color: var(--un-color-status-error-content);
+}
+.un-otp-input[data-look="error"] .un-otp-input__ring { --_line: var(--un-color-status-error-border); }
+
+.un-otp-input__error {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--un-duration-layout) var(--un-ease-out),
+    visibility var(--un-duration-instant) var(--un-duration-layout);
+}
+.un-otp-input__error[data-open] { grid-template-rows: 1fr; visibility: visible; transition-delay: var(--un-duration-instant); }
+.un-otp-input__error-clip { min-block-size: 0; overflow: hidden; }
+.un-otp-input__error-body {
+  display: flex;
+  justify-content: var(--_justify);
+  align-items: flex-start;
+  gap: calc(var(--un-space-1) * 1.5);
+  padding-block-start: var(--un-space-2);
+  padding-inline: var(--un-focus-ring-width);
+  color: var(--un-color-status-error-content);
+  font-size: var(--un-font-size-sm);
+  line-height: var(--_text-line);
+  opacity: 0;
+  transform: translateY(calc(var(--un-space-1) * -1));
+  transition:
+    opacity var(--un-duration-base) var(--un-ease-out),
+    transform var(--un-duration-layout) var(--un-ease-out);
+}
+.un-otp-input__error[data-open] .un-otp-input__error-body { opacity: 1; transform: none; transition-delay: var(--un-duration-stagger); }
+.un-otp-input__alert {
+  flex: none;
+  inline-size: calc(var(--un-font-size-sm) * var(--_text-line));
+  block-size: calc(var(--un-font-size-sm) * var(--_text-line));
+  padding: calc(var(--un-space-1) / 2);
+}
+.un-otp-input .un-otp-input__alert > svg { display: block; inline-size: 100%; block-size: 100%; }
+.un-otp-input__error-text { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* ---------- Success ---------- */
+
+.un-otp-input[data-look="success"] .un-otp-input__box {
+  opacity: 0;
+  transform: translateX(calc((var(--_row) - var(--_box)) / 2 - var(--_start))) scale(var(--un-enter-scale));
+  transition:
+    transform var(--un-duration-layout) var(--un-ease-out),
+    opacity var(--un-duration-base) var(--un-ease-out) var(--un-duration-press);
+}
+.un-otp-input[data-look="success"] .un-otp-input__dash { opacity: 0; transition-duration: var(--un-duration-base); }
+
+/* One frame that starts as wide as the row and narrows round its text: --_otp-morph goes from 0 (row) to 1 (chip). */
+.un-otp-input__chip {
+  --_end: min(var(--_chip-content, 0px) + 2 * var(--un-border-width-default), 100cqi);
+  --_middle: calc(var(--_edge) + var(--_row) / 2);
+  --_end-start: clamp(0px, var(--_middle) - var(--_end) / 2, 100cqi - var(--_end));
+  --_otp-morph: 0;
+  position: absolute;
+  inset-block-start: var(--_edge);
+  inset-inline-start: calc(var(--_middle) - var(--_row) / 2 + (var(--_end-start) - var(--_middle) + var(--_row) / 2) * var(--_otp-morph));
+  display: grid;
+  grid-template-columns: max-content;
+  place-content: center;
+  inline-size: calc(var(--_row) + (var(--_end) - var(--_row)) * var(--_otp-morph));
+  block-size: var(--_tall);
+  overflow: clip;
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--un-color-surface-raised);
+  color: var(--un-color-status-success-content);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    --_otp-morph var(--un-duration-layout) var(--un-ease-out),
+    opacity var(--un-duration-fast) var(--un-ease-out),
+    background-color var(--un-duration-fast) var(--un-ease-out),
+    border-color var(--un-duration-fast) var(--un-ease-out);
+}
+.un-otp-input[data-align="center"] .un-otp-input__chip { --_middle: 50cqi; }
+.un-otp-input[data-look="success"] .un-otp-input__chip {
+  --_otp-morph: 1;
+  opacity: 1;
+  border-color: var(--un-color-status-success-border);
+  background-color: var(--un-color-status-success-bg);
+  transition:
+    --_otp-morph var(--un-duration-open) var(--un-ease-out) var(--un-duration-base),
+    opacity var(--un-duration-fast) var(--un-ease-out) var(--un-duration-press),
+    background-color var(--un-duration-slow) var(--un-ease-out) var(--un-duration-moderate),
+    border-color var(--un-duration-slow) var(--un-ease-out) var(--un-duration-moderate);
+}
+.un-otp-input__chip-content {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--un-space-1) * 1.5);
+  inline-size: max-content;
+  max-inline-size: calc(100cqi - 2 * var(--un-border-width-default));
+  padding-inline: calc(var(--un-space-3) - var(--un-border-width-default)) calc(var(--un-space-4) - var(--un-border-width-default));
+  font-size: var(--un-font-size-sm);
+  font-weight: var(--un-font-weight-medium);
+  line-height: var(--_text-line);
+  opacity: 0;
+  transition: opacity var(--un-duration-fast) var(--un-ease-out);
+}
+.un-otp-input[data-look="success"] .un-otp-input__chip-content { opacity: 1; transition: opacity var(--un-duration-moderate) var(--un-ease-out) var(--un-duration-open); }
+.un-otp-input__chip-text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.un-otp-input__tick {
+  display: flex;
+  flex: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--un-duration-fast) var(--un-ease-out);
+}
+.un-otp-input[data-look="success"] .un-otp-input__tick {
+  clip-path: inset(0);
+  transition: clip-path var(--un-duration-slow) var(--un-ease-out) calc(var(--un-duration-open) + var(--un-duration-fast));
+}
+
+.un-otp-input__tick > svg { inline-size: var(--un-icon-size-sm); block-size: var(--un-icon-size-sm); }
+
+/* ---------- Resend line ---------- */
+
+.un-otp-input__resend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: var(--_justify);
+  gap: var(--un-space-1) var(--un-space-2);
+  min-block-size: var(--un-control-height-sm);
+  margin-block-start: var(--un-space-3);
+  padding-inline: var(--un-focus-ring-width);
+  font-size: var(--un-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--_text-line);
+  transition: opacity var(--un-duration-base) var(--un-ease-out), visibility var(--un-duration-instant);
+}
+.un-otp-input__resend[data-gone] { opacity: 0; visibility: hidden; transition-delay: var(--un-duration-instant), var(--un-duration-base); }
+.un-otp-input__question { min-inline-size: 0; overflow-wrap: anywhere; color: var(--un-color-content-tertiary); }
+@container un-otp-input (width < 250px) { .un-otp-input__question { display: none; } }
+.un-otp-input__countdown { color: var(--un-color-content-secondary); }
+.un-otp-input__countdown[data-swapped],
+.un-otp-input__resend-button[data-swapped] { animation: un-otp-input-swap var(--un-duration-moderate) var(--un-ease-out); }
+@keyframes un-otp-input-swap {
+  from { opacity: 0; filter: blur(calc(var(--un-space-1) / 2)); transform: translateY(calc(var(--un-space-1) * 0.75)); }
+}
+
+.un-otp-input__resend-button {
+  position: relative;
+  min-block-size: var(--un-control-height-sm);
+  margin: 0;
+  padding: 0 var(--un-space-3);
+  border: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  border-radius: var(--un-radius-sm);
+  background-color: transparent;
+  color: var(--un-color-content-primary);
+  font: inherit;
+  font-weight: var(--un-font-weight-medium);
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--un-duration-press) var(--un-ease-out),
+    border-color var(--un-duration-press) var(--un-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .un-otp-input__resend-button:hover:not(:disabled) { background-color: var(--un-color-state-hover); border-color: var(--un-color-border-default); }
+}
+.un-otp-input__resend-button:active:not(:disabled) { background-color: var(--un-color-state-pressed); }
+.un-otp-input__resend-button:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: 0; }
+.un-otp-input__resend-button:disabled { color: var(--un-color-content-disabled); cursor: default; }
+@media (pointer: coarse) {
+  .un-otp-input__resend-button::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: var(--un-control-target-min);
+    transform: translateY(-50%);
+  }
+}
+
+/* ---------- Disabled ---------- */
+
+.un-otp-input[data-disabled] .un-otp-input__box {
+  background-color: var(--un-color-surface-subtle);
+  border-color: var(--un-color-border-subtle);
+  color: var(--un-color-content-disabled);
+}
+.un-otp-input[data-disabled] .un-otp-input__dash { background-color: var(--un-color-border-subtle); }
+
+/* ---------- Announcements ---------- */
+
+.un-otp-input__notice {
+  position: absolute;
+  inline-size: var(--un-border-width-default);
+  block-size: var(--un-border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Reduced motion: every end state at once ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .un-otp-input *,
+  .un-otp-input *::before,
+  .un-otp-input *::after {
+    animation: none !important;
+    transition-duration: var(--un-duration-instant) !important;
+    transition-delay: var(--un-duration-instant) !important;
+  }
+}

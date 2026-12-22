@@ -10,8 +10,8 @@
   box-sizing: border-box;
   background-color: var(--un-color-surface-overlay);
   color: var(--un-color-content-primary);
-  border: 1px solid var(--un-color-border-subtle);
-  border-radius: var(--un-radius-lg);
+  border: 1px solid var(--un-color-border-card);
+  border-radius: var(--un-shape-menu);
   box-shadow: var(--un-shadow-md);
   font-family: var(--un-font-family-sans);
   font-size: var(--un-font-size-sm);
@@ -35,6 +35,7 @@
 .un-overlay-anim[data-instant] { transition-duration: var(--un-duration-instant); }
 
 .un-overlay-title {
+  font-family: var(--un-font-family-display);
   margin: 0;
   font-size: var(--un-font-size-md);
   font-weight: var(--un-font-weight-semibold);
@@ -66,7 +67,7 @@
   block-size: var(--un-control-height-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-button);
   background: transparent;
   color: var(--un-color-content-secondary);
   cursor: pointer;

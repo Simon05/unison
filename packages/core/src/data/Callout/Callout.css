@@ -9,7 +9,7 @@
   box-sizing: border-box;
   padding: var(--un-space-4);
   border: 1px solid var(--_border);
-  border-radius: var(--un-radius-lg);
+  border-radius: var(--un-shape-message);
   /* Tint softened toward the raised surface: calm in both themes, text contrast unchanged. */
   background-color: color-mix(in srgb, var(--_bg) 55%, var(--un-color-surface-raised));
   color: var(--_fg);
@@ -39,7 +39,7 @@
   margin: calc(var(--un-space-2) * -1);
   padding: 0;
   border: 0;
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-button);
   background: transparent;
   color: inherit;
   cursor: pointer;

@@ -6,7 +6,7 @@ It comes with a pattern Library, a docs site and a plugin for AI agents. English
 
 **Docs:** [unison-ds-docs.pages.dev](https://unison-ds-docs.pages.dev) · **Storybook:** [unison-ds-storybook.pages.dev](https://unison-ds-storybook.pages.dev) · **Library:** [unison-ds-library.pages.dev](https://unison-ds-library.pages.dev) · **Figma:** [download the file](https://github.com/Simon05/unison/releases/latest/download/Unison-Core-Components.fig)
 
-![The same dashboard in three kits: Core in blue, Studio in teal and compact, Editorial in orange and large](docs/screenshot.webp)
+![The same page in three looks: Core in blue, Studio in teal and dense, Editorial in orange with serif titles](docs/screenshot.webp)
 
 ## Start
 
@@ -34,10 +34,10 @@ The components open at http://localhost:6006. Each step with its expected output
 
 | Part | Count |
 | --- | --- |
-| Tokens, in light and dark | 290 |
-| Core components | 20 |
+| Tokens, in light and dark | 321 |
+| Core components | 58 |
 | Example kits | 2 |
-| Library pieces | 3, in 10 variants |
+| Library pieces | 6, in 21 variants |
 | Agent skills | 9 |
 
 ## Docs

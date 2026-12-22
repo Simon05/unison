@@ -1,0 +1,65 @@
+/* The step around the boxes. Card: centred and framed. Step: start-aligned, no frame. */
+.vc {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--un-space-5);
+  inline-size: 100%;
+  max-inline-size: calc(var(--un-space-32) * 3.25);
+  padding: var(--un-space-8) var(--un-space-6) var(--un-space-6);
+  border: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  border-radius: var(--un-shape-card);
+  background: var(--un-color-surface-raised);
+  box-shadow: var(--un-shadow-md);
+  color: var(--un-color-content-primary);
+  font-family: var(--un-font-family-sans);
+}
+.vc[data-layout='card'] { justify-items: center; text-align: center; }
+.vc[data-layout='step'] { max-inline-size: calc(var(--un-space-32) * 3); padding: 0; border: 0; background: none; box-shadow: none; }
+.vc-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--un-space-10);
+  block-size: var(--un-space-10);
+  border: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  border-radius: var(--un-shape-card);
+  background: var(--un-color-surface-base);
+  color: var(--un-color-content-secondary);
+  font-size: var(--un-icon-size-md);
+  box-shadow: var(--un-shadow-sm);
+}
+.vc[data-layout='step'] .vc-icon { display: none; }
+.vc-head { display: grid; gap: var(--un-space-1); justify-items: inherit; min-inline-size: 0; }
+.vc-title { margin: 0; font-size: var(--un-font-size-lg); font-weight: var(--un-font-weight-semibold); line-height: var(--un-font-line-height-snug); text-wrap: balance; }
+.vc[data-layout='step'] .vc-title { font-size: var(--un-font-size-2xl); letter-spacing: var(--un-font-letter-spacing-tight); }
+.vc-text { margin: 0; color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); line-height: var(--un-font-line-height-normal); overflow-wrap: anywhere; }
+.vc-text strong { color: var(--un-color-content-primary); font-weight: var(--un-font-weight-medium); unicode-bidi: isolate; }
+.vc-link {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--un-font-size-sm);
+  font-weight: var(--un-font-weight-medium);
+  color: var(--un-color-accent-content);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: var(--un-space-1);
+  cursor: pointer;
+  min-block-size: var(--un-control-height-sm);
+}
+.vc-link:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: var(--un-focus-ring-offset); border-radius: var(--un-radius-xs); }
+.vc-foot {
+  justify-self: stretch;
+  margin-inline: calc(var(--un-space-6) * -1);
+  margin-block-end: calc(var(--un-space-6) * -1);
+  padding: var(--un-space-3) var(--un-space-6);
+  border-block-start: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  color: var(--un-color-content-tertiary);
+  font-size: var(--un-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.vc[data-layout='step'] .vc-foot { margin: 0; padding: var(--un-space-3) 0 0; }
+.vc-foot strong { color: var(--un-color-content-primary); font-weight: var(--un-font-weight-medium); }
+:lang(ar) .vc-title, :lang(ar) .vc-text { letter-spacing: normal; line-height: var(--un-font-line-height-arabic-snug); }

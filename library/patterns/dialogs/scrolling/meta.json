@@ -1,0 +1,49 @@
+{
+  "id": "scrolling",
+  "name": "Long content",
+  "order": 3,
+  "tagline": "Reading that scrolls under fixed edges",
+  "summary": "A dialog for something to read before going on: release notes, how a feature works, terms. The body scrolls on its own while the title and the actions stay in view, with a hairline at each edge that has more.",
+  "whenToUse": "Explaining a feature once, terms before an invite, what changed in a release.",
+  "whenNotToUse": "Docs people come back to (use a page). Anything needing a decision per section (use a page with a form).",
+  "goodFor": [
+    "admin",
+    "docs",
+    "client-facing"
+  ],
+  "tags": [
+    "dialog",
+    "scroll",
+    "terms",
+    "release notes"
+  ],
+  "motion": [
+    "Backdrop fades in duration.slow; the card scales up from enter.scale at the centre in duration.slow on ease.out and leaves faster, in duration.base",
+    "Under 520px of room it is a sheet: slides up from the bottom edge in duration.slower on ease.drawer and back down in duration.close",
+    "Reduced motion: fades only",
+    "The edge hairlines fade in duration.base as the body scrolls"
+  ],
+  "accessibility": [
+    "Base UI Dialog: focus moves inside and stays there, Escape closes, focus goes back to what opened it",
+    "Named by its title and described by its description",
+    "Close button and every action have a 44px touch target",
+    "The scrolling body takes keyboard focus when it scrolls, so arrow keys and Page Down read it"
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20",
+  "density": "comfortable",
+  "options": [
+    {
+      "id": "screen",
+      "label": "Screen",
+      "values": [
+        "desktop",
+        "phone"
+      ],
+      "default": "desktop"
+    }
+  ],
+  "responsive": "Under 520px of room it becomes a sheet from the bottom with the actions sharing the row; long titles and words wrap."
+}

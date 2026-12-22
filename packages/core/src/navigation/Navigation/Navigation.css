@@ -8,7 +8,7 @@
   box-sizing: border-box;
   min-block-size: calc(var(--un-space-10) + var(--un-space-1)); /* 44px */
   padding-inline: var(--un-space-3);
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-nav);
   color: var(--un-color-content-secondary);
   font-size: var(--un-font-size-md);
   font-weight: var(--un-font-weight-medium);

@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
+import { LocaleProvider } from "../src/locale/locale";
 import "@unison/tokens/fonts";
 import "@unison/tokens/css";
 import "./preview.css";
@@ -37,7 +38,7 @@ const preview: Preview = {
       return (
         <DirectionProvider direction={direction as "ltr" | "rtl"}>
           <div className="sb-root" data-kit={kit} data-theme={theme} dir={direction} lang={lang}>
-            <Story />
+            <LocaleProvider lang={lang}><Story /></LocaleProvider>
           </div>
         </DirectionProvider>
       );

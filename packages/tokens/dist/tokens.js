@@ -136,6 +136,7 @@ export const tokens = {
     "white": "var(--un-color-white)",
     "black": "var(--un-color-black)",
     "surface": {
+      "canvas": "var(--un-color-surface-canvas)",
       "base": "var(--un-color-surface-base)",
       "subtle": "var(--un-color-surface-subtle)",
       "raised": "var(--un-color-surface-raised)",
@@ -152,6 +153,8 @@ export const tokens = {
       "on-accent": "var(--un-color-content-on-accent)"
     },
     "border": {
+      "card": "var(--un-color-border-card)",
+      "divider": "var(--un-color-border-divider)",
       "subtle": "var(--un-color-border-subtle)",
       "default": "var(--un-color-border-default)",
       "strong": "var(--un-color-border-strong)",
@@ -204,6 +207,10 @@ export const tokens = {
       "5": "var(--un-color-data-5)",
       "6": "var(--un-color-data-6)"
     },
+    "chart": {
+      "grid": "var(--un-color-chart-grid)",
+      "track": "var(--un-color-chart-track)"
+    },
     "shadow": {
       "ambient": "var(--un-color-shadow-ambient)",
       "key": "var(--un-color-shadow-key)",
@@ -235,6 +242,23 @@ export const tokens = {
     "xl": "var(--un-radius-xl)",
     "full": "var(--un-radius-full)"
   },
+  "shape": {
+    "button": "var(--un-shape-button)",
+    "field": "var(--un-shape-field)",
+    "chip": "var(--un-shape-chip)",
+    "tag": "var(--un-shape-tag)",
+    "check": "var(--un-shape-check)",
+    "card": "var(--un-shape-card)",
+    "dialog": "var(--un-shape-dialog)",
+    "menu": "var(--un-shape-menu)",
+    "options": "var(--un-shape-options)",
+    "item": "var(--un-shape-item)",
+    "tab": "var(--un-shape-tab)",
+    "nav": "var(--un-shape-nav)",
+    "badge": "var(--un-shape-badge)",
+    "message": "var(--un-shape-message)",
+    "tooltip": "var(--un-shape-tooltip)"
+  },
   "border": {
     "width": {
       "default": "var(--un-border-width-default)",
@@ -243,6 +267,7 @@ export const tokens = {
   },
   "control": {
     "height": {
+      "xs": "var(--un-control-height-xs)",
       "sm": "var(--un-control-height-sm)",
       "md": "var(--un-control-height-md)",
       "lg": "var(--un-control-height-lg)"
@@ -257,6 +282,23 @@ export const tokens = {
   "table": {
     "row-height": "var(--un-table-row-height)",
     "cell-padding-inline": "var(--un-table-cell-padding-inline)"
+  },
+  "chart": {
+    "height": {
+      "sm": "var(--un-chart-height-sm)",
+      "md": "var(--un-chart-height-md)",
+      "lg": "var(--un-chart-height-lg)"
+    },
+    "bar": {
+      "max-width": "var(--un-chart-bar-max-width)",
+      "min-width": "var(--un-chart-bar-min-width)",
+      "gap": "var(--un-chart-bar-gap)"
+    },
+    "glow": {
+      "blur": "var(--un-chart-glow-blur)",
+      "offset": "var(--un-chart-glow-offset)",
+      "strength": "var(--un-chart-glow-strength)"
+    }
   },
   "icon": {
     "size": {
@@ -389,7 +431,8 @@ export const tokens = {
     "scale": "var(--un-press-scale)"
   },
   "hover": {
-    "lift": "var(--un-hover-lift)"
+    "lift": "var(--un-hover-lift)",
+    "nudge": "var(--un-hover-nudge)"
   },
   "enter": {
     "scale": "var(--un-enter-scale)",

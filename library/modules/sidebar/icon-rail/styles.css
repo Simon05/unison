@@ -15,7 +15,7 @@
   display: flex; flex-direction: column; align-items: center; gap: var(--un-space-4);
   inline-size: var(--rail-width); padding-block: var(--un-space-4);
   background: var(--un-color-surface-base);
-  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-divider);
 }
 .rail-items { position: relative; display: grid; gap: var(--un-space-2); flex: 1; align-content: start; }
 .rail-footer { display: grid; gap: var(--un-space-2); }
@@ -48,7 +48,7 @@
   position: absolute; inset-block: 0; inset-inline-start: var(--rail-width);
   inline-size: var(--rail-panel-width);
   background: var(--un-color-surface-overlay);
-  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-divider);
   box-shadow: var(--un-shadow-lg);
   z-index: -1; opacity: 0; translate: calc(var(--un-enter-offset) * -1) 0; visibility: hidden;
 }
@@ -80,7 +80,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .rail-wrap { transition: inline-size var(--un-duration-layout) var(--un-ease-out); }
-  .rail-mark[data-ready] { transition: transform var(--un-duration-slow) var(--un-ease-drawer), block-size var(--un-duration-slow) var(--un-ease-drawer); }
+  .rail-mark[data-ready] { transition: transform var(--un-duration-moderate) var(--un-ease-drawer), block-size var(--un-duration-moderate) var(--un-ease-drawer); }
   .rail-btn, .rail-page { transition: background-color var(--un-duration-fast) var(--un-ease-out), color var(--un-duration-fast) var(--un-ease-out), scale var(--un-duration-press) var(--un-ease-out); }
   .rail-panel { transition: opacity var(--un-duration-exit) var(--un-ease-out), translate var(--un-duration-exit) var(--un-ease-out), visibility 0s linear var(--un-duration-exit); }
   .rail-panel[data-open] { transition: opacity var(--un-duration-moderate) var(--un-ease-out), translate var(--un-duration-moderate) var(--un-ease-out), visibility 0s; }

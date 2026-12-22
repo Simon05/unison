@@ -19,6 +19,7 @@
 }
 .un-state[data-kind="error"] .un-state__media { color: var(--un-color-status-error-content); }
 .un-state__title {
+  font-family: var(--un-font-family-display);
   margin: 0;
   max-inline-size: 100%;
   font-size: var(--un-font-size-lg);

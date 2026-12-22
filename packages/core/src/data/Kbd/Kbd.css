@@ -1,0 +1,18 @@
+.un-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--un-space-6);
+  block-size: var(--un-space-6);
+  padding-inline: var(--un-space-1);
+  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-radius: var(--un-radius-sm);
+  background-color: var(--un-color-surface-subtle);
+  color: var(--un-color-content-secondary);
+  font-family: var(--un-font-family-sans);
+  font-size: var(--un-font-size-xs);
+  font-weight: var(--un-font-weight-medium);
+  line-height: 1;
+}
+.un-kbd + .un-kbd { margin-inline-start: calc(var(--un-space-1) / 2); }

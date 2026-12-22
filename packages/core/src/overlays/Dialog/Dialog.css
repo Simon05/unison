@@ -1,24 +1,36 @@
 .un-dialog__viewport {
   position: fixed;
   inset: 0;
+  container-type: inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* wide content scrolls inside, it never stretches the dialog */
   place-items: center;
   padding: var(--un-space-4);
-  overflow-y: auto;
+  /* clip, not hidden: focus moving into a sheet that is still sliding in must not scroll it into place in one jump. */
+  overflow: clip;
 }
+/* Contained: inside a positioned frame (an app shell, a preview) instead of the whole window. */
+.un-dialog__viewport[data-contained],
+.un-backdrop[data-contained] { position: absolute; }
+
 .un-dialog {
   --_w: calc(var(--un-space-32) * 4.0625);
+  --_pad: var(--un-space-6);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--un-space-3);
   inline-size: 100%;
   max-inline-size: var(--_w);
-  padding: var(--un-space-6);
-  border-radius: var(--un-radius-xl);
+  /* Never taller than its room: the body scrolls, title and actions stay put. */
+  max-block-size: 100%;
+  min-block-size: 0;
+  padding: var(--_pad);
+  border-radius: var(--un-shape-dialog);
   box-shadow: var(--un-shadow-lg);
   font-size: var(--un-font-size-md);
-  /* Dialogs grow from the centre. */
+  overflow-wrap: anywhere;
+  /* Dialogs grow from the centre; the way out is quicker. */
   transform-origin: center;
   transition-property: transform, opacity;
   transition-duration: var(--un-duration-slow);
@@ -32,6 +44,62 @@
 /* Nested dialog: parent recedes slightly. */
 .un-dialog[data-nested-dialog-open] { transform: scale(calc(1 - (1 - var(--un-enter-scale)) / 2)); }
 
-.un-dialog__title { padding-inline-end: var(--un-space-8); font-size: var(--un-font-size-lg); }
-.un-dialog__close { position: absolute; z-index: 1; inset-block-start: var(--un-space-4); inset-inline-end: var(--un-space-4); }
-.un-dialog__footer { margin-block-start: var(--un-space-3); }
+.un-dialog__title { flex: none; padding-inline-end: var(--un-space-8); font-size: var(--un-font-size-lg); text-wrap: balance; }
+.un-dialog__description { flex: none; margin-block-start: calc(var(--un-space-1) * -1); }
+.un-dialog__close { position: absolute; inset-block-start: var(--un-space-4); inset-inline-end: var(--un-space-4); z-index: 1; }
+.un-dialog__footer { flex: none; margin-block-start: var(--un-space-3); }
+
+/* The body scrolls alone. It runs edge to edge so the scrollbar sits at the card's edge. */
+.un-dialog__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin-inline: calc(var(--_pad) * -1);
+  padding-inline: var(--_pad);
+  padding-block: var(--un-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: var(--un-border-width-default) solid transparent;
+  color: var(--un-color-content-primary);
+  font-size: var(--un-font-size-md);
+  line-height: var(--un-font-line-height-normal);
+  transition: border-color var(--un-duration-base) var(--un-ease-out);
+}
+.un-dialog__body[data-scrollable] { padding-block: var(--un-space-3); }
+.un-dialog__body[data-scrollable] + .un-dialog__footer { margin-block-start: 0; }
+.un-dialog__body[data-more-start] { border-block-start-color: var(--un-color-border-divider); }
+.un-dialog__body[data-more-end] { border-block-end-color: var(--un-color-border-divider); }
+.un-dialog__body:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--un-focus-ring-width) var(--un-color-border-focus); }
+
+/* Phones and narrow frames: a sheet from the bottom, full width, actions within the thumb's reach. */
+@container (max-width: 520px) {
+  /* The viewport is the container, so the sheet places itself: pinned to the bottom edge, full width. */
+  .un-dialog[data-sheet] {
+    --_pad: var(--un-space-5);
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    max-inline-size: none;
+    max-block-size: calc(100% - var(--un-space-8));
+    padding-block-end: calc(var(--_pad) + env(safe-area-inset-bottom, 0px));
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-block-end: 0;
+    transition-duration: var(--un-duration-slower);
+    transition-timing-function: var(--un-ease-drawer);
+  }
+  .un-dialog[data-sheet][data-starting-style],
+  .un-dialog[data-sheet][data-ending-style] {
+    opacity: var(--un-motion-reduce);
+    transform: translateY(calc(100% * (1 - var(--un-motion-reduce))));
+  }
+  .un-dialog[data-sheet][data-ending-style] { transition-duration: var(--un-duration-close); }
+  .un-dialog[data-sheet] .un-dialog__footer { flex-wrap: nowrap; }
+  .un-dialog[data-sheet] .un-dialog__footer > * { flex: 1 1 0; min-inline-size: 0; }
+}
+@media (pointer: coarse) {
+  .un-dialog[data-sheet] .un-dialog__footer > * { min-block-size: var(--un-control-target-min); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .un-dialog { transition-property: opacity; }
+}
+.un-alert-dialog__title { padding-inline-end: 0; }

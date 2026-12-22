@@ -1,0 +1,50 @@
+{
+  "id": "board",
+  "name": "Board column",
+  "order": 2,
+  "tagline": "Cards that open without moving the list",
+  "summary": "Project cards stacked in a column. Each keeps the room of its closed self and opens over the cards below with a soft shadow, so nothing moves while you look through them.",
+  "whenToUse": "Board columns and project lists where people skim many cards and open one at a time.",
+  "density": "comfortable",
+  "tags": [
+    "project",
+    "kanban",
+    "board",
+    "list"
+  ],
+  "responsive": "The column fills its container up to 384px. The last card opens past the end of the column, so leave room under it or let the page scroll.",
+  "options": [
+    {
+      "id": "trigger",
+      "label": "Opens on",
+      "values": [
+        "hover",
+        "click"
+      ],
+      "default": "hover"
+    }
+  ],
+  "whenNotToUse": "A plain checklist with no project around it (use checkboxes). Comparing many projects by numbers (use a Data table).",
+  "goodFor": [
+    "dashboards",
+    "admin"
+  ],
+  "motion": [
+    "Nothing travels: the head stays still and the steps unfold under it over duration.slower on ease.drawer, fading in as they go. Closing folds the same way, faster on the fade",
+    "The status choices unfold in the same place, the same way",
+    "Pointing at a step thickens its part of the ring (duration.moderate) and brings its person in from the end edge; ticking grows the disc (duration.slow), draws the tick after it and colours the part",
+    "Pointing at a person quiets everyone else's steps, parts and faces (duration.base)",
+    "The last row swaps with a small rise (duration.layout); the number in the ring pops softly when it changes (duration.close) and becomes a tick when all is done",
+    "Reduced motion: every change happens at once"
+  ],
+  "accessibility": [
+    "The title is the button that opens the card (aria-expanded); Enter or Space opens and keeps it open, Escape closes it and returns focus to the title",
+    "Steps are real checkboxes and status is a real radio group; each step also reads the name of its person",
+    "The ring is decorative: the same count is read as text",
+    "Closed content is inert, so nothing hidden is in the tab order"
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-22"
+}

@@ -1,0 +1,42 @@
+.un-coachmark { position: fixed; inset: 0; pointer-events: auto; }
+.un-coachmark > * { inset: 0 auto auto 0; }
+
+/* The spotlight: a transparent window whose enormous shadow is the scrim. */
+.un-coachmark__spot {
+  position: fixed;
+  border-radius: var(--un-shape-card);
+  box-shadow: 0 0 0 100vmax var(--un-color-shadow-scrim);
+  pointer-events: none;
+  transition-property: transform, inline-size, block-size;
+  transition-duration: var(--un-duration-layout);
+  transition-timing-function: var(--un-ease-in-out);
+}
+.un-coachmark__scrim { position: fixed; inset: 0; background-color: var(--un-color-shadow-scrim); }
+
+.un-coachmark__card {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--un-space-2);
+  inline-size: min(calc(var(--un-space-5) * 17), calc(100vw - var(--un-space-8)));
+  padding: var(--un-space-4);
+  border-radius: var(--un-shape-dialog);
+  box-shadow: var(--un-shadow-lg);
+  transition-property: transform, opacity;
+  transition-duration: var(--un-duration-layout);
+  transition-timing-function: var(--un-ease-in-out);
+}
+.un-coachmark__title { font-size: var(--un-font-size-lg); }
+.un-coachmark__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--un-space-3);
+  margin-block-start: var(--un-space-2);
+}
+.un-coachmark__count { color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
+.un-coachmark__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--un-space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .un-coachmark__spot, .un-coachmark__card { transition-duration: var(--un-duration-instant); }
+}

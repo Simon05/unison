@@ -27,6 +27,25 @@
     "xl":   { "$value": { "value": 16, "unit": "px" } },
     "full": { "$value": { "value": 9999, "unit": "px" } }
   },
+  "shape": {
+    "$type": "dimension",
+    "$description": "The corners of each kind of component. All point to a radius step, so a kit can change one kind (only the buttons, only the cards) and leave the rest.",
+    "button": { "$value": "{radius.md}", "$description": "Buttons and icon buttons." },
+    "field": { "$value": "{radius.md}", "$description": "Inputs and selects." },
+    "chip": { "$value": "{radius.full}", "$description": "Chips: filters and chosen values." },
+    "tag": { "$value": "{radius.sm}", "$description": "Tags: quiet keywords." },
+    "check": { "$value": "{radius.sm}", "$description": "Checkboxes." },
+    "card": { "$value": "{radius.lg}", "$description": "Cards and tables." },
+    "dialog": { "$value": "{radius.xl}", "$description": "Dialogs and bottom sheets." },
+    "menu": { "$value": "{radius.lg}", "$description": "Menus and popovers." },
+    "options": { "$value": "{radius.md}", "$description": "The list a select opens." },
+    "item": { "$value": "{radius.sm}", "$description": "One row in a menu or a list." },
+    "tab": { "$value": "{radius.sm}", "$description": "Tabs and segmented controls." },
+    "nav": { "$value": "{radius.md}", "$description": "Links of a sidebar." },
+    "badge": { "$value": "{radius.full}", "$description": "Badges." },
+    "message": { "$value": "{radius.lg}", "$description": "Callouts and toasts." },
+    "tooltip": { "$value": "{radius.sm}", "$description": "Tooltips." }
+  },
   "border": {
     "$type": "dimension",
     "width": {
@@ -38,6 +57,7 @@
     "$type": "dimension",
     "$description": "Heights of buttons, inputs, selects. Density modes override these.",
     "height": {
+      "xs": { "$value": { "value": 24, "unit": "px" }, "$description": "Small helpers inside another part: the clear button of a field, a tag. Give it a bigger touch area." },
       "sm": { "$value": { "value": 32, "unit": "px" } },
       "md": { "$value": { "value": 40, "unit": "px" } },
       "lg": { "$value": { "value": 48, "unit": "px" } }
@@ -53,6 +73,25 @@
     "$type": "dimension",
     "row-height": { "$value": { "value": 48, "unit": "px" } },
     "cell-padding-inline": { "$value": { "value": 16, "unit": "px" } }
+  },
+  "chart": {
+    "$type": "dimension",
+    "$description": "Chart cards: fixed plot heights so nothing jumps while data loads, bar sizing, and the soft glow under bars.",
+    "height": {
+      "sm": { "$value": { "value": 120, "unit": "px" } },
+      "md": { "$value": { "value": 184, "unit": "px" } },
+      "lg": { "$value": { "value": 240, "unit": "px" } }
+    },
+    "bar": {
+      "max-width": { "$value": { "value": 28, "unit": "px" } },
+      "min-width": { "$value": { "value": 4, "unit": "px" } },
+      "gap": { "$value": { "value": 2, "unit": "px" } }
+    },
+    "glow": {
+      "blur": { "$value": { "value": 10, "unit": "px" } },
+      "offset": { "$value": { "value": 6, "unit": "px" } },
+      "strength": { "$type": "number", "$value": 0.32, "$description": "How much of the series colour the glow under a bar carries (0 to 1)." }
+    }
   },
   "icon": {
     "$type": "dimension",

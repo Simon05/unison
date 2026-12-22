@@ -30,3 +30,16 @@ export const kindLabel = (k: string) => KINDS[k]?.label.replace(/s$/, '') ?? cap
 export const demoPath = (p: Piece, v: Variant) => `${KINDS[p.kind].folder}/${p.id}/${v.id}`;
 export const defaultsOf = (v: Variant) => Object.fromEntries((v.options ?? []).map((o) => [o.id, o.default ?? o.values[0]]));
 export const sentenceFor = (p: Piece, v: Variant) => `Use the Unison Library piece ${p.id}/${v.id} in this project`;
+
+/** One icon per section (category), used in the sidebar and the Section filter. */
+export const SECTION_ICON: Record<string, string> = {
+  navigation: 'sidebar-left', data: 'bar-chart', forms: 'edit', feedback: 'bell', overlays: 'layers',
+  layout: 'layout-columns', content: 'file', marketing: 'star', media: 'grid',
+};
+/** Pieces grouped by section, in the Library's section order. */
+export const SECTIONS = CATEGORIES.map((id) => ({ id, label: cap(id), pieces: PIECES.filter((p) => p.category === id) })).filter((s) => s.pieces.length);
+
+const DAY = 864e5;
+const NEWEST = Math.max(...PIECES.flatMap((p) => p.variants.map((v) => Date.parse(v.created))));
+/** New: the latest additions (less than 3 days older than the newest one), and only while that is under a month old. */
+export const isNew = (v: Pick<Variant, 'created'>, now = Date.now()) => now - NEWEST < 30 * DAY && NEWEST - Date.parse(v.created) < 3 * DAY;

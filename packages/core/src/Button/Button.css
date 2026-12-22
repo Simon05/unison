@@ -21,7 +21,7 @@
   min-inline-size: var(--_h);
   padding-inline: var(--_px);
   border: 1px solid var(--_border);
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-button);
   background-color: var(--_bg);
   background-image: linear-gradient(var(--un-button-tint) 0 0);
   color: var(--_fg);
@@ -132,3 +132,10 @@
 
 /* Arabic: no letter-spacing, taller line for diacritics, no clipping of long labels */
 .un-button:lang(ar), [dir="rtl"] .un-button { letter-spacing: 0; line-height: 1.2; }
+
+/* Icon only: a square, with the touch area grown on every side. */
+.un-icon-button { inline-size: var(--_h); --_px: 0px; }
+.un-icon-button[data-size="xs"] { --_h: var(--un-control-height-xs); --_px: 0px; border-radius: var(--un-radius-sm); }
+.un-icon-button[data-size] { padding-inline: 0; }
+.un-icon-button::before { inset-inline: calc((var(--_h) - var(--_touch)) / 2); }
+.un-icon-button__icon { display: inline-flex; }

@@ -12,7 +12,7 @@
   padding: var(--un-space-3);
   border-radius: var(--un-radius-xl);
   background: var(--un-color-surface-raised);
-  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
   box-shadow: var(--un-shadow-sm);
 }
 .inset[data-collapsed] { inline-size: var(--inset-width-collapsed); }
@@ -59,7 +59,7 @@
   flex: 1; min-inline-size: 0; margin: var(--un-space-3);
   border-radius: var(--un-radius-xl);
   background: var(--un-color-surface-raised);
-  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
 }
 
 @media (hover: hover) and (pointer: fine) {

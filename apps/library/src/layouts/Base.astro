@@ -3,10 +3,12 @@ import { Ico } from '../components/Ico';
 import '@unison/tokens/css';
 import { PRELOAD } from '../lib/fonts';
 import '../styles/library.css';
-import { PORTAL, STORYBOOK, BASE, at } from '../lib/library';
-interface Props { title?: string; description?: string }
-const { title, description = 'Ready-made pieces made with Unison.' } = Astro.props;
-const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, label: 'Storybook' }, { href: `${PORTAL}/using-with-ai/`, label: 'Use with AI' }];
+import { PORTAL, STORYBOOK, BASE, at, SECTIONS, SECTION_ICON, PIECES, type Piece, type Variant } from '../lib/library';
+interface Props { title?: string; description?: string; piece?: Piece; variant?: Variant }
+const { title, description = 'Ready-made pieces made with Unison.', piece, variant } = Astro.props;
+const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, label: 'Storybook' }, { href: `${PORTAL}/using-with-ai/`, label: 'Claude plugin' }];
+const home = !piece && Astro.url.pathname === at('/');
+const total = PIECES.length;
 ---
 <!doctype html>
 <html lang="en" dir="ltr" data-kit="core">
@@ -23,12 +25,15 @@ const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, l
     (() => {
       const r = document.documentElement, t = localStorage.getItem('unison-theme');
       if (t) r.dataset.theme = t;
+      // A folded sidebar stays folded from page to page, from the first frame.
+      if (localStorage.getItem('unison-side') === 'closed') r.dataset.side = 'closed';
       // Settings in the address are applied by the page script: hold those controls back until then, so nothing flips.
       if (location.search) { r.dataset.pending = ''; setTimeout(() => delete r.dataset.pending, 3000); }
       // The picture someone opens grows into the live preview, and shrinks back when they return.
       const name = (url, on) => {
         const path = url && new URL(url).pathname.slice(BASE.length);
-        const tile = path && /^\/[a-z0-9-]+\/[a-z0-9-/]*$/.test(path) && document.querySelector(`.tile[href^="${BASE}${path}"] .shot`);
+        const piece = path && /^\/[a-z0-9-]+\/[a-z0-9-/]*$/.test(path) && path.split('/')[1];
+        const tile = piece && document.querySelector(`.card[data-piece="${piece}"] .shot`);
         if (tile) tile.style.viewTransitionName = on ? 'stage' : '';
         return tile;
       };
@@ -45,21 +50,68 @@ const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, l
     })();
   </script>
 </head>
-<body>
+<body data-home={at("/")}>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="brand" href={at("/")} aria-label="Unison Library, all pieces">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4v7.5a7.5 7.5 0 0 0 15 0V4"/><path d="M10 4v7.5a2 2 0 0 0 4 0V4"/></svg>
-      <span>Unison <span class="brand-2">Library</span></span>
-    </a>
-    <nav class="top-links" aria-label="Other Unison sites">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
-    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark" title="Light or dark">
-      <Ico name="sun" className="i-sun" />
-      <Ico name="moon" className="i-moon" />
-    </button>
-  </header>
-  <slot />
-  <footer class="foot"><nav aria-label="Unison">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav></footer>
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Library">
+      <div class="side-head">
+        <a class="brand" href={at("/")} aria-label="Unison Library, all pieces">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4v7.5a7.5 7.5 0 0 0 15 0V4"/><path d="M10 4v7.5a2 2 0 0 0 4 0V4"/></svg>
+          <span>Unison <span class="brand-2">Library</span></span>
+        </a>
+        <button type="button" class="icon-btn side-fold" data-side-toggle aria-controls="side" aria-expanded="true" aria-label="Hide the sidebar" title="Hide the sidebar">
+          <Ico name="sidebar-left" />
+          <Ico name="close" className="i-close" />
+        </button>
+      </div>
+      <div class="side-search" role="search">
+        <Ico name="search" />
+        <input id="side-q" type="search" placeholder="Search…" aria-label="Search the Library" autocomplete="off" spellcheck="false" />
+        <kbd aria-hidden="true"><span class="k-mac">⌘</span><span class="k-pc">Ctrl</span> K</kbd>
+      </div>
+      <nav class="side-nav" aria-label="Library sections">
+        <a class="side-link" href={at("/")} aria-current={home ? 'page' : undefined}><Ico name="grid" />All pieces<span class="side-n">{total}</span></a>
+        {SECTIONS.map((s) => (
+          <details class="side-group" open>
+            <summary class="side-link side-sum"><Ico name={SECTION_ICON[s.id] as any} />{s.label}<span class="side-n">{s.pieces.length}</span><Ico name="chevron-down" className="side-caret" /></summary>
+            <ul role="list">
+              {s.pieces.map((p) => (
+                <li class="side-piece" data-name={`${p.name} ${p.variants.map((v) => v.name).join(' ')}`.toLowerCase()}>
+                  <a class="side-item" href={at(`/${p.id}/`)} aria-current={piece?.id === p.id && !variant ? 'page' : undefined} data-on={piece?.id === p.id ? '' : undefined}>
+                    {p.name}<span class="side-n">{p.variants.length}</span>
+                  </a>
+                  {piece?.id === p.id && (
+                    <ul role="list" class="side-variants">
+                      {p.variants.map((v) => (
+                        <li><a class="side-item side-variant" href={at(`/${p.id}/${v.id}/`)} data-vlink={v.id} aria-current={variant?.id === v.id ? 'page' : undefined}>{v.name}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        <p class="side-none" hidden>No piece by that name. Press Enter to search everything.</p>
+      </nav>
+    </aside>
+    <div class="scrim" data-side-toggle aria-hidden="true"></div>
+
+    <div class="panel">
+      <header class="top">
+        <button type="button" class="icon-btn side-open" data-side-toggle aria-controls="side" aria-expanded="false" aria-label="Show the sidebar" title="Show the sidebar">
+          <Ico name="sidebar-left" />
+        </button>
+        <nav class="top-links" aria-label="Other Unison sites">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark" title="Light or dark">
+          <Ico name="sun" className="i-sun" />
+          <Ico name="moon" className="i-moon" />
+        </button>
+      </header>
+      <slot />
+      <footer class="foot"><nav aria-label="Unison">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav></footer>
+    </div>
+  </div>
   <script>
     const root = document.documentElement;
     const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
@@ -84,6 +136,65 @@ const links = [{ href: `${PORTAL}/`, label: 'Docs' }, { href: `${STORYBOOK}/`, l
       t.ready.catch(() => {});
       t.finished.catch(() => {}).finally(() => delete root.dataset.themeSwap);
     });
+
+    // Sidebar: folds away on wide screens (remembered), slides in as a drawer on narrow ones.
+    const narrow = matchMedia('(max-width: 900px)');
+    const side = document.getElementById('side')!;
+    const sync = () => {
+      const open = narrow.matches ? root.dataset.side === 'open' : root.dataset.side !== 'closed';
+      document.querySelectorAll('[data-side-toggle][aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      side.inert = !open;
+    };
+    const setSide = (open: boolean) => {
+      if (narrow.matches) { if (open) root.dataset.side = 'open'; else delete root.dataset.side; }
+      else { if (open) delete root.dataset.side; else root.dataset.side = 'closed'; localStorage.setItem('unison-side', open ? 'open' : 'closed'); }
+      sync();
+      if (open && narrow.matches) side.querySelector<HTMLElement>('#side-q')?.focus({ preventScroll: true });
+    };
+    document.querySelectorAll('[data-side-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const open = narrow.matches ? root.dataset.side === 'open' : root.dataset.side !== 'closed';
+      setSide(!open);
+      if (open) document.querySelector<HTMLElement>(narrow.matches || root.dataset.side === 'closed' ? '.side-open' : '.side-fold')?.focus({ preventScroll: true });
+    }));
+    narrow.addEventListener('change', () => {
+      if (narrow.matches) delete root.dataset.side;
+      else if (localStorage.getItem('unison-side') === 'closed') root.dataset.side = 'closed'; else delete root.dataset.side;
+      sync();
+    });
+    sync();
+    // Fold motion only from the first change on, never on load.
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.sideReady = ''; }));
+
+    // One search box. On the home page it drives the results (Browse listens to it);
+    // elsewhere it narrows the sidebar, and Enter searches everything.
+    const q = document.getElementById('side-q') as HTMLInputElement;
+    const isHome = !!document.querySelector('.browse');
+    const none = side.querySelector<HTMLElement>('.side-none')!;
+    q.addEventListener('input', () => {
+      if (isHome) return;
+      const w = q.value.trim().toLowerCase();
+      let hits = 0;
+      side.querySelectorAll<HTMLElement>('.side-piece').forEach((li) => { const on = !w || li.dataset.name!.includes(w); li.hidden = !on; hits += +on; });
+      side.querySelectorAll<HTMLElement>('.side-group').forEach((g) => { g.hidden = !g.querySelector('.side-piece:not([hidden])'); });
+      none.hidden = hits > 0;
+    });
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { if (q.value) { q.value = ''; q.dispatchEvent(new Event('input')); } else { q.blur(); if (narrow.matches) setSide(false); } }
+      if (e.key === 'Enter' && !isHome && q.value.trim()) location.assign(`${document.body.dataset.home}?q=${encodeURIComponent(q.value.trim())}`);
+    });
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) root.dataset.mac = '';
+    addEventListener('keydown', (e) => {
+      const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+      const k = e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey);
+      if (!(k || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey))) return;
+      e.preventDefault();
+      // On narrow screens the home page has its own field in view.
+      const own = narrow.matches && document.querySelector<HTMLInputElement>('.finder-q input');
+      if (own) { own.focus(); return; }
+      if (narrow.matches || root.dataset.side === 'closed') setSide(true);
+      q.focus(); q.select();
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && narrow.matches && root.dataset.side === 'open' && !(e.target as HTMLElement).closest('input')) setSide(false); });
   </script>
 </body>
 </html>

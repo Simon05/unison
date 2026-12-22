@@ -7,7 +7,7 @@
   display: flex; flex-direction: column; gap: var(--un-space-3);
   inline-size: var(--cmd-width); block-size: 100dvh; padding: var(--un-space-3);
   background: var(--un-color-surface-base);
-  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-divider);
   font-size: var(--un-font-size-sm);
 }
 .cmd-search { position: relative; }
@@ -44,7 +44,7 @@
 .cmd-label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmd-label mark { background: transparent; color: inherit; font-weight: var(--un-font-weight-semibold); text-decoration: underline; text-decoration-thickness: var(--un-border-width-default); text-underline-offset: 0.2em; }
 .cmd-group { color: inherit; font-size: var(--un-font-size-xs); }
-.cmd-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-1); padding-block-start: var(--un-space-2); border-block-start: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+.cmd-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-1); padding-block-start: var(--un-space-2); border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); }
 
 @media (hover: hover) and (pointer: fine) {
   .cmd-row:not([aria-current='page']):not([data-hi]):hover { background: var(--cmd-hover); color: var(--un-color-content-primary); }

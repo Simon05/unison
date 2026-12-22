@@ -1,0 +1,62 @@
+{
+  "id": "heatmap",
+  "name": "Heatmap",
+  "order": 4,
+  "tagline": "What is full, and when",
+  "summary": "A grid of rows by weeks (rooms, places, people), shaded from faint to strong, with over full weeks in red (with the number) and closed weeks hatched. Each row shows an average meter at the end, and a total row under the grid shows which weeks are tight. Pointing at a cell keeps its row and week clear and steps the rest back.",
+  "whenToUse": "Bookings by week, activity by day and hour, cohorts. Up to about 15 rows and 15 columns on screen.",
+  "whenNotToUse": "Reading exact values or comparing two cells precisely (use a Data table or Bars). One row (use Trend line). Categories with no order on both sides.",
+  "goodFor": [
+    "dashboards",
+    "admin",
+    "data-work"
+  ],
+  "density": "compact",
+  "tags": [
+    "chart",
+    "heatmap",
+    "occupancy",
+    "booking",
+    "bookings",
+    "schedule",
+    "grid"
+  ],
+  "motion": [
+    "Entrance once: the card fades up enter.offset in duration.open; cells fade in column by column from the start edge (duration.stagger, capped at duration.stagger-max) and the total bars rise with them",
+    "Pointing at a cell: the rest of the grid steps back to 40% in duration.fast and the tooltip fades in, then follows at once",
+    "Loading keeps the grid's shape as placeholders, so nothing moves when the numbers land",
+    "Reduced motion: the grid shows at once"
+  ],
+  "accessibility": [
+    "A real table with row and column headers and a month row above the weeks; one cell is in the tab order and arrow keys, Home and End move through the grid, reading row, week and value",
+    "Over full cells show the number and a strong outline as well as the red, and closed is hatched, so nothing relies on colour alone",
+    "Missing plans and rows that are not open yet look different from a real 0%",
+    "Weeks run right to left in Arabic, with names on the right"
+  ],
+  "responsive": "Cells keep their size and the grid scrolls sideways inside its card with the names column pinned; on phones the initials hide to give the grid room.",
+  "options": [
+    {
+      "id": "data",
+      "label": "Data",
+      "values": [
+        "typical",
+        "gaps"
+      ]
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "values": [
+        "data",
+        "refreshing",
+        "loading",
+        "empty",
+        "error"
+      ]
+    }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-18"
+}

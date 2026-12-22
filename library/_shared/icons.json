@@ -1,6 +1,21 @@
 {
   "$comment": "Icon drawings for the Library, added by scripts/library-icons.mjs. IconMCP (iconmcp.com) is MIT licensed, Hugeicons free and Tabler are MIT.",
   "icons": {
+    "ai-sparkle": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M8 1.75 C8.625 5.813 10.188 7.375 14.25 8 C10.188 8.625 8.625 10.188 8 14.25 C7.375 10.188 5.813 8.625 1.75 8 C5.813 7.375 7.375 5.813 8 1.75 Z\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "alert": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M9.311 4.36 L13.012 11.022 C13.567 12.021 12.844 13.25 11.701 13.25 L4.299 13.25 C3.156 13.25 2.433 12.021 2.988 11.022 L6.689 4.36 C7.26 3.332 8.74 3.332 9.311 4.36 Z\" vector-effect=\"non-scaling-stroke\"/><line x1=\"8\" y1=\"6.25\" x2=\"8\" y2=\"8.75\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"8\" cy=\"10.9\" r=\"0.55\" fill=\"currentColor\" stroke=\"none\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "alert-circle": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<circle cx=\"8\" cy=\"8\" r=\"6\" vector-effect=\"non-scaling-stroke\"/><line x1=\"8\" y1=\"5.25\" x2=\"8\" y2=\"8.75\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"8\" cy=\"11.15\" r=\"0.55\" fill=\"currentColor\" stroke=\"none\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "arrow-down": {
       "from": "iconmcp",
       "box": 16,
@@ -61,6 +76,11 @@
       "box": 16,
       "body": "<path d=\"M5.875 3.75 L10.125 8 L5.875 12.25\" vector-effect=\"non-scaling-stroke\"/>"
     },
+    "circle-check": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<circle cx=\"8\" cy=\"8\" r=\"6\" vector-effect=\"non-scaling-stroke\"/><path d=\"M5.25 8.25 L7.25 10.25 L10.75 6.25\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "clock": {
       "from": "iconmcp",
       "box": 16,
@@ -70,6 +90,11 @@
       "from": "iconmcp",
       "box": 16,
       "body": "<line x1=\"3.75\" y1=\"3.75\" x2=\"12.25\" y2=\"12.25\" vector-effect=\"non-scaling-stroke\"/><line x1=\"12.25\" y1=\"3.75\" x2=\"3.75\" y2=\"12.25\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "code": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M5.25 4 L1.75 8 L5.25 12\" vector-effect=\"non-scaling-stroke\"/><path d=\"M10.75 4 L14.25 8 L10.75 12\" vector-effect=\"non-scaling-stroke\"/><line x1=\"9.25\" y1=\"2.75\" x2=\"6.75\" y2=\"13.25\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "command": {
       "from": "iconmcp",
@@ -90,6 +115,11 @@
       "from": "iconmcp",
       "box": 16,
       "body": "<path d=\"M10.957 3.457 L12.543 5.043 C12.933 5.433 12.933 6.067 12.543 6.457 L5.793 13.207 C5.605 13.395 5.351 13.5 5.086 13.5 L2.5 13.5 L2.5 10.914 C2.5 10.649 2.605 10.395 2.793 10.207 L9.543 3.457 C9.933 3.067 10.567 3.067 10.957 3.457 Z\" vector-effect=\"non-scaling-stroke\"/><line x1=\"8.75\" y1=\"4.25\" x2=\"11.75\" y2=\"7.25\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "eye": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M2 8 C3.4 5.2 5.6 3.75 8 3.75 C10.4 3.75 12.6 5.2 14 8 C12.6 10.8 10.4 12.25 8 12.25 C5.6 12.25 3.4 10.8 2 8 Z\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"8\" cy=\"8\" r=\"2.25\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "file": {
       "from": "iconmcp",
@@ -136,10 +166,20 @@
       "box": 16,
       "body": "<rect x=\"2.25\" y=\"2.75\" width=\"11.5\" height=\"10.5\" rx=\"2\" vector-effect=\"non-scaling-stroke\"/><line x1=\"8\" y1=\"2.75\" x2=\"8\" y2=\"13.25\" vector-effect=\"non-scaling-stroke\"/>"
     },
+    "lock": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M5.25 7 V5 A2.75 2.75 0 0 1 10.75 5 V7\" vector-effect=\"non-scaling-stroke\"/><rect x=\"3\" y=\"7\" width=\"10\" height=\"7\" rx=\"2\" vector-effect=\"non-scaling-stroke\"/><line x1=\"8\" y1=\"9.75\" x2=\"8\" y2=\"11.25\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "log-out": {
       "from": "iconmcp",
       "box": 16,
       "body": "<path d=\"M6.25 2.25 L4.75 2.25 C3.922 2.25 3.25 2.922 3.25 3.75 L3.25 12.25 C3.25 13.078 3.922 13.75 4.75 13.75 L6.25 13.75\" vector-effect=\"non-scaling-stroke\"/><line x1=\"6.75\" y1=\"8\" x2=\"13.5\" y2=\"8\" vector-effect=\"non-scaling-stroke\"/><path d=\"M10.5 5 L13.5 8 L10.5 11\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "mail": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<rect x=\"2\" y=\"3.25\" width=\"12\" height=\"9.5\" rx=\"2\" vector-effect=\"non-scaling-stroke\"/><path d=\"M2.064 4.76 L8 9 L13.936 4.76\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "menu": {
       "from": "iconmcp",
@@ -155,6 +195,11 @@
       "from": "iconmcp",
       "box": 16,
       "body": "<path d=\"M13.5 9.5 A5.75 5.75 0 1 1 6.5 2.5 A5 5 0 0 0 13.5 9.5 Z\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "more-horizontal": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<circle cx=\"3\" cy=\"8\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"8\" cy=\"8\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"13\" cy=\"8\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "plus": {
       "from": "iconmcp",
@@ -215,6 +260,16 @@
       "from": "iconmcp",
       "box": 16,
       "body": "<path d=\"M3.5 4.25 L4.105 11.907 C4.187 12.948 5.055 13.75 6.098 13.75 L9.902 13.75 C10.945 13.75 11.813 12.948 11.895 11.907 L12.5 4.25\" vector-effect=\"non-scaling-stroke\"/><line x1=\"2.25\" y1=\"4.25\" x2=\"13.75\" y2=\"4.25\" vector-effect=\"non-scaling-stroke\"/><path d=\"M6 4.25 L6 3.25 C6 2.698 6.448 2.25 7 2.25 L9 2.25 C9.552 2.25 10 2.698 10 3.25 L10 4.25\" vector-effect=\"non-scaling-stroke\"/><line x1=\"6.75\" y1=\"7\" x2=\"6.75\" y2=\"11\" vector-effect=\"non-scaling-stroke\"/><line x1=\"9.25\" y1=\"7\" x2=\"9.25\" y2=\"11\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "trending-down": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M1.75 4 L6 8.25 L8.75 5.5 L14 10.75\" vector-effect=\"non-scaling-stroke\"/><path d=\"M10.25 10.75 L14 10.75 L14 7\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "trending-up": {
+      "from": "iconmcp",
+      "box": 16,
+      "body": "<path d=\"M1.75 12 L6 7.75 L8.75 10.5 L14 5.25\" vector-effect=\"non-scaling-stroke\"/><path d=\"M10.25 5.25 L14 5.25 L14 9\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "users": {
       "from": "iconmcp",

@@ -1,0 +1,66 @@
+{
+  "id": "phone",
+  "name": "Phone sign-in step",
+  "order": 2,
+  "tagline": "Type the code from the SMS",
+  "summary": "A sign-in step for a code sent by SMS: a large heading, the number it went to with a way to change it, six large boxes that the phone can fill from the message, and a resend countdown. Start-aligned, so it sits in the same column as the step before it.",
+  "whenToUse": "Phone sign-in, two-step sign-in by SMS, confirming a new phone number. Inside a sign-in flow or a settings page.",
+  "whenNotToUse": "A short PIN people may not want seen (use the PIN variant). Long or mixed codes (use a plain field).",
+  "goodFor": [
+    "client-facing",
+    "admin"
+  ],
+  "density": "comfortable",
+  "tags": [
+    "otp",
+    "sms",
+    "phone",
+    "sign-in",
+    "2fa"
+  ],
+  "motion": [
+    "One focus ring glides from box to box in duration.layout on ease.standard, a soft start and a long landing; a thin caret blinks softly in an empty box",
+    "Each digit rises out of a short blur in duration.moderate; a pasted or autofilled code fills box after box, duration.stagger apart",
+    "Checking: digits go quiet and a soft light passes over the boxes, one after another",
+    "Wrong code: four shrinking swings (6, 5, 3, 1.5px) in duration.open, each on ease.standard, a faint red fill, the message grows in below; the digits leave last box first and the field is ready again",
+    "Right code: the boxes slide together and fade, one frame shrinks around Verified and its check wipes in",
+    "Reduced motion: every end state at once, the caret stays on"
+  ],
+  "accessibility": [
+    "One real input carries the whole code: screen readers hear one field, 'Verification code, 6 digits'",
+    "autocomplete one-time-code offers the SMS or email code on phones; inputMode numeric opens the number pad; text is 16px so iOS does not zoom",
+    "Arabic-Indic digits typed on an Arabic keyboard count as digits; the boxes read left to right like the code itself",
+    "Errors set aria-invalid and are linked to the field; checking, errors, success and resend are announced politely",
+    "Resend is a real button with a 44px touch target"
+  ],
+  "responsive": "The boxes shrink to fit their container: six boxes and a dash fit a 320px phone.",
+  "options": [
+    {
+      "id": "state",
+      "label": "State",
+      "values": [
+        "live",
+        "partial",
+        "verifying",
+        "error",
+        "success",
+        "disabled"
+      ],
+      "default": "live"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "lg"
+    }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20"
+}

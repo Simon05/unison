@@ -3,6 +3,9 @@
   "color": {
     "$type": "color",
     "surface": {
+      "canvas": {
+        "$value": "{color.sand.100}"
+      },
       "base": {
         "$value": "{color.sand.50}"
       },
@@ -11,6 +14,15 @@
       },
       "sunken": {
         "$value": "{color.sand.200}"
+      },
+      "raised": {
+        "$value": "{color.sand.50}"
+      },
+      "overlay": {
+        "$value": "{color.white}"
+      },
+      "inverse": {
+        "$value": "{color.sand.900}"
       }
     },
     "border": {
@@ -25,11 +37,42 @@
       },
       "focus": {
         "$value": "{color.orange.600}"
+      },
+      "card": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0279,
+            75
+          ],
+          "alpha": 0.1
+        }
+      },
+      "divider": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0279,
+            75
+          ],
+          "alpha": 0.08
+        }
       }
     },
     "content": {
       "tertiary": {
-        "$value": "{color.neutral.700}"
+        "$value": "{color.sand.700}"
+      },
+      "primary": {
+        "$value": "{color.sand.950}"
+      },
+      "secondary": {
+        "$value": "{color.sand.800}"
+      },
+      "inverse": {
+        "$value": "{color.sand.50}"
       }
     },
     "accent": {
@@ -51,7 +94,7 @@
     },
     "data": {
       "1": {
-        "$value": "{color.orange.600}"
+        "$value": "{color.orange.500}"
       },
       "3": {
         "$value": "{color.blue.600}"

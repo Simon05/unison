@@ -1,6 +1,6 @@
 // Small gallery controls on top of @unison/core. Anything Core already has (Button, Checkbox, Switch, Popover, Tooltip) is used as is.
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Button, Tooltip } from '@unison/core';
+import { Button, Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger, Tooltip } from '@unison/core';
 import { Ico } from './Ico';
 
 /**
@@ -38,7 +38,7 @@ export function useIndicator(ref: RefObject<HTMLElement | null>, key: string) {
 export type SegItem = { value: string; label: string; icon?: ReactNode; text?: ReactNode; lang?: string };
 
 /** Segmented choice. Real radio inputs, so arrow keys and screen readers work without extra code. */
-export function Segmented({ label, items, value, onChange, disabled }: { label: string; items: SegItem[]; value: string; onChange: (v: string) => void; disabled?: boolean }) {
+export function Segmented({ label, items, value, onChange, disabled, plain }: { label: string; items: SegItem[]; value: string; onChange: (v: string) => void; disabled?: boolean; plain?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const name = useId();
   useIndicator(ref, value);
@@ -52,7 +52,7 @@ export function Segmented({ label, items, value, onChange, disabled }: { label: 
             {it.icon ?? <span lang={it.lang}>{it.text ?? it.label}</span>}
           </label>
         );
-        return it.icon || it.text ? <Tooltip key={it.value} content={it.label} side="bottom">{item}</Tooltip> : item;
+        return !plain && (it.icon || it.text) ? <Tooltip key={it.value} content={it.label} side="bottom">{item}</Tooltip> : item;
       })}
     </div>
   );
@@ -108,5 +108,32 @@ export function CopyButton({ text, label, done = 'Copied', variant = 'primary', 
       </span>
       <span className="sr" aria-live="polite">{copied ? done : ''}</span>
     </Button>
+  );
+}
+
+export type Choice = { value: string; label: string; icon?: ReactNode; count?: number; disabled?: boolean };
+
+/**
+ * Quiet dropdown: "Label  Value ⌄". One choice from a list, with a check on the current one. Opens from the trigger
+ * (Core Menu), closes on pick. Use it where a segmented control would not fit (more than a few options, or many in a row).
+ */
+export function Dropdown({ label, icon, value, items, onChange, heading, className = '' }: { label: string; icon?: ReactNode; value: string; items: Choice[]; onChange: (v: string) => void; heading?: string; className?: string }) {
+  const current = items.find((i) => i.value === value);
+  return (
+    <Menu>
+      <MenuTrigger className={`drop ${className}`} aria-label={`${label}: ${current?.label ?? value}`}>
+        {icon}<span className="drop-k">{label}</span><span className="drop-v">{current?.label ?? value}</span><Ico name="chevron-down" className="drop-caret" />
+      </MenuTrigger>
+      <MenuContent className="lib-menu" align="start">
+        {heading && <div className="lib-menu-h" aria-hidden="true">{heading}</div>}
+        <MenuRadioGroup value={value} onValueChange={(v) => onChange(v as string)}>
+          {items.map((it) => (
+            <MenuRadioItem key={it.value} value={it.value} disabled={it.disabled} closeOnClick>
+              <span className="mi">{it.icon}<span className="mi-l">{it.label}</span>{it.count !== undefined && <span className="mi-n">{it.count}</span>}</span>
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
   );
 }

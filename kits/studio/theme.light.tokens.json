@@ -1,5 +1,5 @@
 {
-  "$description": "Kit: Studio, light theme. A quiet teal accent.",
+  "$description": "Kit: Studio, light theme. White panels with a clear edge on cool grey, and a quiet teal accent.",
   "color": {
     "$type": "color",
     "accent": {
@@ -22,14 +22,58 @@
     "border": {
       "focus": {
         "$value": "{color.teal.600}"
+      },
+      "card": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0074,
+            255
+          ],
+          "alpha": 0.16
+        }
+      },
+      "divider": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.338,
+            0.0074,
+            255
+          ],
+          "alpha": 0.1
+        }
+      },
+      "default": {
+        "$value": "{color.neutral.300}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.200}"
       }
     },
     "data": {
       "1": {
-        "$value": "{color.teal.600}"
+        "$value": "{color.teal.500}"
       },
       "2": {
         "$value": "{color.blue.600}"
+      }
+    },
+    "surface": {
+      "canvas": {
+        "$value": "{color.neutral.100}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}"
+      },
+      "sunken": {
+        "$value": "{color.neutral.200}"
+      }
+    },
+    "content": {
+      "tertiary": {
+        "$value": "{color.neutral.700}"
       }
     }
   }

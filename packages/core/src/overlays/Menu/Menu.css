@@ -5,12 +5,13 @@
   padding: var(--un-space-1);
 }
 .un-menu__item {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: var(--un-space-2);
   min-block-size: var(--un-control-height-md);
   padding-inline: var(--un-space-2);
-  border-radius: var(--un-radius-sm);
+  border-radius: var(--un-shape-item);
   color: var(--un-color-content-primary);
   cursor: default;
   user-select: none;

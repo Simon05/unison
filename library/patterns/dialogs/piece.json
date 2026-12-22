@@ -1,0 +1,8 @@
+{
+  "id": "dialogs",
+  "name": "Dialogs",
+  "kind": "pattern",
+  "category": "overlays",
+  "summary": "Calm modal windows: a form that never loses typed input, a confirmation that starts on the safe button and stays busy until the work is done, and long content that scrolls under a fixed title and footer. On phones each one becomes a sheet from the bottom.",
+  "tags": ["dialog", "modal", "confirm", "alert dialog", "sheet", "form"]
+}

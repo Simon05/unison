@@ -19,9 +19,9 @@
   box-sizing: border-box;
   padding-block: var(--un-space-3);
   padding-inline: var(--un-space-4) var(--un-space-3);
-  border: 1px solid var(--un-color-border-subtle);
+  border: 1px solid var(--un-color-border-card);
   border-inline-start: var(--un-border-width-strong) solid var(--_accent);
-  border-radius: var(--un-radius-lg);
+  border-radius: var(--un-shape-message);
   background-color: var(--un-color-surface-overlay);
   color: var(--un-color-content-primary);
   box-shadow: var(--un-shadow-md);
@@ -68,7 +68,7 @@
   block-size: var(--un-control-height-sm);
   padding-inline: var(--un-space-3);
   border: 1px solid var(--un-color-border-default);
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-button);
   background: var(--un-color-surface-raised);
   color: var(--un-color-content-primary);
   font: inherit;

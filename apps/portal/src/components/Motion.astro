@@ -60,8 +60,8 @@ const max = Math.max(...times.map((t) => t.v));
   .mo li { display: grid; gap: var(--un-space-1); align-content: start; font-size: var(--un-font-size-sm); }
   .mo strong { color: var(--un-color-content-primary); font-size: var(--un-font-size-md); }
   code { font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary); background: none; padding: 0; }
-  .stage { display: grid; place-items: center; block-size: calc(var(--un-space-32) + var(--un-space-4)); margin-block-end: var(--un-space-2); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-surface-subtle); overflow: hidden; cursor: pointer; }
-  .stage:hover { border-color: var(--un-color-border-strong); }
+  .stage { display: grid; place-items: center; block-size: calc(var(--un-space-32) + var(--un-space-4)); margin-block-end: var(--un-space-2); border: var(--un-border-width-default) solid var(--un-color-border-card); border-radius: var(--un-shape-card); background: var(--un-color-surface-raised); overflow: hidden; cursor: pointer; }
+  .stage:hover { box-shadow: var(--un-shadow-md); }
   .thing { display: block; background: var(--un-color-surface-raised); border: var(--un-border-width-default) solid var(--un-color-border-default); box-shadow: var(--un-shadow-md); border-radius: var(--un-radius-md); }
   .t-press { inline-size: var(--un-space-24); block-size: var(--un-space-10); background: var(--un-color-accent-base); border: 0; }
   .t-tip { inline-size: var(--un-space-20); block-size: var(--un-space-6); background: var(--un-color-surface-inverse); border-radius: var(--un-radius-sm); }

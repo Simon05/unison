@@ -11,7 +11,7 @@
   min-block-size: var(--_h);
   padding-inline: var(--un-control-padding-inline-md);
   border: 1px solid var(--un-color-border-default);
-  border-radius: var(--un-radius-md);
+  border-radius: var(--un-shape-field);
   background-color: var(--un-color-surface-raised);
   color: var(--un-color-content-primary);
   font-family: inherit;
@@ -59,8 +59,8 @@
   min-inline-size: var(--anchor-width);
   max-block-size: var(--available-height);
   padding: var(--un-space-1);
-  border: 1px solid var(--un-color-border-subtle);
-  border-radius: var(--un-radius-md);
+  border: 1px solid var(--un-color-border-card);
+  border-radius: var(--un-shape-options);
   background-color: var(--un-color-surface-overlay);
   box-shadow: var(--un-shadow-md);
   color: var(--un-color-content-primary);
@@ -84,7 +84,7 @@
   min-block-size: var(--un-control-height-md);
   padding-block: var(--un-space-1);
   padding-inline: var(--un-space-3) var(--un-space-8);
-  border-radius: var(--un-radius-sm);
+  border-radius: var(--un-shape-item);
   font-size: var(--un-font-size-md);
   line-height: var(--un-font-line-height-snug);
   cursor: pointer;

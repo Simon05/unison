@@ -1,0 +1,66 @@
+---
+// Home is a hub: the system in one small picture, one card per place to go, how to start, and what happens to a change.
+// Every count is read from the repo at build.
+import fs from 'node:fs';
+import path from 'node:path';
+import { Icon } from '@unison/icons';
+import { ArrowRight02Icon, ArrowUpRight01Icon, FigmaIcon, GitForkIcon, GitPullRequestIcon } from '@hugeicons/core-free-icons';
+import index from '../../../../../library/index.json';
+import resolver from '../../../../../tokens/resolver.json';
+import { FIGMA, REPO, SITES, at } from '../../lib/site';
+import { core } from '../../lib/tokens';
+import ChangeFlow from './ChangeFlow.astro';
+import HubArt from './HubArt.astro';
+import StartSteps from './StartSteps.astro';
+import SystemGlance from './SystemGlance.astro';
+
+const components = Object.keys(import.meta.glob('../../../../../packages/core/src/*/**/*.stories.tsx')).length;
+const variants = index.pieces.reduce((n, p) => n + p.variants.length, 0);
+const kits = Object.keys(resolver.modifiers.kit.contexts).length;
+// "unison" is the base knowledge, not something to type.
+const commands = fs.readdirSync(path.resolve(process.cwd(), '../../plugins/unison/skills')).filter((f) => f !== 'unison' && !f.startsWith('.')).length;
+
+const hubs = [
+  { id: 'storybook', href: `${SITES.storybook}/`, out: true, name: 'Storybook', text: 'Try each component and copy its code.', fact: `${components} components` },
+  { id: 'library', href: `${SITES.library}/`, out: true, name: 'Library', text: 'Ready parts and pages to copy into your app.', fact: `${index.pieces.length} pieces, ${variants} variants` },
+  { id: 'plugin', href: at('/using-with-ai/'), name: 'Claude plugin', text: 'Ask Claude to build or check, by the rules.', fact: `${commands} commands` },
+  { id: 'tokens', href: at('/tokens/'), name: 'Tokens', text: 'Colours, sizes, type and motion, by name.', fact: `${Object.keys(core).length} tokens` },
+  { id: 'kits', href: at('/making-a-kit/'), name: 'Kits', text: 'Give it your own look by changing values.', fact: `${kits} looks to start from` },
+  { id: 'guides', href: at('/patterns/'), name: 'Guidelines', text: 'How things are put together, move and read.', fact: '3 guides' },
+];
+const more = [
+  { icon: FigmaIcon, name: 'Figma file', text: 'The same tokens and parts to draw with.', href: FIGMA },
+  { icon: GitForkIcon, name: 'Start your own copy', text: 'On GitHub, press “Use this template”.', href: REPO },
+  { icon: GitPullRequestIcon, name: 'Make it better', text: 'Fix something small or add a piece. Every pull request is welcome.', href: REPO && `${REPO}/blob/main/CONTRIBUTING.md` },
+].filter((m) => m.href);
+---
+<div class="hm not-content">
+  <SystemGlance />
+
+  <section aria-labelledby="hm-go">
+    <h2 class="hm-h" id="hm-go">Where do you want to go?</h2>
+    <ul class="hm-hubs" role="list">
+      {hubs.map((h) => (
+        <li>
+          <a class="hub" href={h.href}>
+            <span class="hub-art"><HubArt id={h.id} /></span>
+            <span class="hub-txt">
+              <span class="hub-name"><b>{h.name}</b><Icon icon={h.out ? ArrowUpRight01Icon : ArrowRight02Icon} size="sm" mirrorInRtl /></span>
+              <span>{h.text}</span>
+              <small>{h.fact}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <StartSteps />
+  <ChangeFlow />
+
+  <ul class="hm-more" role="list">
+    {more.map((m) => (
+      <li><a href={m.href}><Icon icon={m.icon} size="md" /><span><b>{m.name}</b>{m.text}</span></a></li>
+    ))}
+  </ul>
+</div>

@@ -1,0 +1,43 @@
+---
+// The three moments of a change, drawn with the same blocks as the rest of Home: 1 it is made in one place,
+// 2 it is checked (one that breaks a rule is sent back), 3 every place takes it. All three share one clock (shell.css, "fx-").
+// Without movement each scene shows its finished state.
+import Solid from './Solid.astro';
+interface Props { part: 1 | 2 | 3 }
+const { part } = Astro.props;
+const flat = (cy: number) => `matrix(0.866 0.36 -0.866 0.36 160 ${cy})`;
+const S = 40, R = 13; // the ring that comes down over a piece: its back is drawn behind the piece, its front before it
+const back = `M${-S} ${S - R}V${-S + R}Q${-S} ${-S} ${-S + R} ${-S}H${S - R}`;
+const front = `M${-S} ${S - R}Q${-S} ${S} ${-S + R} ${S}H${S - R}Q${S} ${S} ${S} ${S - R}V${-S + R}Q${S} ${-S} ${S - R} ${-S}`;
+const places = [{ x: -52, y: -52, h: 30, r: 5 }, { x: 6, y: -52, h: 56, r: 13 }, { x: -52, y: 6, h: 44, r: 13 }, { x: 6, y: 6, h: 18, r: 5 }];
+---
+<svg class="art flow" viewBox="0 0 320 220" aria-hidden="true">
+  {part === 1 && <g>
+    <rect class="shade" x="-60" y="-60" width="120" height="120" transform={flat(158)} filter="url(#gl-blur-s)" />
+    <Solid cx={160} cy={132} x={-68} y={-68} w={136} h={136} r={16} tone="paper" depth={10} />
+    <Solid cx={160} cy={132} z={12} x={-52} y={-52} w={46} h={46} r={23} tone="ink" depth={12} />
+    <Solid cx={160} cy={132} z={12} x={6} y={-52} w={46} h={46} r={5} tone="soft" depth={12} />
+    <Solid cx={160} cy={132} z={12} x={-52} y={6} w={46} h={46} r={5} tone="soft" depth={12} />
+    <Solid cx={160} cy={132} z={12} x={6} y={6} w={46} h={46} r={12} tone="soft" depth={12} />
+    <g class="fx-made"><Solid cx={160} cy={132} z={12} x={6} y={6} w={46} h={46} r={12} tone="accent" depth={12} /></g>
+    <g class="fx-sent"><Solid cx={160} cy={132} z={12} x={6} y={6} w={46} h={46} r={12} tone="accent" depth={12} /></g>
+  </g>}
+  {part === 2 && <g>
+    <rect class="shade" x="-52" y="-52" width="104" height="104" transform={flat(158)} filter="url(#gl-blur-s)" />
+    <Solid cx={160} cy={136} x={-60} y={-60} w={120} h={120} r={16} tone="paper" depth={10} />
+    <g class="fx-ring"><path class="ring lo" d={back} transform={flat(72)} /><path class="ring" d={back} transform={flat(70)} /></g>
+    <g class="fx-off"><Solid cx={160} cy={136} z={13} x={-23} y={-23} w={46} h={46} r={3} tone="ink" depth={13} /></g>
+    <g class="fx-good"><Solid cx={160} cy={136} z={13} x={-23} y={-23} w={46} h={46} r={12} tone="accent" depth={13} /></g>
+    <g class="fx-ring"><path class="ring lo" d={front} transform={flat(72)} /><path class="ring" d={front} transform={flat(70)} /></g>
+    <g class="fx-tick"><circle cx="160" cy="123" r="10" /><path d="M155.5 123.2l3.200 3.200 5.800-6.400" /></g>
+  </g>}
+  {part === 3 && <g>
+    <rect class="shade" x="-60" y="-60" width="120" height="120" transform={flat(174)} filter="url(#gl-blur-s)" />
+    <Solid cx={160} cy={150} x={-68} y={-68} w={136} h={136} r={16} tone="soft" depth={10} />
+    {places.map(({ x, y, h, r }, i) => <g>
+      <Solid cx={160} cy={150} z={h} x={x} y={y} w={46} h={46} r={r} tone="paper" depth={h} />
+      <Solid cx={160} cy={150} z={h + 7} x={x + 9} y={y + 9} w={28} h={28} r={9} tone="soft" depth={7} />
+      <g class="fx-take" style={`--i:${i}`}><Solid cx={160} cy={150} z={h + 7} x={x + 9} y={y + 9} w={28} h={28} r={9} tone="accent" depth={7} /></g>
+    </g>)}
+  </g>}
+</svg>

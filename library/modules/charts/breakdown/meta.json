@@ -1,0 +1,33 @@
+{
+  "id": "breakdown",
+  "name": "Breakdown",
+  "order": 3,
+  "tagline": "What each whole is made of",
+  "summary": "One bar per row, split into a few parts that keep their colour everywhere: hours by kind of work per team, budget by category per project. Show amounts to compare the totals, or shares to compare the mix, with an average mark and the totals in the legend.",
+  "whenToUse": "Two to ten wholes, each split into at most five parts: orders by status per department, spend by category per project, tickets by status per team.",
+  "whenNotToUse": "One whole on its own (a single row works, but a Goal tile may say it better). Comparing middle parts precisely, or more than five parts (use Bars or a Data table). Change over time (use Trend line).",
+  "goodFor": ["dashboards", "admin", "data-work"],
+  "density": "comfortable",
+  "tags": ["chart", "stacked bar", "segmented", "part to whole", "composition"],
+  "motion": [
+    "Entrance once: the card fades up enter.offset in duration.open; segments grow from the start edge in duration.depth with ease.out",
+    "Switching amount and share morphs every segment from where it is (clip-path, no layout), and the average mark slides in duration.depth",
+    "Reduced motion: final state at once"
+  ],
+  "accessibility": [
+    "Each row is one tab stop that reads its name, total and every part with its share; the same shows in a tooltip on hover and focus",
+    "Parts keep their colour whatever is shown, and the legend names them with their totals",
+    "A whole that is not tracked is a dashed outline with the reason, never an empty bar",
+    "Bars grow from the right in Arabic"
+  ],
+  "responsive": "On phones the name and total sit above each bar so the bars keep their full length.",
+  "options": [
+    { "id": "scale", "label": "Show", "values": ["amount", "share"] },
+    { "id": "data", "label": "Data", "values": ["typical", "gaps"] },
+    { "id": "state", "label": "State", "values": ["data", "refreshing", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-18"
+}

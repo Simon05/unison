@@ -10,3 +10,6 @@ html, body { background: var(--un-color-surface-base); }
 .sb-stack { display: flex; flex-direction: column; gap: var(--un-space-6); }
 .sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--un-space-4); }
 .sb-label { font-size: var(--un-font-size-xs); color: var(--un-color-content-tertiary); min-inline-size: var(--un-space-16); }
+.sb-kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--un-space-32) * 3.5)), 1fr)); margin: calc(var(--un-space-6) * -1); }
+.sb-kit { display: flex; flex-direction: column; gap: var(--un-space-5); min-inline-size: 0; padding: var(--un-space-8) var(--un-space-6); background: var(--un-color-surface-canvas); color: var(--un-color-content-primary); font-family: var(--un-font-family-sans); }
+.sb-kit__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--un-space-32) * 1.5)), 1fr)); gap: var(--un-space-4); }

@@ -4,7 +4,7 @@ description: Give Unison your own look by changing values, not components.
 ---
 import KitPicker from '../../components/KitPicker.astro';
 
-A kit is a small set of files with other values for tokens that already exist. Two are included: **Studio**, calm and compact, and **Editorial**, warm and large.
+A kit is a small set of files with other values for tokens that already exist. Two are included: **Studio**, dense and precise for tools people use all day, and **Editorial**, warm and roomy with serif titles for reading and telling a story.
 
 <KitPicker />
 
@@ -26,6 +26,17 @@ A kit is a small set of files with other values for tokens that already exist. T
    }
    ```
 
+   To change one kind of component only, use its `shape` setting. This makes every button a pill and leaves cards and fields alone:
+
+   ```json
+   {
+     "shape": {
+       "$type": "dimension",
+       "button": { "$value": "{radius.full}" }
+     }
+   }
+   ```
+
 3. **Build and check.**
 
    ```bash
@@ -33,7 +44,7 @@ A kit is a small set of files with other values for tokens that already exist. T
    pnpm check
    ```
 
-4. **Look at it.** Run `pnpm storybook` and pick your kit in the toolbar.
+4. **Look at it.** Run `pnpm storybook` and pick your kit in the toolbar. **Kits / Side by side** shows the same page in the three looks that come with Unison.
 
 5. **Use it.** Put `data-kit="harbour"` on the html element.
 

@@ -1,0 +1,110 @@
+/* Bar chart. Local tokens point to Unison tokens. */
+.cb {
+  --cb-mark: var(--un-color-data-1);
+  --cb-quiet: color-mix(in oklab, var(--un-color-data-1) 32%, var(--un-color-surface-raised));
+  --cb-neg: var(--un-color-status-error-solid);
+  --cb-skel: color-mix(in oklab, var(--un-color-content-primary) 7%, transparent);
+  --cb-plot: calc(var(--un-space-32) + var(--un-space-24));
+  display: grid; gap: var(--un-space-4);
+  min-inline-size: 0;
+  padding: var(--un-space-5) var(--un-space-5) var(--un-space-4);
+  border-radius: var(--un-shape-card);
+  background: var(--un-color-surface-raised);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
+  color: var(--un-color-content-primary);
+}
+.cb-head h3 { margin: 0; font-size: var(--un-font-size-md); font-weight: var(--un-font-weight-semibold); }
+.cb-head p { margin: var(--un-space-1) 0 0; font-size: var(--un-font-size-sm); color: var(--un-color-content-secondary); }
+.cb-plot { position: relative; min-inline-size: 0; min-block-size: var(--cb-plot); }
+.cb[data-state='refreshing'] .cb-canvas { opacity: 0.55; }
+.cb-canvas { position: relative; border-radius: var(--un-radius-md); outline: none; touch-action: pan-y; }
+.cb-canvas:focus-visible { box-shadow: 0 0 0 var(--un-focus-ring-width) var(--un-color-border-focus); }
+.cb-canvas svg { display: block; overflow: visible; }
+
+.cb-grid { stroke: var(--un-color-border-subtle); fill: none; }
+.cb-zero { stroke: var(--un-color-border-strong); fill: none; }
+.cb-axis, .cb-label { fill: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
+.cb-value { fill: var(--un-color-content-primary); font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.cb-hit { fill: transparent; }
+.cb-bar { fill: var(--cb-quiet); }
+.cb-stem { stroke: var(--cb-quiet); stroke-width: var(--un-border-width-strong); stroke-linecap: round; }
+.cb-head-dot { fill: var(--un-color-surface-raised); stroke: var(--cb-quiet); stroke-width: var(--un-border-width-strong); }
+.cb-mark[data-tone='hi'] .cb-bar { fill: var(--cb-mark); }
+.cb-mark[data-tone='hi'] .cb-stem { stroke: var(--cb-mark); }
+.cb-mark[data-tone='hi'] .cb-head-dot { fill: var(--cb-mark); stroke: var(--cb-mark); }
+.cb-mark[data-tone='hi'] .cb-label { fill: var(--un-color-content-primary); font-weight: var(--un-font-weight-medium); }
+.cb-mark[data-tone='neg'] .cb-bar { fill: color-mix(in oklab, var(--cb-neg) 45%, var(--un-color-surface-raised)); }
+.cb-mark[data-tone='neg'] .cb-stem { stroke: color-mix(in oklab, var(--cb-neg) 55%, var(--un-color-surface-raised)); }
+.cb-mark[data-tone='neg'] .cb-head-dot { stroke: var(--cb-neg); }
+.cb-missing { fill: none; stroke: var(--un-color-border-strong); stroke-dasharray: 3 3; }
+.cb-mark[data-active] .cb-hit { fill: var(--un-color-state-hover); }
+.cb-mark[data-active] .cb-label { fill: var(--un-color-content-primary); }
+.cb-ref path { stroke: var(--un-color-content-secondary); stroke-dasharray: 4 4; fill: none; }
+.cb-ref-label {
+  position: absolute; translate: 0 -120%;
+  padding: 0 var(--un-space-2); border-radius: var(--un-radius-full);
+  background: var(--un-color-surface-inverse); color: var(--un-color-content-inverse);
+  font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium); font-variant-numeric: tabular-nums; line-height: var(--un-font-line-height-relaxed);
+  white-space: nowrap; pointer-events: none;
+}
+.cb-tip {
+  position: absolute; z-index: var(--un-z-tooltip); translate: -50% -100%;
+  display: grid; gap: 0; min-inline-size: calc(var(--un-space-24) + var(--un-space-4));
+  padding: var(--un-space-2) var(--un-space-3);
+  border-radius: var(--un-radius-md);
+  background: var(--un-color-surface-overlay);
+  border: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  box-shadow: var(--un-shadow-md);
+  font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary); font-variant-numeric: tabular-nums;
+  pointer-events: none; white-space: nowrap;
+}
+:dir(rtl) .cb-tip { translate: 50% -100%; }
+.cb-tip strong { color: var(--un-color-content-primary); font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-semibold); }
+.cb-tip-sub { color: var(--un-color-content-tertiary); }
+
+.cb-skel { position: absolute; inset: var(--un-space-6) 0 var(--un-space-8) var(--un-space-10); display: flex; align-items: flex-end; justify-content: space-around; gap: var(--un-space-2); border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+:dir(rtl) .cb-skel { inset: var(--un-space-6) var(--un-space-10) var(--un-space-8) 0; }
+.cb-skel span { flex: 0 1 var(--un-space-6); border-radius: var(--un-radius-sm) var(--un-radius-sm) 0 0; background: var(--cb-skel); }
+.cb-message { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--un-space-2); text-align: center; border-radius: var(--un-shape-card); background: var(--un-color-surface-subtle); }
+.cb-message p { margin: 0; max-inline-size: calc(var(--un-space-32) * 2); font-size: var(--un-font-size-sm); color: var(--un-color-content-secondary); }
+.cb-message > svg { font-size: var(--un-icon-size-md); color: var(--un-color-status-error-content); }
+.cb-retry {
+  position: relative; min-block-size: var(--un-control-height-sm); padding: 0 var(--un-space-3);
+  border: var(--un-border-width-default) solid var(--un-color-border-strong); border-radius: var(--un-radius-md);
+  background: var(--un-color-surface-raised); color: var(--un-color-content-primary); font: inherit; font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); cursor: pointer;
+}
+.cb-retry::after { content: ''; position: absolute; inset: calc((var(--un-control-target-min) - var(--un-control-height-sm)) / -2) 0; }
+.cb-retry:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: var(--un-focus-ring-offset); }
+.cb-sr { position: absolute; inline-size: var(--un-border-width-default); block-size: var(--un-border-width-default); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cb-retry:hover { background: var(--un-color-state-hover); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cb { animation: cb-in var(--un-duration-open) var(--un-ease-out) both; }
+  .cb-canvas { transition: opacity var(--un-duration-moderate) var(--un-ease-out); }
+  .cb-hit, .cb-bar, .cb-stem, .cb-label { transition: fill var(--un-duration-fast) var(--un-ease-out), stroke var(--un-duration-fast) var(--un-ease-out); }
+  .cb-ref-label { transition: inset-block-start var(--un-duration-depth) var(--un-ease-out); }
+  .cb-skel span { animation: cb-pulse var(--un-duration-depth) var(--un-ease-in-out) infinite alternate; }
+  .cb-retry { transition: background-color var(--un-duration-fast) var(--un-ease-out); }
+}
+@keyframes cb-in { from { opacity: 0; transform: translateY(var(--un-enter-offset)); } }
+@keyframes cb-pulse { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* The tooltip fades in once and then follows the pointer at once: a lagging tooltip feels slow. */
+  .cb-tip { animation: cb-tip-in var(--un-duration-fast) var(--un-ease-out) both; }
+}
+@keyframes cb-tip-in { from { opacity: 0; } }
+
+/* Updating (state refreshing): the old numbers stay, dimmed, and a thin moving line along the top edge says new ones
+   are on the way. */
+.cb { position: relative; }
+.cb[data-state='refreshing']::after {
+  content: ''; position: absolute; inset-block-start: calc(var(--un-border-width-default) * -1); inset-inline: var(--un-shape-card);
+  block-size: var(--un-border-width-strong); border-radius: var(--un-radius-full); pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--un-color-accent-base), transparent) 0 0 / 40% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cb[data-state='refreshing']::after { animation: cb-updating var(--un-duration-slower) var(--un-ease-in-out) infinite alternate; }
+}
+@keyframes cb-updating { from { background-position: 0 0; } to { background-position: 100% 0; } }

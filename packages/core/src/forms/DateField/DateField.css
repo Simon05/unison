@@ -1,0 +1,41 @@
+.un-date__button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; inline-size: var(--un-control-height-xs); block-size: var(--un-control-height-xs);
+  margin: 0; margin-inline-end: calc(var(--un-space-1) * -1); padding: 0; border: 0; border-radius: var(--un-radius-sm);
+  background: transparent; color: var(--un-color-content-secondary); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, color; transition-duration: var(--un-duration-fast); transition-timing-function: var(--un-ease-out);
+}
+.un-date__button::before { content: ""; position: absolute; inset-inline: 0; inset-block: calc(var(--un-space-2) * -1); }
+@media (pointer: fine) { .un-date__button::before { content: none; } }
+@media (hover: hover) and (pointer: fine) { .un-date__button:hover:not(:disabled) { background-color: var(--un-color-state-hover); color: var(--un-color-content-primary); } }
+.un-date__button:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-width) var(--un-color-border-focus); }
+.un-date__button:disabled { cursor: not-allowed; color: var(--un-color-content-disabled); }
+.un-date__button[data-popup-open] { background-color: var(--un-color-state-pressed); }
+@media (prefers-reduced-motion: reduce) { .un-date__button { transition-duration: var(--un-duration-instant); } }
+.un-date__popup { min-inline-size: 0; max-block-size: var(--available-height); padding: var(--un-space-3); overflow-y: auto; }
+.un-date__footer { display: flex; justify-content: space-between; gap: var(--un-space-2); margin-block-start: var(--un-space-2); padding-block-start: var(--un-space-2); border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); }
+
+.un-calendar { --_cell: var(--un-control-height-md); display: flex; flex-direction: column; gap: var(--un-space-2); }
+@media (pointer: coarse) { .un-calendar { --_cell: calc(var(--un-space-10) + var(--un-space-1)); } }
+.un-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: var(--un-space-2); }
+.un-calendar__title { font-size: var(--un-font-size-md); font-weight: var(--un-font-weight-medium); text-align: center; flex: 1 1 auto; }
+.un-calendar__grid { display: flex; flex-direction: column; }
+.un-calendar__row { display: grid; grid-template-columns: repeat(7, var(--_cell)); }
+.un-calendar__weekday { display: flex; align-items: center; justify-content: center; block-size: var(--un-control-height-sm); font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium); color: var(--un-color-content-secondary); }
+.un-calendar__cell { display: flex; align-items: center; justify-content: center; block-size: var(--_cell); }
+.un-calendar__day {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--_cell) - var(--un-space-1)); block-size: calc(var(--_cell) - var(--un-space-1));
+  padding: 0; border: var(--un-border-width-default) solid transparent; border-radius: var(--un-radius-md);
+  background: transparent; color: var(--un-color-content-primary);
+  font: inherit; font-size: var(--un-font-size-sm); font-variant-numeric: tabular-nums; line-height: 1;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color; transition-duration: var(--un-duration-fast); transition-timing-function: var(--un-ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .un-calendar__day:hover:not(:disabled):not([data-selected]) { background-color: var(--un-color-state-hover); } }
+.un-calendar__day[data-today] { border-color: var(--un-color-border-strong); }
+.un-calendar__day[data-selected] { background-color: var(--un-color-accent-base); border-color: var(--un-color-accent-base); color: var(--un-color-content-on-accent); font-weight: var(--un-font-weight-medium); }
+.un-calendar__day:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-overlay), 0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); }
+.un-calendar__day:disabled { color: var(--un-color-content-disabled); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .un-calendar__day { transition-duration: var(--un-duration-instant); } }

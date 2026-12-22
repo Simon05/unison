@@ -11,12 +11,12 @@
 .demo-center > * { inline-size: 100%; min-inline-size: 0; max-inline-size: var(--un-layout-container-content); }
 
 .ds-head { display: grid; gap: var(--un-space-1); margin-block-end: var(--un-space-2); }
-.ds-kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--un-space-32) + var(--un-space-10)), 1fr)); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-surface-raised); overflow: hidden; }
-.ds-kpis > div { display: grid; gap: var(--un-space-1); padding: var(--un-space-4) var(--un-space-5); box-shadow: calc(var(--un-border-width-default) * -1) calc(var(--un-border-width-default) * -1) 0 var(--un-color-border-default); }
+.ds-kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--un-space-32) + var(--un-space-10)), 1fr)); border: var(--un-border-width-default) solid var(--un-color-border-card); border-radius: var(--un-shape-card); background: var(--un-color-surface-raised); overflow: hidden; }
+.ds-kpis > div { display: grid; gap: var(--un-space-1); padding: var(--un-space-4) var(--un-space-5); box-shadow: calc(var(--un-border-width-default) * -1) calc(var(--un-border-width-default) * -1) 0 var(--un-color-border-divider); }
 .ds-kpis dt { color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
 .ds-kpis dd { margin: 0; font-size: var(--un-font-size-3xl); font-weight: var(--un-font-weight-semibold); line-height: var(--un-font-line-height-snug); font-variant-numeric: tabular-nums; }
 .ds-kpis .ds-sub { color: var(--un-color-content-tertiary); font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-regular); }
-.ds-card { display: grid; gap: var(--un-space-4); padding: var(--un-space-5); border: var(--un-border-width-default) solid var(--un-color-border-default); border-radius: var(--un-radius-lg); background: var(--un-color-surface-raised); }
+.ds-card { display: grid; gap: var(--un-space-4); padding: var(--un-space-5); border: var(--un-border-width-default) solid var(--un-color-border-card); border-radius: var(--un-shape-card); background: var(--un-color-surface-raised); }
 .ds-chart { display: block; inline-size: 100%; block-size: calc(var(--un-space-32) + var(--un-space-4)); overflow: visible; }
 :dir(rtl) .ds-chart { transform: scaleX(-1); }
 .ds-chart path { vector-effect: non-scaling-stroke; fill: none; }
@@ -32,7 +32,7 @@
 
 /* Phone frame */
 .demo-phone { display: block; }
-.dp-bar { position: sticky; inset-block-start: 0; z-index: var(--un-z-sticky); display: flex; align-items: center; gap: var(--un-space-2); padding: var(--un-space-1) var(--un-space-2); background: var(--demo-canvas); border-block-end: var(--un-border-width-default) solid var(--un-color-border-default); }
+.dp-bar { position: sticky; inset-block-start: 0; z-index: var(--un-z-sticky); display: flex; align-items: center; gap: var(--un-space-2); padding: var(--un-space-1) var(--un-space-2); background: var(--demo-canvas); border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider); }
 .dp-menu { display: grid; place-items: center; inline-size: var(--un-control-target-min); block-size: var(--un-control-target-min); border: 0; border-radius: var(--un-radius-md); background: none; font-size: var(--un-icon-size-md); cursor: pointer; }
 .dp-menu:focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); }
 .dp-scrim { position: fixed; inset: 0; z-index: var(--un-z-overlay); background: var(--un-color-shadow-scrim); opacity: 0; visibility: hidden; }

@@ -4,19 +4,125 @@
 
 Import from `@unison/core`. Props live in the component file: read the source path given below (the package ships its TypeScript source). Every component has a Storybook page with live controls, a kit switcher, dark mode and RTL.
 
-Never hand-roll a button, input, select, menu, dialog, drawer, popover, tooltip, toast, tabs, table, badge, callout or empty/loading/error state: use these.
+Never hand-roll a button, input, select, menu, dialog, drawer, popover, tooltip, toast, tabs, table, badge, callout, card, chip, date field, file upload, breadcrumbs, pagination, accordion, command palette or empty/loading/error state: use these.
 
-Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `Icon` from `@unison/icons` (Hugeicons, mirrored in RTL when directional).
+Close pairs: Select for a few fixed options, Combobox for a long list. Callout beside one thing, Alert for a page or section, Toast for a message that passes. Badge for a status, Chip for a filter or chosen value, Tag for a keyword. Tabs for separate panels, SegmentedControl to show the same thing another way.
+
+Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `LocaleProvider` (`lang` "en" or "ar": built-in words, dates and numbers follow it), `formatDate`, `formatNumber`, `Icon` from `@unison/icons` (Hugeicons, mirrored in RTL when directional).
 
 ## Core (`@unison/core`)
 
 ### Button
 
-- Exports: `Button`
-- Types: `ButtonVariant`, `ButtonSize`, `ButtonProps`
+- Exports: `Button`, `IconButton`
+- Types: `ButtonVariant`, `ButtonSize`, `ButtonProps`, `IconButtonProps`
 - Source: `packages/core/src/Button/Button.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-button--docs
-- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-button--<story>`): `default`, `variants-and-sizes`, `states`, `with-icons`, `loading`, `long-arabic-label`, `interactions`
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-button--<story>`): `default`, `variants-and-sizes`, `states`, `with-icons`, `icon-only`, `loading`, `long-arabic-label`, `interactions`
+- Shows a spinner, sets aria-busy and blocks clicks. Width is kept. /
+  loading?: boolean;
+  /  Leading icon (start edge in LTR, right edge in RTL). Pass an `<Icon />`. /
+  startIcon?: ReactNode;
+  /  Trailing icon (end edge). Pass an `<Icon />`. /
+  endIcon?: ReactNode;
+  disabled?: boolean;
+}
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  loading = false,
+  startIcon,
+  endIcon,
+  disabled,
+  className,
+  children,
+  type = "button",
+  ...rest
+}: ButtonProps) {
+  return (
+    <BaseButton
+      {...rest}
+      type={type}
+      className={["un-button", className ?? ""].filter(Boolean).join(" ")}
+      data-variant={variant}
+      data-size={size}
+      data-loading={loading ? "" : undefined}
+      disabled={disabled}
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      onClick={loading ? (e) => e.preventDefault() : rest.onClick}
+    >
+      {startIcon ? <span className="un-button__icon" aria-hidden="true">{startIcon}</span> : null}
+      <span className="un-button__label">{children}</span>
+      {endIcon ? <span className="un-button__icon" aria-hidden="true">{endIcon}</span> : null}
+      {loading ? <span className="un-button__spinner" role="status" aria-live="polite" aria-label="Loading" /> : null}
+    </BaseButton>
+  );
+}
+
+export interface IconButtonProps extends Omit<ButtonProps, "size" | "startIcon" | "endIcon" | "children"> {
+  /  Accessible name. Required: the icon alone says nothing to a screen reader. /
+  label: string;
+  /  Pass an `<Icon />`. /
+  icon: ReactNode;
+  /  xs 24 is for a helper inside another part, such as the clear button of a field. /
+  size?: "xs" | ButtonSize;
+}
+
+/  A square button with only an icon. Pair it with a Tooltip when the icon is not obvious.
+
+### Alert
+
+- Exports: `Alert`
+- Types: `AlertTone`, `AlertProps`
+- Source: `packages/core/src/data/Alert/Alert.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-alert--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-alert--<story>`): `default`, `full-width`, `floating`, `with-actions`, `arabic-rtl`
+- floating = a card with a shadow, full-width = a bar across the page or section. /
+  layout?: "floating" | "full-width";
+  title?: ReactNode;
+  /  Replace the default icon, or pass `null` to hide it. /
+  icon?: ReactNode | null;
+  /  Up to two buttons or links. Put the main one first. /
+  actions?: ReactNode;
+  /  Shows a close button at the end edge. /
+  onClose?: () => void;
+  /  Accessible name of the close button. Defaults to "Close". /
+  closeLabel?: string;
+}
+
+/  A message about a page or a section: a deadline, a change, a failure. For one field or one block of text, use Callout.
+
+### Avatar
+
+- Exports: `Avatar`, `AvatarGroup`
+- Types: `AvatarSize`, `AvatarProps`, `AvatarGroupProps`
+- Source: `packages/core/src/data/Avatar/Avatar.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-avatar--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-avatar--<story>`): `default`, `sizes`, `fallbacks`, `group`, `arabic-rtl`
+- Picture. If it fails to load, initials or the icon take over. /
+  src?: string;
+  /  Full name. Gives the initials and the accessible name. /
+  name?: string;
+  /  Custom fallback icon. Pass an `<Icon />`. /
+  icon?: ReactNode;
+  size?: AvatarSize;
+  /  person = round, company = squarer. /
+  shape?: "person" | "company";
+  /  Colour of the initials fallback. /
+  tone?: "neutral" | "accent";
+}
+
+const initialsOf = (name?: string) => {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  const first = [...parts[0]][0] ?? "";
+  const last = parts.length > 1 ? [...parts[parts.length - 1]][0] ?? "" : "";
+  return (first + last).toLocaleUpperCase();
+};
+
+/  A person or a company: a picture, else initials, else an icon.
 
 ### Badge
 
@@ -33,6 +139,346 @@ Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `I
 - Source: `packages/core/src/data/Callout/Callout.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-callout--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-callout--<story>`): `default`, `all-variants`, `with-action`, `no-icon-no-title`, `arabic-rtl`, `interactions`
+
+### Card
+
+- Exports: `Card`
+- Types: `CardProps`
+- Source: `packages/core/src/data/Card/Card.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-card--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-card--<story>`): `default`, `as-link`, `shadow`, `selected`, `long-text`, `arabic-rtl`
+- Heading of the card. With `href` it becomes the one link that covers the whole card. /
+  title?: ReactNode;
+  /  Right side of the header: a Badge, a menu button. Stays clickable above the card link. /
+  headerAction?: ReactNode;
+  /  Quieter line under the title. /
+  description?: ReactNode;
+  /  A strip at the bottom: dates, actions. /
+  footer?: ReactNode;
+  /  Makes the whole card a target: lifts on hover. Needs `href` (a real link) or `onClick` on a button inside. /
+  interactive?: boolean;
+  /  Where the card goes. Renders one real `<a>` around the title and stretches it over the card. /
+  href?: string;
+  /  Chosen state, for a list of cards where one is open. /
+  selected?: boolean;
+  /  line = a hairline (default), shadow = raised with no line. Never both. /
+  appearance?: "line" | "shadow";
+  /  Padding inside. Default md. /
+  padding?: "none" | "sm" | "md" | "lg";
+}
+
+/  A quiet container. A line or a shadow, never both.
+
+### ChartCard
+
+- Exports: `ChartCard`
+- Types: `ChartCardSize`, `ChartPeriod`, `ChartCardProps`
+- Source: `packages/core/src/data/ChartCard/ChartCard.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-chartcard--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-chartcard--<story>`): `xl`, `tall`, `square`, `mini`, `horizontal`, `states`, `arabic-rtl`
+- The layout. `xl` header, KPIs, chart, list (a main report). `tall` header, chart, KPIs, list (a side column). `square` header, KPIs, chart (a grid of cards). `mini` KPI, small chart, short list (dense overviews). `horizontal` KPI on one side, chart on the other (strips). /
+  size?: ChartCardSize;
+  /  Card title. Optional only on `mini`. /
+  title?: string;
+  /  One action at the end of the header: an icon button (AI summary, menu) or a small button (Export). /
+  action?: ReactNode;
+  /  A period switch in the header (Week, Month, Year), with the sliding indicator. /
+  period?: { label: string; options: ReadonlyArray<ChartPeriod>; value: string; onChange: (id: string) => void; disabled?: boolean };
+  /  A `<KpiStat />`. /
+  kpi?: ReactNode;
+  /  One chart: `<ColumnChart />`, `<StackedColumnChart />`… /
+  chart: ReactNode;
+  /  A `<ChartLegend />`, when the chart has two or more series. /
+  legend?: ReactNode;
+  /  A `<DataList />` under the chart. /
+  list?: ReactNode;
+  /  `horizontal` only: chart first, KPI second. /
+  reverse?: boolean;
+  className?: string;
+}
+
+/  A card that holds a header, KPI numbers, one chart and an optional list, in five layouts.
+
+### ChartLegend
+
+- Exports: `ChartLegend`
+- Types: `ChartLegendItem`, `ChartLegendProps`
+- Source: `packages/core/src/data/ChartCard/ChartLegend.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-chartlegend--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-chartlegend--<story>`): `default`, `with-line`
+- `line` for a line series in a combo chart. /
+  shape?: "dot" | "line";
+}
+
+export interface ChartLegendProps {
+  items: ReadonlyArray<ChartLegendItem>;
+  className?: string;
+}
+
+/  Names the series of a chart with their colour. Only when there are two or more; one series needs no legend.
+
+### Chip
+
+- Exports: `Chip`
+- Types: `ChipTone`, `ChipAppearance`, `ChipProps`
+- Source: `packages/core/src/data/Chip/Chip.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-chip--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-chip--<story>`): `default`, `filters`, `removable`, `tones`, `small`, `disabled`, `arabic-rtl`
+- Leading icon. Pass an `<Icon />`. /
+  icon?: ReactNode;
+  /  Shows a remove button at the end edge and calls this on click. /
+  onRemove?: () => void;
+  /  Accessible name of the remove button. Defaults to the built-in word "Remove". /
+  removeLabel?: string;
+  /  Turns the chip into a toggle button (aria-pressed), for filters. /
+  selectable?: boolean;
+  selected?: boolean;
+  onSelectedChange?: (selected: boolean) => void;
+  disabled?: boolean;
+}
+
+/  A rounded pill for a filter, a selected value or a quick status. Use `selectable` for filters.
+
+### ColumnChart
+
+- Exports: `ColumnChart`
+- Types: `ColumnDatum`, `ColumnChartProps`
+- Source: `packages/core/src/data/ChartCard/ColumnChart.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-columnchart--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-columnchart--<story>`): `default`, `highlighted`, `data-labels`, `gradient`, `missing-value`, `negative`, `loading`, `empty`, `error`
+- `null` = no data: a dashed outline, never a zero bar. /
+  value: number | null;
+}
+
+export interface ColumnChartProps extends ChartBaseProps {
+  data: ReadonlyArray<ColumnDatum>;
+  tone?: ChartTone;
+  /  The column that matters most (this month, today). It stays strong and glows; the rest go quiet. /
+  highlight?: string;
+  /  Show each value above its column. Best with 12 columns or fewer. /
+  labels?: boolean;
+  /  `gradient` fades one colour from strong at the top to light at the base. Never more than one hue. /
+  fill?: "solid" | "gradient";
+  /  A labelled dashed line: the average or a target. /
+  reference?: { value: number; label: string };
+  /  Soft colour glow under the bars. Default true. /
+  glow?: boolean;
+}
+
+/  Compare one amount across 3 to 15 periods or categories, with pill columns that grow from zero.
+
+### ComboChart
+
+- Exports: `ComboChart`
+- Types: `ComboChartProps`
+- Source: `packages/core/src/data/ChartCard/ComboChart.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-combochart--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-combochart--<story>`): `default`, `highlighted`, `loading`
+- The amounts, as columns. /
+  bars: ChartSeries;
+  /  One or two lines on the same scale: a target, last year, a running average. Never a different unit. /
+  lines: ReadonlyArray<ChartSeries>;
+  highlight?: string;
+  glow?: boolean;
+}
+
+/  Columns for the amounts with a line on top for the plan or last year, on one shared scale.
+
+### DataList
+
+- Exports: `DataList`
+- Types: `DataListRow`, `DataListProps`
+- Source: `packages/core/src/data/ChartCard/DataList.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-datalist--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-datalist--<story>`): `four-columns`, `with-header`, `two-columns`
+- One to three values, already formatted. They line up at the end, in even figures. /
+  values: ReadonlyArray<ReactNode>;
+}
+
+export interface DataListProps {
+  rows: ReadonlyArray<DataListRow>;
+  /  Column names. Shown when given; otherwise only for screen readers when `caption` is set. /
+  columns?: ReadonlyArray<string>;
+  /  What the list is, for screen readers. /
+  caption?: string;
+  className?: string;
+}
+
+/  Label and value rows under a chart (top cities, teams), as a real table with numbers aligned at the end.
+
+### DescriptionList
+
+- Exports: `DescriptionList`
+- Types: `DescriptionItem`, `DescriptionListProps`
+- Source: `packages/core/src/data/DescriptionList/DescriptionList.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-descriptionlist--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-descriptionlist--<story>`): `default`, `inline`, `arabic-rtl`
+- Leave out, `null` or an empty string to show the muted "Not available". /
+  value?: ReactNode;
+}
+
+export interface DescriptionListProps extends React.ComponentPropsWithoutRef<"dl"> {
+  items: DescriptionItem[];
+  /  stacked = label above value, inline = label and value on one row. /
+  layout?: "stacked" | "inline";
+  /  Words for a missing value. Defaults to the built-in words. /
+  unavailableLabel?: string;
+}
+
+const isMissing = (v: ReactNode) => v == null || v === false || (typeof v === "string" && v.trim() === "");
+
+/  Label and value pairs, for the facts of one item. A missing value is said, never left blank.
+
+### Divider
+
+- Exports: `Divider`
+- Types: `DividerProps`
+- Source: `packages/core/src/data/Divider/Divider.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-divider--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-divider--<story>`): `default`, `with-label`, `vertical`, `arabic-rtl`
+- A short word in the middle of a horizontal line, e.g. "or". /
+  label?: ReactNode;
+  /  A purely visual line (no separator role). /
+  decorative?: boolean;
+}
+
+/  A hairline between groups. Prefer space to a line when it is enough.
+
+### GroupedBarChart
+
+- Exports: `GroupedBarChart`
+- Types: `GroupedBarChartProps`
+- Source: `packages/core/src/data/ChartCard/GroupedBarChart.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-groupedbarchart--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-groupedbarchart--<story>`): `default`, `two-series`, `horizontal`, `highlighted`, `loading`
+- 2 to 4 series. More than that is hard to compare: split into small multiples. /
+  series: ReadonlyArray<ChartSeries>;
+  /  `horizontal` for long category names or many categories. /
+  orientation?: "vertical" | "horizontal";
+  highlight?: string;
+  glow?: boolean;
+}
+
+/  Compare 2 to 4 series side by side within each category (this year and last year, per channel).
+
+### HistogramChart
+
+- Exports: `HistogramChart`
+- Types: `HistogramBin`, `HistogramChartProps`
+- Source: `packages/core/src/data/ChartCard/HistogramChart.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-histogramchart--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-histogramchart--<story>`): `default`, `no-axis`, `highlighted`, `loading`
+- The bin's lower edge or range, e.g. "10" or "10–15". /
+  label: string;
+  long?: string;
+  /  How many items fall in this bin. /
+  value: number | null;
+}
+
+export interface HistogramChartProps extends ChartBaseProps {
+  bins: ReadonlyArray<HistogramBin>;
+  tone?: ChartTone;
+  /  The bin that matters (where the current item falls). /
+  highlight?: string;
+}
+
+/   How values spread over a range: touching blocks, a light fill and a strong top edge. Bins must be equal ranges in order; the blocks touch because the range is continuous.
+
+### Kbd
+
+- Exports: `Kbd`
+- Types: `KbdProps`
+- Source: `packages/core/src/data/Kbd/Kbd.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-kbd--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-kbd--<story>`): `default`, `shortcut`
+- A key the person can press, e.g. `<Kbd>⌘</Kbd><Kbd>K</Kbd>`.
+
+### KpiStat
+
+- Exports: `KpiStat`
+- Types: `KpiItem`, `KpiStatProps`
+- Source: `packages/core/src/data/ChartCard/KpiStat.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-kpistat--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-kpistat--<story>`): `triple`, `dual`, `single`, `good-when-down`
+- What the number is: "Weekly", "Revenue". /
+  label: string;
+  /  The number, already formatted: "$2,197". /
+  value: string;
+  /  Change as a fraction: 0.196 for +19.6%. /
+  delta?: number;
+  /  Which direction is good. Default `up`. Colour follows good or bad, the arrow follows the direction. /
+  goodWhen?: "up" | "down";
+  /  A short line under the number: "Compared to $1,340 last week". /
+  compare?: ReactNode;
+  /  Ties the number to a chart series with a colour dot. /
+  tone?: ChartTone;
+}
+
+export interface KpiStatProps {
+  /  One, two or three numbers. Three is the most a card can hold before nothing stands out. /
+  items: ReadonlyArray<KpiItem>;
+  /  `lg` for xl and square cards, `md` for tall and horizontal, `sm` for mini. /
+  size?: "sm" | "md" | "lg";
+  /  Formats the change. Default: up to one decimal and a percent sign, in the current language. /
+  formatDelta?: (fraction: number) => string;
+  /  Screen reader words for the change: (text) => "up 19.6%". /
+  deltaLabel?: (direction: "up" | "down" | "flat", text: string) => string;
+  className?: string;
+}
+
+/  The big numbers of a card: label, value in even figures, a change badge and a comparison line.
+
+### Progress
+
+- Exports: `Progress`, `ProgressRing`
+- Types: `ProgressTone`, `ProgressProps`, `ProgressRingProps`
+- Source: `packages/core/src/data/Progress/Progress.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-progress--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-progress--<story>`): `default`, `tones`, `indeterminate`, `ring`, `arabic-rtl`
+- Current value. Leave out with `indeterminate`. /
+  value?: number;
+  /  Value that means 100%. Default 100. /
+  max?: number;
+  /  Text above the bar, e.g. "Storage used". /
+  label?: ReactNode;
+  /  Text at the end of the label row. Default "value / max". Pass your own for "80 %". /
+  valueText?: ReactNode;
+  tone?: ProgressTone;
+  /  Unknown duration: a bar that travels. /
+  indeterminate?: boolean;
+  size?: "sm" | "md";
+}
+
+/  A bar for a quota or a task. Always say what it measures in `label`.
+
+### SegmentedProgress
+
+- Exports: `SegmentedProgress`
+- Types: `ProgressRow`, `SegmentedProgressProps`
+- Source: `packages/core/src/data/ChartCard/SegmentedProgress.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-segmentedprogress--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-segmentedprogress--<story>`): `default`, `highlighted`, `fewer-segments`, `loading`
+- Short label at the start of the row, e.g. "100" or "Design". /
+  label: string;
+  long?: string;
+  /  `null` = no data: the track stays empty and says so to screen readers. /
+  value: number | null;
+}
+
+export interface SegmentedProgressProps extends Omit<ChartBaseProps, "axis" | "formatAxis"> {
+  rows: ReadonlyArray<ProgressRow>;
+  /  The value of a full track. /
+  max: number;
+  /  How many pills make one track. Default 10. /
+  segments?: number;
+  tone?: ChartTone;
+  /  The row that matters most; the rest go quiet. /
+  highlight?: string;
+  /  Show each row's value at the end. Default true. /
+  showValue?: boolean;
+}
+
+/   Rows of pill tracks that fill segment by segment: how far each item has come out of the same maximum (storage used per project, budget spent per team). Fills from the start edge, so right to left in Arabic.
 
 ### Skeleton
 
@@ -52,6 +498,63 @@ Also exported: `DirectionProvider` (wrap the app so arrow keys follow `dir`), `I
 }
 
 /  Decorative placeholder. Hidden from assistive tech: announce loading on the parent (aria-busy).
+
+### Spinner
+
+- Exports: `Spinner`
+- Types: `SpinnerProps`
+- Source: `packages/core/src/data/Spinner/Spinner.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-spinner--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-spinner--<story>`): `default`, `sizes`
+- Accessible name. Defaults to the built-in word "Loading". /
+  label?: string;
+}
+
+/  A small turning ring for work under a second or two. For longer waits show a Skeleton or Progress.
+
+### StackedColumnChart
+
+- Exports: `StackedColumnChart`
+- Types: `StackedColumnChartProps`
+- Source: `packages/core/src/data/ChartCard/StackedColumnChart.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-stackedcolumnchart--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-stackedcolumnchart--<story>`): `default`, `percent`, `with-average`, `highlighted`, `loading`
+- 2 to 5 parts, bottom to top. Put the steadiest part at the bottom, it is the easiest to compare. /
+  series: ReadonlyArray<ChartSeries>;
+  /  `percent` fills every column to 100% to compare the mix, not the size. /
+  mode?: "normal" | "percent";
+  /  A labelled dashed line across the totals, e.g. the average. Normal mode only. /
+  reference?: { value: number; label: string };
+  /  Show each column's total above it. Normal mode only. /
+  labels?: boolean;
+  highlight?: string;
+  glow?: boolean;
+}
+
+/  Totals per period and what they are made of: each column is a stack of pill segments.
+
+### Stat
+
+- Exports: `Stat`
+- Types: `StatProps`
+- Source: `packages/core/src/data/Stat/Stat.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-stat--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-stat--<story>`): `default`, `trends`, `plain`, `arabic-rtl`
+- What is counted: "New customers". /
+  label: ReactNode;
+  /  The figure, already formatted with `formatNumber`. /
+  value: ReactNode;
+  /  Change since last period, already formatted: "+12 %". /
+  change?: ReactNode;
+  /  Direction of the change. Colour follows `sentiment`, not the direction. /
+  trend?: "up" | "down" | "flat";
+  /  Is this change good news? Default: up is good, down is bad. /
+  sentiment?: "positive" | "negative" | "neutral";
+  /  Words after the change: "since last month". /
+  changeLabel?: ReactNode;
+}
+
+/  One number with its label and, optionally, how it moved.
 
 ### States
 
@@ -99,6 +602,23 @@ function StateBase({ kind, media, title, description, action, className, ...rest
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-table--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-table--<story>`): `default`, `striped-hover`, `sticky-header`, `empty`, `arabic-rtl`, `loading`, `error-body`, `interactions`
 
+### Tag
+
+- Exports: `Tag`, `TagList`
+- Types: `TagProps`, `TagItem`, `TagListProps`
+- Source: `packages/core/src/data/Tag/Tag.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-data-tag--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-data-tag--<story>`): `default`, `with-count`, `removable`, `list`, `arabic-rtl`
+- A number shown after the label, e.g. how many items carry it. /
+  count?: number;
+  /  Shows a remove button and calls this on click. /
+  onRemove?: () => void;
+  /  Accessible name of the remove button. Defaults to "Remove". /
+  removeLabel?: string;
+}
+
+/  A keyword. Squarer and quieter than a Chip: it describes an item, it does not filter.
+
 ### Checkbox
 
 - Exports: `Checkbox`
@@ -107,13 +627,509 @@ function StateBase({ kind, media, title, description, action, className, ...rest
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-checkbox--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-checkbox--<story>`): `default`, `checked`, `indeterminate`, `disabled`, `with-error`, `long-text`, `arabic-rtl`, `interactions`
 
+### CheckboxGroup
+
+- Exports: `CheckboxGroup`
+- Types: `CheckboxGroupOption`, `CheckboxGroupProps`
+- Source: `packages/core/src/forms/CheckboxGroup/CheckboxGroup.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-checkboxgroup--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-checkboxgroup--<story>`): `default`, `select-all`, `show-more`, `with-error`, `disabled`, `arabic-rtl`
+- How many results this choice would give. Shown quietly after the label. /
+  count?: number;
+  disabled?: boolean;
+}
+
+export interface CheckboxGroupProps {
+  /  Group label, announced with each option. /
+  label: ReactNode;
+  options: ReadonlyArray<CheckboxGroupOption>;
+  hint?: ReactNode;
+  error?: ReactNode;
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  /  Adds a "select all" box above the options. It shows a mixed state when only some are chosen. /
+  selectAll?: boolean;
+  /  Replaces the built-in "select all" text. /
+  selectAllLabel?: ReactNode;
+  /  Shows how many are chosen in the heading line. /
+  showSelectedCount?: boolean;
+  /  Keeps the label for screen readers only, when a heading above already says it. /
+  hideLabel?: boolean;
+  /  Shows this many options, then "Show more". Chosen ones always stay. /
+  visible?: number;
+  disabled?: boolean;
+  required?: boolean;
+  className?: string;
+}
+
+/  A set of checkboxes for filters. Counts are formatted for the page language.
+
+### Combobox
+
+- Exports: `Combobox`
+- Types: `ComboboxOption`, `ComboboxSingleProps`, `ComboboxMultipleProps`, `ComboboxProps`
+- Source: `packages/core/src/forms/Combobox/Combobox.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-combobox--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-combobox--<story>`): `default`, `multiple`, `with-error`, `disabled`, `arabic-rtl`
+
+### DateField
+
+- Exports: `parseDateText`, `DateField`
+- Types: `WeekStart`, `DateFieldProps`
+- Source: `packages/core/src/forms/DateField/DateField.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-datefield--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-datefield--<story>`): `default`, `empty`, `limits`, `with-error`, `disabled`, `american-order`, `arabic-rtl`
+- A calendar day as "YYYY-MM-DD", or "" for none. /
+  value?: string;
+  defaultValue?: string;
+  /  Called with "YYYY-MM-DD", or "" when cleared. /
+  onValueChange?: (value: string) => void;
+  /  Earliest choosable day, "YYYY-MM-DD". /
+  min?: string;
+  /  Latest choosable day, "YYYY-MM-DD". /
+  max?: string;
+  /  First day of the week: 0 Sunday, 1 Monday, 6 Saturday. Defaults to Sunday in Arabic and for "en-US", Monday otherwise. /
+  weekStartsOn?: WeekStart;
+  placeholder?: string;
+  name?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  className?: string;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const fromIso = (s: string) => new Date(`${s}T00:00:00Z`);
+const toIso = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+const isIso = (s: string | undefined): s is string => Boolean(s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(fromIso(s).getTime()));
+const addDays = (s: string, n: number) => { const d = fromIso(s); d.setUTCDate(d.getUTCDate() + n); return toIso(d); };
+const addMonths = (s: string, n: number) => {
+  const d = fromIso(s);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, last));
+  return toIso(d);
+};
+const todayIso = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; };
+
+interface CalendarProps {
+  value: string;
+  min?: string;
+  max?: string;
+  weekStart: WeekStart;
+  onSelect: (iso: string) => void;
+}
+
+function Calendar({ value, min, max, weekStart, onSelect }: CalendarProps) {
+  const w = useWords();
+  const { lang, locale } = useLocale();
+  const gridRef = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(true);
+  const today = todayIso();
+  const clamp = (s: string) => (min && s < min ? min : max && s > max ? max : s);
+  const [focus, setFocus] = useState(() => clamp(isIso(value) ? value : today));
+
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    gridRef.current?.querySelector<HTMLElement>(`[data-date="${focus}"]`)?.focus();
+  }, [focus]);
+
+  const first = fromIso(`${focus.slice(0, 7)}-01`);
+  const daysInMonth = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  const offset = (first.getUTCDay() - weekStart + 7) % 7;
+  const rows = Math.ceil((offset + daysInMonth) / 7);
+  const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(first);
+  const weekdays = useMemo(() => Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.UTC(2023, 0, 1 + ((weekStart + i) % 7)));
+    return {
+      short: new Intl.DateTimeFormat(locale, { weekday: lang === "ar" ? "narrow" : "short", timeZone: "UTC" }).format(d),
+      long: new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(d),
+    };
+  }), [locale, lang, weekStart]);
+
+  const monthStart = toIso(first);
+  const monthEnd = addDays(addMonths(monthStart, 1), -1);
+  const canPrev = !min || min < monthStart;
+  const canNext = !max || max > monthEnd;
+  const go = (next: string, andFocus: boolean) => { moveFocus.current = andFocus; setFocus(clamp(next)); };
+
+  const onKey = (e: KeyboardEvent<HTMLElement>) => {
+    const rtl = e.currentTarget.closest("[dir]")?.getAttribute("dir") === "rtl" || getComputedStyle(e.currentTarget).direction === "rtl";
+    const dx = rtl ? -1 : 1;
+    const cur = fromIso(focus);
+    const dayCol = (cur.getUTCDay() - weekStart + 7) % 7;
+    const next: Record<string, string> = {
+      ArrowRight: addDays(focus, dx), ArrowLeft: addDays(focus, -dx), ArrowDown: addDays(focus, 7), ArrowUp: addDays(focus, -7),
+      Home: addDays(focus, -dayCol), End: addDays(focus, 6 - dayCol),
+      PageDown: addMonths(focus, e.shiftKey ? 12 : 1), PageUp: addMonths(focus, e.shiftKey ? -12 : -1),
+    };
+    if (next[e.key]) { e.preventDefault(); go(next[e.key], true); }
+  };
+
+  const cells: ReactNode[] = [];
+  for (let r = 0; r < rows; r++) {
+    const row: ReactNode[] = [];
+    for (let c = 0; c < 7; c++) {
+      const day = r 7 + c - offset + 1;
+      if (day < 1 || day > daysInMonth) { row.push(<div key={c} role="gridcell" className="un-calendar__cell" />); continue; }
+      const iso = `${monthStart.slice(0, 8)}${pad(day)}`;
+      const off = Boolean((min && iso < min) || (max && iso > max));
+      row.push(
+        <div key={c} role="gridcell" className="un-calendar__cell" aria-selected={iso === value}>
+          <button
+            type="button"
+            className="un-calendar__day"
+            data-date={iso}
+            data-selected={iso === value ? "" : undefined}
+            data-today={iso === today ? "" : undefined}
+            disabled={off}
+            tabIndex={iso === focus ? 0 : -1}
+            aria-label={formatDate(iso, locale, "long")}
+            aria-current={iso === today ? "date" : undefined}
+            onClick={() => onSelect(iso)}
+            onKeyDown={onKey}
+            onFocus={() => { moveFocus.current = true; if (iso !== focus) setFocus(iso); }}
+          >
+            {formatNumber(day, locale, { useGrouping: false })}
+          </button>
+        </div>,
+      );
+    }
+    cells.push(<div key={r} role="row" className="un-calendar__row">{row}</div>);
+  }
+
+  return (
+    <div className="un-calendar">
+      <div className="un-calendar__head">
+        <IconButton size="sm" label={w.previous} disabled={!canPrev} icon={<Icon icon={ArrowLeft01Icon} size="sm" mirrorInRtl />} onClick={() => go(addMonths(focus, -1), false)} />
+        <span className="un-calendar__title" aria-live="polite">{title}</span>
+        <IconButton size="sm" label={w.next} disabled={!canNext} icon={<Icon icon={ArrowRight01Icon} size="sm" mirrorInRtl />} onClick={() => go(addMonths(focus, 1), false)} />
+      </div>
+      <div role="grid" aria-label={title} ref={gridRef} className="un-calendar__grid">
+        <div role="row" className="un-calendar__row">
+          {weekdays.map((d) => <div key={d.long} role="columnheader" className="un-calendar__weekday" aria-label={d.long}>{d.short}</div>)}
+        </div>
+        {cells}
+      </div>
+    </div>
+  );
+}
+
+/  Arabic digits to 0-9, and no invisible direction marks. /
+const digits = (t: string) => t.replace(/[\u200e\u200f\u061c]/g, "").replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x660));
+const normalize = (t: string) => digits(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f.,،]/g, "").trim();
+let monthNames: Array<Set<string>> | null = null;
+const months = () => {
+  if (monthNames) return monthNames;
+  monthNames = Array.from({ length: 12 }, (_, m) => {
+    const set = new Set<string>();
+    for (const tag of ["en-GB", "en-US", "ar-EG", "ar-DZ"]) {
+      for (const style of ["long", "short"] as const) set.add(normalize(new Intl.DateTimeFormat(tag, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2023, m, 15)))));
+    }
+    return set;
+  });
+  return monthNames;
+};
+const monthFromWord = (word: string) => {
+  const w = normalize(word);
+  if (w.length < 3) return -1;
+  return months().findIndex((set) => [...set].some((n) => n === w || (w.length >= 3 && n.startsWith(w))));
+};
+const build = (y: number, m: number, d: number) => {
+  const date = new Date(Date.UTC(y, m, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m && date.getUTCDate() === d ? toIso(date) : null;
+};
+/  Does this place write the month before the day, as in "11/15/2026"? /
+const monthFirst = (locale: string) => {
+  const order = new Intl.DateTimeFormat(locale, { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(new Date()).map((p) => p.type);
+  return order.indexOf("month") < order.indexOf("day");
+};
+/  Reads "15/11/2026", "15-11-26", "15.11.2026", "15 Nov 2026", "Nov 15, 2026", "2026-11-15". The order of day and month follows the locale. Returns "YYYY-MM-DD" or null.
+
+### FileUpload
+
+- Exports: `FileUpload`
+- Types: `FileStatus`, `FileItem`, `FileUploadProps`
+- Source: `packages/core/src/forms/FileUpload/FileUpload.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-fileupload--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-fileupload--<story>`): `default`, `with-files`, `with-error`, `disabled`, `arabic-rtl`
+
 ### Input
 
 - Exports: `Input`
 - Types: `InputSize`, `InputProps`
 - Source: `packages/core/src/forms/Input/Input.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-input--docs
-- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-input--<story>`): `default`, `required`, `with-error`, `disabled`, `sizes`, `long-text`, `arabic-rtl`, `interactions`
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-input--<story>`): `default`, `required`, `with-error`, `disabled`, `with-icon`, `affixes`, `password`, `sizes`, `long-text`, `arabic-rtl`, `interactions`
+
+### NumberInput
+
+- Exports: `NumberInput`
+- Types: `NumberInputProps`
+- Source: `packages/core/src/forms/NumberInput/NumberInput.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-numberinput--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-numberinput--<story>`): `default`, `currency`, `sizes`, `with-error`, `disabled`, `arabic-rtl`
+
+### OtpInput
+
+- Exports: `OtpInput`
+- Types: `OtpStatus`, `OtpSize`, `OtpMessages`, `OtpInputProps`
+- Source: `packages/core/src/forms/OtpInput/OtpInput.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-otpinput--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-otpinput--<story>`): `default`, `filled`, `lengths`, `sizes`, `separators`, `letters`, `pin`, `states`, `try-it_`, `centered`, `arabic-rtl`, `narrow`
+- Accessible name of the field. "Verification code" /
+  label: string;
+  /  Length, read after the label. "6 digits", or "6 characters" when letters are allowed /
+  count: (n: number, numeric: boolean) => string;
+  /  Announced while the code is checked. "Checking the code" /
+  verifying: string;
+  /  Shown in place of the boxes and announced on success. "Verified" /
+  success: string;
+  /  Shown under the boxes and announced on error, unless `errorMessage` is set. "That code didn't work. Try again." /
+  error: string;
+  /  Question before the resend countdown or button. "Didn't get a code?" /
+  resendQuestion: string;
+  /  Countdown text; receives the formatted time. "Resend in 0:28" /
+  resendIn: (time: string) => string;
+  /  Resend button. "Resend code" /
+  resend: string;
+  /  Announced after the resend button is pressed. "A new code is on its way" /
+  resent: string;
+  /  Announced when the countdown ends. "You can resend the code now" /
+  canResend: string;
+}
+
+export interface OtpInputProps {
+  /  Number of boxes, 1 to 12. /
+  length?: number;
+  /  Dash between boxes: true puts it in the middle, a number puts it after that many boxes. /
+  separator?: boolean | number;
+  /  Digits only. Set to false to also accept letters, shown as capitals. /
+  numeric?: boolean;
+  /  Shows a dot instead of each character. /
+  mask?: boolean;
+  /  Box size. /
+  size?: OtpSize;
+  /  The code, when the parent controls it. /
+  value?: string;
+  /  Starting code, when the field keeps its own value. /
+  defaultValue?: string;
+  /  Called with the new code on every change, including the clearing after an error. /
+  onChange?: (code: string) => void;
+  /  Called when a person fills the last box, or changes a full code to another full one. Start checking here. /
+  onComplete?: (code: string) => void;
+  /  Where the check stands. The field is locked while verifying and after success. /
+  status?: OtpStatus;
+  /  Message shown while `status` is error. Falls back to `messages.error`. /
+  errorMessage?: ReactNode;
+  /  Empties the boxes shortly after an error so the person can type again. /
+  clearOnError?: boolean;
+  /  Called when the person asks for a new code. Setting it shows the resend line. /
+  onResend?: () => void;
+  /  Seconds before a new code can be asked for. 0 shows the button at once. /
+  resendIn?: number;
+  /  Where the boxes and the text lines sit in the available width. /
+  align?: "start" | "center";
+  /  Turns the field and the resend button off. /
+  disabled?: boolean;
+  /  Focuses the field on mount, without scrolling the page. /
+  autoFocus?: boolean;
+  /  Replaces any of the built-in texts. English and Arabic come from `LocaleProvider`. /
+  messages?: Partial<OtpMessages>;
+  /  Formats the seconds left in the countdown. Default is m:ss. /
+  formatTime?: (seconds: number) => string;
+  /  Form field name the code is submitted under. /
+  name?: string;
+  /  Extra class on the outer element. /
+  className?: string;
+}
+
+function builtIn(words: Words, lang: Lang, locale: string): OtpMessages {
+  return {
+    label: words.code,
+    count: (n, numeric) => {
+      if (lang === "en") return `${n} ${numeric ? "digit" : "character"}${n === 1 ? "" : "s"}`;
+      return `${formatNumber(n, locale)} ${numeric ? "أرقام" : "أحرف"}`;
+    },
+    verifying: words.codeChecking,
+    success: words.codeVerified,
+    error: words.codeWrong,
+    resendQuestion: words.codeQuestion,
+    resendIn: (time) => `${words.codeResendIn} ${time}`,
+    resend: words.codeResend,
+    resent: words.codeResent,
+    canResend: words.codeCanResend,
+  };
+}
+
+const minutesAndSeconds = (seconds: number, locale: string) =>
+  `${formatNumber(Math.floor(seconds / 60), locale)}:${formatNumber(seconds % 60, locale, { minimumIntegerDigits: 2 })}`;
+
+/ ---------- Reading what was typed ---------- /
+
+/  First code point of each run of ten digits we understand: Latin, Arabic-Indic, Persian, full-width. /
+const DIGIT_ZEROS = [0x30, 0x660, 0x6f0, 0xff10];
+
+/  Keeps only the characters a code can hold, digits as 0-9 and letters as capitals. /
+function readCode(text: string, numeric: boolean): string {
+  let out = "";
+  for (const char of text) {
+    const point = char.charCodeAt(0);
+    const zero = DIGIT_ZEROS.find((z) => point >= z && point < z + 10);
+    if (zero !== undefined) out += point - zero;
+    else if (!numeric && /^[a-z]$/i.test(char)) out += char.toUpperCase();
+  }
+  return out;
+}
+
+function boxCount(length: number): number {
+  return Number.isFinite(length) ? Math.min(12, Math.max(1, Math.floor(length))) : 6;
+}
+
+/  How many boxes come before the dash; 0 when there is no dash. /
+function dashPosition(separator: boolean | number, boxes: number): number {
+  const after = separator === true ? Math.floor(boxes / 2) : Math.floor(Number(separator));
+  return after > 0 && after < boxes ? after : 0;
+}
+
+/ ---------- Motion helpers ---------- /
+
+/  A duration token in milliseconds. Built CSS may write 440ms as .44s, so the unit decides. /
+function tokenMs(el: Element, name: string): number {
+  const raw = getComputedStyle(el).getPropertyValue(name).trim();
+  const amount = parseFloat(raw);
+  if (!Number.isFinite(amount)) return 0;
+  return raw.endsWith("ms") ? amount : amount 1000;
+}
+
+const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/  Sideways swings of the error shake, in steps of space.1, one per fifth of the timeline. /
+const SWINGS = [0, -1.5, 1.25, -0.75, 0.4, 0];
+
+/ ---------- State ---------- /
+
+interface Glyph {
+  char: string;
+  /  New for every character that arrives, so React mounts it afresh and its entrance plays once. /
+  id: number;
+  /  Place in the group that arrived together; null for characters that must not play an entrance. /
+  rank: number | null;
+}
+
+/  After an error the code first stays readable (hold), then the characters leave, then the code is emptied. /
+type Wipe = "none" | "hold" | "leaving";
+
+interface FieldState {
+  /  The code this field last asked for. The shown code follows it unless a controlling parent decides otherwise. /
+  draft: string;
+  cursor: number;
+  /  The code and status the rest of this state was worked out for. /
+  shown: string;
+  status: OtpStatus;
+  glyphs: Glyph[];
+  lastId: number;
+  /  Counts status changes, so an effect can tell a second error from the first. /
+  turn: number;
+  /  The person typed after the error, so the red look is over. /
+  dismissed: boolean;
+  wipe: Wipe;
+  /  Goes up whenever the text field must be brought back in line, even if nothing visible changed. /
+  revision: number;
+}
+
+type FieldAction =
+  | { type: "reconcile"; code: string; status: OtpStatus; clearOnError: boolean }
+  | { type: "edit"; code: string; cursor: number }
+  | { type: "move"; cursor: number }
+  | { type: "realign" }
+  | { type: "leave" }
+  | { type: "emptied" };
+
+/  Matches the glyphs to a new code. Characters that were already there keep still, wherever they land. /
+function nextGlyphs(state: FieldState, code: string): Pick<FieldState, "glyphs" | "lastId"> {
+  const before = state.glyphs;
+  let lastId = state.lastId;
+  let rank = 0;
+  const arrive = (char: string): Glyph => ({ char, id: ++lastId, rank: rank++ });
+
+  if (code.length >= before.length) {
+    const glyphs = Array.from(code, (char, i) => (before[i]?.char === char ? before[i] : arrive(char)));
+    return { glyphs, lastId };
+  }
+  // The code got shorter: what follows the removed part slides over without playing again.
+  let head = 0;
+  while (head < code.length && before[head].char === code[head]) head++;
+  let tail = 0;
+  while (tail < code.length - head && before[before.length - 1 - tail].char === code[code.length - 1 - tail]) tail++;
+  const glyphs = [
+    ...before.slice(0, head),
+    ...Array.from(code.slice(head, code.length - tail), arrive),
+    ...before.slice(before.length - tail).map((glyph) => ({ ...glyph, rank: null })),
+  ];
+  return { glyphs, lastId };
+}
+
+function fieldReducer(state: FieldState, action: FieldAction): FieldState {
+  const revision = state.revision + 1;
+  switch (action.type) {
+    case "reconcile": {
+      const next = { ...state, revision };
+      if (action.code !== state.shown) {
+        Object.assign(next, nextGlyphs(state, action.code));
+        next.shown = action.code;
+        next.wipe = "none";
+        // A code nobody typed here (set by the parent) puts the person after its last character.
+        if (action.code !== state.draft) {
+          next.draft = action.code;
+          next.cursor = action.code.length;
+        }
+      }
+      if (action.status !== state.status) {
+        next.status = action.status;
+        next.turn = state.turn + 1;
+        next.dismissed = false;
+        next.wipe = startingWipe(action.status, action.clearOnError, action.code);
+      }
+      return next;
+    }
+    case "edit":
+      return { ...state, revision, draft: action.code, cursor: action.cursor, dismissed: true };
+    case "move":
+      return { ...state, revision, cursor: action.cursor };
+    case "realign":
+      return { ...state, revision };
+    case "leave":
+      // Dropping the ranks means the characters stay put if the status changes before they are gone.
+      return { ...state, wipe: "leaving", glyphs: state.glyphs.map((glyph) => ({ ...glyph, rank: null })) };
+    case "emptied":
+      return { ...state, revision, draft: "", cursor: 0, wipe: "none" };
+  }
+}
+
+function startingWipe(status: OtpStatus, clearOnError: boolean, code: string): Wipe {
+  return status === "error" && clearOnError && code !== "" ? "hold" : "none";
+}
+
+function initialState({ code, status, clearOnError }: { code: string; status: OtpStatus; clearOnError: boolean }): FieldState {
+  return {
+    draft: code,
+    cursor: code.length,
+    shown: code,
+    status,
+    glyphs: Array.from(code, (char, i) => ({ char, id: i, rank: null })),
+    lastId: code.length,
+    turn: 0,
+    dismissed: false,
+    wipe: startingWipe(status, clearOnError, code),
+    revision: 0,
+  };
+}
+
+/ ---------- Component ----------
 
 ### Radio
 
@@ -122,6 +1138,14 @@ function StateBase({ kind, media, title, description, action, className, ...rest
 - Source: `packages/core/src/forms/Radio/Radio.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-radio--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-radio--<story>`): `default`, `horizontal`, `with-error`, `disabled`, `group-disabled`, `long-text`, `arabic-rtl`, `interactions`
+
+### SearchField
+
+- Exports: `SearchField`
+- Types: `SearchFieldProps`
+- Source: `packages/core/src/forms/SearchField/SearchField.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-searchfield--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-searchfield--<story>`): `default`, `with-text`, `loading`, `disabled`, `arabic-rtl`
 
 ### Select
 
@@ -138,6 +1162,45 @@ function StateBase({ kind, media, title, description, action, className, ...rest
 - Source: `packages/core/src/forms/Switch/Switch.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-switch--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-switch--<story>`): `default`, `on`, `disabled`, `long-text`, `arabic-rtl`, `interactions`
+
+### Textarea
+
+- Exports: `Textarea`
+- Types: `TextareaProps`
+- Source: `packages/core/src/forms/Textarea/Textarea.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-forms-textarea--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-forms-textarea--<story>`): `default`, `with-count`, `with-error`, `disabled`, `arabic-rtl`
+
+### Accordion
+
+- Exports: `Accordion`
+- Types: `AccordionItem`, `AccordionProps`
+- Source: `packages/core/src/navigation/Accordion/Accordion.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-accordion--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-accordion--<story>`): `default`, `multiple`, `filter-groups`, `arabic-rtl`
+
+### Breadcrumbs
+
+- Exports: `Breadcrumbs`
+- Types: `BreadcrumbItem`, `BreadcrumbsProps`
+- Source: `packages/core/src/navigation/Breadcrumbs/Breadcrumbs.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-breadcrumbs--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-breadcrumbs--<story>`): `default`, `collapsed`, `long-text`, `arabic-rtl`
+- Leave out on the current page. The last item is always the current page. /
+  href?: string;
+  /  Optional leading icon on the first item, e.g. a home mark. Pass an `<Icon size="sm" />`. /
+  icon?: ReactNode;
+}
+
+export interface BreadcrumbsProps extends Omit<React.ComponentPropsWithoutRef<"nav">, "children"> {
+  items: ReadonlyArray<BreadcrumbItem>;
+  /  More than this many items: the middle ones go in a "…" menu. Default 4. /
+  maxItems?: number;
+  /  Default true: the last item is the current page. Set false when the list stops at the parent, so the last item stays a link. /
+  currentPage?: boolean;
+}
+
+/  Links to the parents, then the current page. Chevrons mirror in RTL; long names are cut with an ellipsis.
 
 ### Navigation
 
@@ -171,6 +1234,127 @@ function showFullLabelIfTruncated(e: PointerEvent<HTMLAnchorElement>) {
 
 /  Vertical list of links. Plain anchors keep it framework-agnostic: wrap routing in `onClick` on the nav if needed.
 
+### PageHeader
+
+- Exports: `PageHeader`
+- Types: `PageHeaderProps`
+- Source: `packages/core/src/navigation/PageHeader/PageHeader.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-pageheader--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-pageheader--<story>`): `default`, `with-breadcrumbs`, `with-back`, `arabic-rtl`
+- The ONE title of the page. Never repeat it in the content, the tabs or the breadcrumb heading. /
+  title: ReactNode;
+  description?: ReactNode;
+  /  md for tools, lg for pages people read. /
+  size?: "md" | "lg";
+  /  Heading level. Default h1; keep one h1 per page. /
+  as?: "h1" | "h2";
+  /  Pass `<Breadcrumbs />`. /
+  breadcrumbs?: ReactNode;
+  /  Link to the parent page, shown above the title. /
+  backHref?: string;
+  backLabel?: string;
+  onBack?: () => void;
+  /  Buttons at the end edge. At most one primary. /
+  actions?: ReactNode;
+  /  Row under the description: status, dates, owner. /
+  meta?: ReactNode;
+  /  Pass `<Tabs items>` without panels. /
+  tabs?: ReactNode;
+}
+
+/  The top of a page: breadcrumbs, title, description, actions, meta and tabs, in that order.
+
+### Pagination
+
+- Exports: `pageSlots`, `Pagination`
+- Types: `PaginationProps`
+- Source: `packages/core/src/navigation/Pagination/Pagination.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-pagination--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-pagination--<story>`): `default`, `compact`, `with-page-size`, `small`, `arabic-rtl`
+- Current page, starting at 1. /
+  page: number;
+  pageCount: number;
+  onPageChange?: (page: number) => void;
+  /  Makes every control a real link, e.g. `(p) => "?page=" + p`. Without it they are buttons. /
+  getHref?: (page: number) => string;
+  size?: "sm" | "md";
+  /  Always show "Page 2 of 9" with previous and next. By default this happens on phones only. /
+  compact?: boolean;
+  /  Rows per page. Give `onPageSizeChange` to show the choice at the end, "10 per page". /
+  pageSize?: number;
+  /  Default 10, 20, 50. /
+  pageSizes?: readonly number[];
+  onPageSizeChange?: (size: number) => void;
+}
+
+type Slot = number | "gap-start" | "gap-end";
+
+/  Always seven slots when there are more than seven pages, so nothing shifts while paging.
+
+### SegmentedControl
+
+- Exports: `SegmentedControl`
+- Types: `SegmentedOption`, `SegmentedControlProps`
+- Source: `packages/core/src/navigation/SegmentedControl/SegmentedControl.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-segmentedcontrol--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-segmentedcontrol--<story>`): `default`, `with-icons`, `small`, `full-width`, `disabled`, `arabic-rtl`
+- Leading icon. Pass an `<Icon size="sm" />`. /
+  icon?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface SegmentedControlProps {
+  /  2 to 5 choices. /
+  options: ReadonlyArray<SegmentedOption>;
+  /  Names the group, e.g. "View". Required: there is no visible label. /
+  "aria-label": string;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  size?: "sm" | "md";
+  fullWidth?: boolean;
+  className?: string;
+}
+
+/  Two to five choices shown in place, one selected. A radio group with a sliding highlight.
+
+### SkipLink
+
+- Exports: `SkipLink`
+- Types: `SkipLinkProps`
+- Source: `packages/core/src/navigation/SkipLink/SkipLink.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-skiplink--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-skiplink--<story>`): `default`
+- Id of the main content, with the hash. Default `#main`. /
+  href?: string;
+  /  Replaces the built-in words. /
+  children?: React.ReactNode;
+}
+
+/  First focusable thing on the page. Hidden until a keyboard user tabs to it. Put `id="main"` on the main content.
+
+### Stepper
+
+- Exports: `Stepper`
+- Types: `StepStatus`, `StepperStep`, `StepperProps`
+- Source: `packages/core/src/navigation/Stepper/Stepper.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-stepper--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-stepper--<story>`): `default`, `vertical`, `with-error`, `arabic-rtl`
+- Set it to force a status (for example `error`). Otherwise it follows `current`. /
+  status?: StepStatus;
+}
+
+export interface StepperProps extends Omit<React.ComponentPropsWithoutRef<"ol">, "children"> {
+  steps: ReadonlyArray<StepperStep>;
+  /  Index of the current step, starting at 0. Earlier steps are done, later ones to do. /
+  current?: number;
+  orientation?: "horizontal" | "vertical";
+  /  Accessible name of the list, e.g. "Set up in 3 steps". /
+  "aria-label"?: string;
+}
+
+/  Steps of an onboarding or an export: done, current, to do, error. Not for tabs and not for page navigation.
+
 ### Tabs
 
 - Exports: `Tabs`
@@ -179,14 +1363,149 @@ function showFullLabelIfTruncated(e: PointerEvent<HTMLAnchorElement>) {
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-navigation-tabs--docs
 - Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-navigation-tabs--<story>`): `default`, `vertical`, `many-tabs-overflow`, `arabic-rtl`, `interactions`
 
+### AlertDialog
+
+- Exports: `AlertDialog`
+- Types: `AlertDialogProps`
+- Source: `packages/core/src/overlays/AlertDialog/AlertDialog.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-alertdialog--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-alertdialog--<story>`): `danger`, `neutral`, `arabic-rtl`
+- A button that opens it. Focus comes back to it on close. /
+  trigger?: ReactElement;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /  The question. Also the dialog's name for screen readers. /
+  title: ReactNode;
+  /  What happens, in one or two sentences. Read out with the title. /
+  description?: ReactNode;
+  /  Extra content between the description and the buttons (a list of what is affected, a checkbox). /
+  children?: ReactNode;
+  /  The safe button. Default: the built-in word for Cancel. /
+  cancelLabel?: ReactNode;
+  confirmLabel: ReactNode;
+  /  A red confirm button for something that can't be undone. /
+  danger?: boolean;
+  /  Return a promise to keep the dialog open with a busy confirm until it settles; a rejection keeps it open. /
+  onConfirm?: () => void | Promise<unknown>;
+  /  sm 400 (default) or md 520. /
+  size?: "sm" | "md";
+  /  Opens inside this positioned element instead of the whole window. /
+  container?: HTMLElement | RefObject<HTMLElement | null> | null;
+  className?: string;
+}
+
+/   A confirmation before something that matters. Focus starts on the safe button, an outside press never closes it (the card nudges), Escape cancels, and a busy confirm keeps it open until the work is done.
+
+### Coachmark
+
+- Exports: `Coachmark`, `useTour`
+- Types: `TourStep`, `TourCloseReason`, `CoachmarkProps`, `UseTourOptions`
+- Source: `packages/core/src/overlays/Coachmark/Coachmark.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-coachmark--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-coachmark--<story>`): `default`, `arabic-rtl`
+- What to highlight: a CSS selector, an element, or a function returning one. Missing or not found: a centred card. /
+  target?: string | HTMLElement | (() => HTMLElement | null);
+  title: string;
+  text: ReactNode;
+}
+
+export type TourCloseReason = "skip" | "finish" | "escape";
+
+export interface CoachmarkProps {
+  steps: TourStep[];
+  open: boolean;
+  /  Current step, from 0. /
+  index: number;
+  onIndexChange: (index: number) => void;
+  /  The tour ended: skipped, finished, or Escape. /
+  onClose: (reason: TourCloseReason) => void;
+  className?: string;
+}
+
+const PAD = 8; // space between the target and the spotlight edge
+const GAP = 12; // space between the spotlight and the card
+const MARGIN = 16; // space kept from the viewport edge
+
+interface Box { x: number; y: number; w: number; h: number }
+
+function resolve(target: TourStep["target"]): HTMLElement | null {
+  if (!target) return null;
+  if (typeof target === "string") return document.querySelector<HTMLElement>(target);
+  if (typeof target === "function") return target();
+  return target;
+}
+
+/  A product tour: a spotlight with a scrim, and a card with the step.
+
+### CommandPalette
+
+- Exports: `CommandPalette`
+- Types: `CommandItem`, `CommandGroup`, `CommandPaletteProps`
+- Source: `packages/core/src/overlays/CommandPalette/CommandPalette.tsx`
+- Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-commandpalette--docs
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-commandpalette--<story>`): `default`, `recent`, `open`, `arabic-rtl`
+- Quieter second line: type, number, date. /
+  description?: string;
+  /  An `<Icon size="sm" />`. /
+  icon?: ReactNode;
+  /  Keyboard hint at the end, e.g. "⌘⇧P". Display only. /
+  shortcut?: string;
+}
+export interface CommandGroup {
+  id: string;
+  /  Heading shown above the items. /
+  heading: string;
+  items: CommandItem[];
+}
+
+export interface CommandPaletteProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /  Results to show, already filtered and grouped by the app. /
+  groups: CommandGroup[];
+  /  Called with the chosen item. The palette closes itself afterwards. /
+  onSelect: (item: CommandItem) => void;
+  /  Called on every keystroke. Fetch or filter, then pass new `groups`. /
+  onQueryChange?: (query: string) => void;
+  /  Past searches, shown while the field is empty. /
+  recent?: string[];
+  onClearRecent?: () => void;
+  /  Results are on their way. /
+  loading?: boolean;
+  placeholder?: string;
+  /  Text in the field when it opens. Use it to restore a search. /
+  defaultQuery?: string;
+  /  Accessible name of the dialog. Defaults to the placeholder. /
+  label?: string;
+  className?: string;
+}
+
+/  Wraps the part of `text` that matches `query` in a `<mark>`. /
+function highlight(text: string, query: string): ReactNode {
+  const q = query.trim();
+  if (!q) return text;
+  const i = text.toLocaleLowerCase().indexOf(q.toLocaleLowerCase());
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="un-command__mark">{text.slice(i, i + q.length)}</mark>
+      {text.slice(i + q.length)}
+    </>
+  );
+}
+
+/  Search everything from the keyboard. The app filters and groups the results; the palette shows them and moves through them.
+
 ### Dialog
 
-- Exports: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogFooter`
+- Exports: `Dialog`, `DialogTrigger`, `DialogClose`, `useContainer`, `useNudge`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`
 - Types: `DialogSize`, `DialogContentProps`
 - Source: `packages/core/src/overlays/Dialog/Dialog.tsx`
 - Storybook: https://unison-ds-storybook.pages.dev/?path=/docs/core-overlays-dialog--docs
-- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-dialog--<story>`): `default`, `destructive`, `arabic`
-- Root. Controls open state.
+- Stories (open one with `https://unison-ds-storybook.pages.dev/?path=/story/core-overlays-dialog--<story>`): `default`, `destructive`, `arabic-rtl`, `scrolling`, `form`, `contained`, `sheet`
+- Root. Controls open state. `disablePointerDismissal` keeps it open on an outside press (the card nudges instead).
 
 ### Drawer
 

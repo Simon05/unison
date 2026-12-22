@@ -11,7 +11,7 @@ argument-hint: "[what you want to build]"
 2. **Settle three things** from what they said. Ask at most once.
    - A short name, such as `room-booking`.
    - Who uses it and for what.
-   - The look. Read `reference/kits.md`, recommend one and say why in a sentence. Use `core` when nothing stands out. Make a new kit only if they have their own brand: `pnpm new-kit <id> "<Name>"`.
+   - The look. Use "Pick a look" in the `unison` skill, recommend one and say why in a sentence. Use `core` when nothing stands out. Make a new kit only if they have their own brand: `pnpm new-kit <id> "<Name>"`.
 
 3. **Make it**, in the repo root:
 

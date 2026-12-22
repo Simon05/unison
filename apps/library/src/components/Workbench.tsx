@@ -6,7 +6,7 @@ import { Ico } from './Ico';
 import { BASE, at, cap, defaultsOf, demoPath, sentenceFor, type Piece, type Variant } from '../lib/library';
 import type { Thumb } from '../lib/thumbs';
 import type { PreviewSettings } from './PreviewHost';
-import { CopyButton, IconButton, Segmented, useIndicator } from './controls';
+import { Dropdown, IconButton, Segmented, useCopy, useIndicator } from './controls';
 import { Details } from './Details';
 
 type Props = { piece: Piece; initial: string; thumbs: Record<string, Thumb> };
@@ -124,82 +124,134 @@ export default function Workbench({ piece, initial, thumbs }: Props) {
   };
   const set = (patch: Partial<Look>) => setLook((l) => ({ ...l, ...patch }));
 
+  // The sidebar lists this piece's variants too: they switch in place like the tabs, and show which one is open.
+  useEffect(() => {
+    const onClick = (e: globalThis.MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-vlink]');
+      const v = a && piece.variants.find((x) => x.id === a.dataset.vlink);
+      if (v) choose(e as unknown as MouseEvent, v);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  });
+  useEffect(() => {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-vlink]').forEach((a) => {
+      if (a.dataset.vlink === id && !compare) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }, [id, compare]);
+
+  // Preview or code, in the same box. The frame stays alive under the code, so going back is instant.
+  const [view, setView] = useState<'preview' | 'code'>('preview');
+  const [code, setCode] = useState<Record<string, string | 'error'>>({});
+  useEffect(() => {
+    if (view !== 'code' || code[variant.id] && code[variant.id] !== 'error') return;
+    let live = true;
+    fetch(at(`/code/${piece.id}/${variant.id}/`)).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then((t) => live && setCode((c) => ({ ...c, [variant.id]: t })), () => live && setCode((c) => ({ ...c, [variant.id]: 'error' })));
+    return () => { live = false; };
+  }, [view, variant.id]);
+  const showCode = view === 'code' && !compare;
+  // Every variant a draft: say it once, by the name, not on every tab.
+  const allDraft = piece.variants.every((v) => v.status === 'draft');
+
   return (
     <TooltipProvider>
-      <div className="bench">
-        <aside className="rail">
-          <div className="rail-in">
-            <a className="back" href={at('/')}><Ico name="arrow-left" />All pieces</a>
-            <header className="rail-head">
-              <h1>{piece.name}</h1>
-              <p>{piece.summary}</p>
-            </header>
-            <div className="rail-label">
-              <h2 id="variants-h">{piece.variants.length} variant{piece.variants.length > 1 ? 's' : ''}</h2>
-              {piece.variants.length > 1 && <button type="button" className="text-btn rail-compare" aria-pressed={compare} onClick={() => setCompare((c) => !c)}>
-                <Ico name="grid" />Compare
-              </button>}
+      <div className="doc">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href={at('/')}>Library</a></li>
+            <li><a href={at(`/?section=${piece.category}`)}>{cap(piece.category)}</a></li>
+            <li><span aria-current="page">{piece.name}</span></li>
+          </ol>
+        </nav>
+        <header className="doc-head">
+          <h1>{piece.name}{allDraft && <span className="tag">Draft</span>}</h1>
+          <p className="lead">{piece.summary}</p>
+          <PromptBar text={sentenceFor(piece, variant)} note={`Paste it in your project. Claude brings in ${variant.name} and fits it to your kit.`} />
+        </header>
+
+        <div className="vbar">
+          <nav className="vtabs" aria-label={`${piece.variants.length} variants`} ref={list} data-off={compare || undefined}>
+            <span className="vtabs-mark" aria-hidden="true" />
+            {piece.variants.map((v) => (
+              <a key={v.id} href={pathOf(piece, v.id)} className="vtab" data-on={v.id === id ? '' : undefined}
+                aria-current={v.id === id && !compare ? 'page' : undefined} onClick={(e) => choose(e, v)}>
+                {v.name}{v.status === 'draft' && !allDraft && <span className="tag">Draft</span>}
+              </a>
+            ))}
+          </nav>
+          <button type="button" className="text-btn" aria-pressed={compare} onClick={() => setCompare((c) => !c)}>
+            <Ico name="grid" />Compare
+          </button>
+        </div>
+
+        <section className="stage" ref={stage} aria-label={showCode ? 'Code' : 'Live preview'}>
+          <div className="bar" role="group" aria-label="Preview settings">
+            <div className="bar-start">
+              <Segmented label="Show" value={showCode ? 'code' : 'preview'} disabled={compare} onChange={(x) => setView(x as 'preview' | 'code')} items={[
+                { value: 'preview', label: 'Preview', text: <span className="seg-ico"><Ico name="eye" />Preview</span> },
+                { value: 'code', label: 'Code', text: <span className="seg-ico"><Ico name="code" />Code</span> },
+              ]} plain />
+              {!compare && !showCode && (variant.options ?? []).map((o) => (o.values.includes('yes') && o.values.includes('no')
+                ? <Switch key={variant.id + o.id} className="bar-switch" label={o.label} checked={options[o.id] === 'yes'} onCheckedChange={(c) => setOptions((x) => ({ ...x, [o.id]: c ? 'yes' : 'no' }))} />
+                : <Dropdown key={variant.id + o.id} label={o.label} heading={o.label} value={options[o.id] ?? o.values[0]} onChange={(x) => setOptions((all) => ({ ...all, [o.id]: x }))}
+                    items={o.values.map((x) => ({ value: x, label: /^\d+$/.test(x) ? Number(x).toLocaleString('en') : cap(x) }))} />))}
+              {compare && <span className="bar-label">All {piece.variants.length} variants, with the same settings</span>}
+              {showCode && <span className="bar-label">{variant.files.join(', ')}</span>}
             </div>
-            <nav className="variants" aria-labelledby="variants-h" ref={list} data-off={compare || undefined}>
-              <span className="variants-mark" aria-hidden="true" />
-              {piece.variants.map((v) => (
-                <a key={v.id} href={pathOf(piece, v.id)} className="variant" data-on={v.id === id ? '' : undefined}
-                  aria-current={v.id === id && !compare ? 'page' : undefined} onClick={(e) => choose(e, v)}>
-                  <span className="variant-name">{v.name}{v.status === 'draft' && <span className="tag">Draft</span>}</span>
-                  <span className="variant-sum">{v.tagline}</span>
-                </a>
-              ))}
-            </nav>
-            <div className="rail-cta">
-              <CopyButton text={sentenceFor(piece, variant)} label="Copy prompt for Claude" done="Copied, paste it in Claude" />
-              <p>Paste it in your project. Claude brings in {variant.name} and fits it to your kit.</p>
+            <div className="bar-end">
+              <div className="bar-width">
+                <Segmented label="Screen width" value={look.width} disabled={compare || showCode} onChange={(w) => set({ width: w as Width })} items={[
+                  { value: 'desktop', label: 'Desktop', icon: <Ico name="monitor" /> }, { value: 'tablet', label: 'Tablet, 768', icon: <Ico name="tablet" /> }, { value: 'mobile', label: 'Phone, 390', icon: <Ico name="smartphone" /> },
+                ]} />
+              </div>
+              <Segmented label="Theme" value={theme} onChange={(x) => set({ theme: x === site ? null : (x as 'light' | 'dark') })} items={[
+                { value: 'light', label: 'Light', icon: <Ico name="sun" /> }, { value: 'dark', label: 'Dark', icon: <Ico name="moon" /> },
+              ]} />
+              <Segmented label="Language" value={look.dir} onChange={(x) => set({ dir: x as 'ltr' | 'rtl' })} items={[
+                { value: 'ltr', label: 'English', text: 'EN' }, { value: 'rtl', label: 'Arabic, right to left', text: 'ع', lang: 'ar' },
+              ]} />
+              <span className="bar-line" aria-hidden="true" />
+              <IconButton label="Restart the preview" icon={<Ico name="refresh" />} disabled={compare || showCode} onClick={() => setRun((n) => n + 1)} />
+              <IconButton label="Open on its own" icon={<Ico name="arrow-up-right" />} href={at(`/preview/${piece.id}/${variant.id}/${query(variant, { ...look, theme }, options)}`)} />
             </div>
           </div>
-        </aside>
-
-        <div className="work">
-          <section className="stage" ref={stage} aria-label="Live preview">
-            <div className="bar" role="group" aria-label="Preview settings">
-              <div className="bar-start">
-                {!compare && (variant.options ?? []).map((o) => (o.values.includes('yes') && o.values.includes('no')
-                  ? <Switch key={variant.id + o.id} className="bar-switch" label={o.label} checked={options[o.id] === 'yes'} onCheckedChange={(c) => setOptions((x) => ({ ...x, [o.id]: c ? 'yes' : 'no' }))} />
-                  : (
-                    <div key={variant.id + o.id} className="bar-field">
-                      <span className="bar-label">{o.label}</span>
-                      <Segmented label={o.label} value={options[o.id] ?? o.values[0]} onChange={(x) => setOptions((all) => ({ ...all, [o.id]: x }))}
-                        items={o.values.map((x) => ({ value: x, label: /^\d+$/.test(x) ? Number(x).toLocaleString('en') : cap(x) }))} />
-                    </div>
-                  )))}
-                {compare && <span className="bar-label">All {piece.variants.length} variants, with the same settings</span>}
-              </div>
-              <div className="bar-end">
-                <div className="bar-width">
-                  <Segmented label="Screen width" value={look.width} disabled={compare} onChange={(w) => set({ width: w as Width })} items={[
-                    { value: 'desktop', label: 'Desktop', icon: <Ico name="monitor" /> }, { value: 'tablet', label: 'Tablet, 768', icon: <Ico name="tablet" /> }, { value: 'mobile', label: 'Phone, 390', icon: <Ico name="smartphone" /> },
-                  ]} />
-                </div>
-                <Segmented label="Theme" value={theme} onChange={(x) => set({ theme: x === site ? null : (x as 'light' | 'dark') })} items={[
-                  { value: 'light', label: 'Light', icon: <Ico name="sun" /> }, { value: 'dark', label: 'Dark', icon: <Ico name="moon" /> },
-                ]} />
-                <Segmented label="Language" value={look.dir} onChange={(x) => set({ dir: x as 'ltr' | 'rtl' })} items={[
-                  { value: 'ltr', label: 'English', text: 'EN' }, { value: 'rtl', label: 'Arabic, right to left', text: 'ع', lang: 'ar' },
-                ]} />
-                <span className="bar-line" aria-hidden="true" />
-                <IconButton label="Restart the preview" icon={<Ico name="refresh" />} disabled={compare} onClick={() => setRun((n) => n + 1)} />
-                <IconButton label="Open on its own" icon={<Ico name="arrow-up-right" />} href={at(`/preview/${piece.id}/${variant.id}/${query(variant, { ...look, theme }, options)}`)} />
-              </div>
+          <div className="canvas" data-theme={theme} data-width={look.width} data-compare={compare || undefined} data-code={showCode || undefined}>
+            <div className="device" inert={compare || showCode}>
+              <iframe ref={frame} src={src} title={`${piece.name}, ${variant.name}: live preview`} suppressHydrationWarning />
             </div>
-            <div className="canvas" data-theme={theme} data-width={look.width} data-compare={compare || undefined}>
-              <div className="device" inert={compare}>
-                <iframe ref={frame} src={src} title={`${piece.name}, ${variant.name}: live preview`} suppressHydrationWarning />
+            {compare && <Compare piece={piece} thumbs={thumbs} look={look} theme={theme} onPick={choose} />}
+            {showCode && (
+              <div className="code-view" key={variant.id}>
+                {code[variant.id] === 'error' ? <p>The code could not load. Switch to Preview and back to try again.</p>
+                  : code[variant.id] ? <div className="code" dangerouslySetInnerHTML={{ __html: code[variant.id] }} />
+                  : <p role="status" className="code-wait">Loading the code</p>}
               </div>
-              {compare && <Compare piece={piece} thumbs={thumbs} look={look} theme={theme} onPick={choose} />}
-            </div>
-          </section>
-          <Details key={variant.id} piece={piece} variant={variant} />
-        </div>
+            )}
+          </div>
+        </section>
+        <Details key={variant.id} piece={piece} variant={variant} />
       </div>
     </TooltipProvider>
+  );
+}
+
+/** The prompt for Claude, shown in full like an install command. The whole bar copies it. */
+function PromptBar({ text, note }: { text: string; note: string }) {
+  const [copied, copy] = useCopy(text);
+  return (
+    <div className="prompt">
+      <button type="button" className="prompt-bar" onClick={copy} aria-label={`Copy prompt for Claude: ${text}`}>
+        <span className="prompt-k" aria-hidden="true">Prompt</span>
+        <span className="prompt-text">{text}</span>
+        <span className="swap prompt-ico" data-done={copied || undefined} aria-hidden="true">
+          <span className="swap-a"><Ico name="copy" /></span>
+          <span className="swap-b"><Ico name="check" /></span>
+        </span>
+        <span className="sr" aria-live="polite">{copied ? 'Copied, paste it in Claude' : ''}</span>
+      </button>
+      <p className="prompt-note">{copied ? 'Copied. ' : ''}{note}</p>
+    </div>
   );
 }
 

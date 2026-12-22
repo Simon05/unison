@@ -1,0 +1,13 @@
+---
+// Page header: the group it belongs to, the title and one line on what it is about. Home carries its own title.
+import { groupOf, type Entry } from '../shell/menu';
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const group = groupOf(sidebar as Entry[]);
+---
+{id !== '' && id !== 'index' && (
+  <div class="ph">
+    {group && <p class="ph-crumbs"><span>{group}</span></p>}
+    <h1 id="_top">{entry.data.title}</h1>
+    {entry.data.description && <p class="ph-lede">{entry.data.description}</p>}
+  </div>
+)}

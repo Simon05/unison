@@ -1,0 +1,49 @@
+{
+  "id": "form",
+  "name": "Form dialog",
+  "order": 1,
+  "tagline": "A short task over the page",
+  "summary": "A dialog for a short task such as editing an agent or renaming a project: title and description, a couple of fields, Cancel and Save. An outside press never throws away what was typed; the card gives a small nudge instead.",
+  "whenToUse": "Short edits that need full attention before going on: edit, rename, invite, connect an app.",
+  "whenNotToUse": "A setting or two next to their button (use a popover). Long multi-step flows (use a page). A yes or no (use the Confirm variant).",
+  "goodFor": [
+    "admin",
+    "dashboards",
+    "data-work"
+  ],
+  "tags": [
+    "dialog",
+    "modal",
+    "form",
+    "edit"
+  ],
+  "motion": [
+    "Backdrop fades in duration.slow; the card scales up from enter.scale at the centre in duration.slow on ease.out and leaves faster, in duration.base",
+    "Under 520px of room it is a sheet: slides up from the bottom edge in duration.slower on ease.drawer and back down in duration.close",
+    "Reduced motion: fades only",
+    "An outside press while it holds typed input gives the card a short pulse (press.scale, duration.moderate) instead of closing"
+  ],
+  "accessibility": [
+    "Base UI Dialog: focus moves inside and stays there, Escape closes, focus goes back to what opened it",
+    "Named by its title and described by its description",
+    "Close button and every action have a 44px touch target",
+    "Fields have real labels; hints are linked with aria-describedby"
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20",
+  "density": "comfortable",
+  "options": [
+    {
+      "id": "screen",
+      "label": "Screen",
+      "values": [
+        "desktop",
+        "phone"
+      ],
+      "default": "desktop"
+    }
+  ],
+  "responsive": "Under 520px of room it becomes a sheet from the bottom with the actions sharing the row; long titles and words wrap."
+}

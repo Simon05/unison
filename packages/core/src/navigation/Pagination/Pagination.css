@@ -1,0 +1,70 @@
+.un-pagination { --_h: var(--un-control-height-md); --_fs: var(--un-font-size-md); font-family: var(--un-font-family-sans); }
+.un-pagination[data-size="sm"] { --_h: var(--un-control-height-sm); --_fs: var(--un-font-size-sm); }
+.un-pagination__list { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--un-space-1); margin: 0; padding: 0; list-style: none; }
+.un-pagination__list > :where(li) { display: flex; }
+
+.un-pagination__control, .un-pagination__gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--_h);
+  block-size: var(--_h);
+  padding-inline: var(--un-space-1);
+  border: 0;
+  border-radius: var(--un-shape-tab);
+  font-family: inherit;
+  font-size: var(--_fs);
+  font-weight: var(--un-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-decoration: none;
+}
+.un-pagination__control {
+  position: relative;
+  background-color: transparent;
+  color: var(--un-color-content-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, color, transform;
+  transition-duration: var(--un-duration-fast);
+  transition-timing-function: var(--un-ease-out);
+}
+/* Touch: a 44px hit area without growing the visual box. */
+.un-pagination__control::before { content: ""; position: absolute; inset-block: calc((var(--_h) - var(--un-space-10) - var(--un-space-1)) / 2); inset-inline: 0; }
+@media (pointer: fine) { .un-pagination__control::before { content: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .un-pagination__control:hover:not([data-selected]):not([data-disabled]) { background-color: var(--un-color-state-hover); color: var(--un-color-content-primary); }
+}
+.un-pagination__control:active:not([data-selected]):not([data-disabled]) { transform: scale(var(--un-press-scale)); transition-duration: var(--un-duration-press); }
+/* The current page in a light accent box, the two arrows with a thin edge. */
+.un-pagination__control[data-step] { background-color: var(--un-color-surface-raised); border: var(--un-border-width-default) solid var(--un-color-border-default); color: var(--un-color-content-primary); }
+.un-pagination__control[data-step][data-disabled] { border-color: var(--un-color-border-divider); }
+.un-pagination__control[data-selected] { background-color: var(--un-color-accent-subtle); color: var(--un-color-accent-content); cursor: default; }
+.un-pagination__control[data-disabled] { background-color: transparent; color: var(--un-color-content-disabled); cursor: not-allowed; }
+.un-pagination__control:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base),
+              0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); }
+.un-pagination__gap { color: var(--un-color-content-tertiary); }
+/* With the page size: the pages at the start, the size at the end. */
+.un-pagination[data-sized] { display: flex; align-items: center; justify-content: space-between; gap: var(--un-space-4); }
+.un-pagination .un-pagination__size { flex: none; }
+
+/* "Page 2 of 9": read aloud always, shown only in compact mode (the prop, or a container narrower than 40rem). */
+.un-pagination { container-type: inline-size; inline-size: 100%; }
+.un-pagination__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.un-pagination[data-compact] .un-pagination__full { display: none; }
+.un-pagination[data-compact] .un-pagination__status { position: static; inline-size: auto; block-size: auto; margin: 0; clip-path: none; overflow: visible; display: flex; align-items: center; padding-inline: var(--un-space-3); color: var(--un-color-content-secondary); font-size: var(--_fs); font-weight: var(--un-font-weight-medium); font-variant-numeric: tabular-nums; }
+@container (max-width: 40rem) {
+  .un-pagination__full { display: none; }
+  .un-pagination__status { position: static; inline-size: auto; block-size: auto; margin: 0; clip-path: none; overflow: visible; display: flex; align-items: center; padding-inline: var(--un-space-3); color: var(--un-color-content-secondary); font-size: var(--_fs); font-weight: var(--un-font-weight-medium); font-variant-numeric: tabular-nums; }
+}
+.un-pagination:lang(ar), [dir="rtl"] .un-pagination { letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) { .un-pagination__control { transition-duration: var(--un-duration-instant); } }

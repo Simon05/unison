@@ -1,0 +1,34 @@
+{
+  "id": "trend",
+  "name": "Trend line",
+  "order": 2,
+  "tagline": "How a number moves over time",
+  "summary": "One line that tells the story, with a soft area under it, a labelled average and a Week, Month, Quarter switch that morphs the line instead of redrawing it. Can add a quiet comparison line (last year) or a band for the spread (fastest to slowest).",
+  "whenToUse": "Following one measure over time: reply times, hours logged per day, revenue per week. Add the comparison to answer 'better or worse than before?' and the band to show how spread out the team is.",
+  "whenNotToUse": "A few separate categories (use Bars). More than two lines, or two measures with different units (use two charts). Parts of a whole (use Breakdown).",
+  "goodFor": ["dashboards", "admin", "data-work"],
+  "density": "comfortable",
+  "tags": ["chart", "line", "area", "trend", "time series", "average", "range", "compare"],
+  "motion": [
+    "Entrance once: the card fades up enter.offset in duration.open; the line rises from the baseline in duration.depth with ease.out",
+    "Switching period morphs the line, the band and the axis scale in place (duration.depth) instead of redrawing; the switch marker slides in duration.layout and is placed without motion on first paint",
+    "Crosshair and tooltip follow the pointer or arrow keys in duration.fast",
+    "Reduced motion: the new period appears at once"
+  ],
+  "accessibility": [
+    "The period switch is a real radio group; the plot is one tab stop where arrow keys, Home and End move the crosshair and the values are announced",
+    "A hidden table holds every value of the period on screen, and the chart has a one-sentence summary",
+    "Missing data breaks the line (never a drop to zero) and the tooltip says why",
+    "The comparison line is dotted as well as quieter, so it does not rely on colour; time runs right to left in Arabic"
+  ],
+  "responsive": "Axis labels thin out on narrow screens; the period switch wraps under the title.",
+  "options": [
+    { "id": "show", "label": "Also show", "values": ["none", "compare", "range"] },
+    { "id": "data", "label": "Data", "values": ["typical", "gaps"] },
+    { "id": "state", "label": "State", "values": ["data", "refreshing", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-18"
+}

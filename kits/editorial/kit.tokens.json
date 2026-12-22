@@ -1,5 +1,5 @@
 {
-  "$description": "Kit: Editorial. Marketing and reading: larger type, roomy controls, round corners. Values of existing Core tokens only, never new names.",
+  "$description": "Kit: Editorial. For reading and for telling a story: serif titles, warm paper, pill buttons, big type and a lot of room. Values of existing Core tokens only, never new names.",
   "$extensions": {
     "unison": {
       "kit": "editorial",
@@ -133,6 +133,55 @@
           "value": 84,
           "unit": "px"
         }
+      }
+    },
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Newsreader",
+          "Georgia",
+          "serif"
+        ]
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "tight": {
+        "$value": {
+          "value": -0.03,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "button": {
+      "$value": "{radius.full}"
+    },
+    "tab": {
+      "$value": "{radius.full}"
+    },
+    "tag": {
+      "$value": "{radius.full}"
+    },
+    "nav": {
+      "$value": "{radius.full}"
+    }
+  },
+  "table": {
+    "$type": "dimension",
+    "row-height": {
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    },
+    "cell-padding-inline": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
       }
     }
   }

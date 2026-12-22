@@ -11,6 +11,7 @@ Unison is MIT licensed. It builds on the work below. `pnpm install` downloads th
 | [React](https://react.dev) | MIT | Meta Platforms, Inc. and affiliates |
 | [Inter](https://rsms.me/inter/), through `@fontsource/inter` | SIL Open Font License 1.1 | 2016 The Inter Project Authors |
 | [IBM Plex Sans Arabic](https://www.ibm.com/plex/), through `@fontsource/ibm-plex-sans-arabic` | SIL Open Font License 1.1 | 2019 IBM Corp. |
+| [Newsreader](https://github.com/productiontype/Newsreader), through `@fontsource/newsreader` | SIL Open Font License 1.1 | 2020 The Newsreader Project Authors |
 
 Only the free Hugeicons set is used. The Pro set has another licence and may not be added to a public repo.
 
@@ -20,7 +21,7 @@ The fonts may be used, changed and shipped with any product, also a paid one. Th
 
 | What | Where | Licence | Copyright |
 | --- | --- | --- | --- |
-| 45 icon drawings from [IconMCP](https://iconmcp.com/licence) | `library/_shared/icons.json` and the `icons.tsx` files in `library/` | MIT | 2026 UI8 |
+| 56 icon drawings from [IconMCP](https://iconmcp.com/licence) | `library/_shared/icons.json` and the `icons.tsx` files in `library/` | MIT | 2026 UI8 |
 
 IconMCP says a few of its hand icons follow shapes from Phosphor (MIT), Tabler (MIT) and Lucide (ISC). For those shapes, those licences apply too.
 

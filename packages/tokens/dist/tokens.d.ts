@@ -134,6 +134,7 @@ export declare const tokens: {
     "white": string,
     "black": string,
     "surface": {
+      "canvas": string,
       "base": string,
       "subtle": string,
       "raised": string,
@@ -150,6 +151,8 @@ export declare const tokens: {
       "on-accent": string
     },
     "border": {
+      "card": string,
+      "divider": string,
       "subtle": string,
       "default": string,
       "strong": string,
@@ -202,6 +205,10 @@ export declare const tokens: {
       "5": string,
       "6": string
     },
+    "chart": {
+      "grid": string,
+      "track": string
+    },
     "shadow": {
       "ambient": string,
       "key": string,
@@ -233,6 +240,23 @@ export declare const tokens: {
     "xl": string,
     "full": string
   },
+  "shape": {
+    "button": string,
+    "field": string,
+    "chip": string,
+    "tag": string,
+    "check": string,
+    "card": string,
+    "dialog": string,
+    "menu": string,
+    "options": string,
+    "item": string,
+    "tab": string,
+    "nav": string,
+    "badge": string,
+    "message": string,
+    "tooltip": string
+  },
   "border": {
     "width": {
       "default": string,
@@ -241,6 +265,7 @@ export declare const tokens: {
   },
   "control": {
     "height": {
+      "xs": string,
       "sm": string,
       "md": string,
       "lg": string
@@ -255,6 +280,23 @@ export declare const tokens: {
   "table": {
     "row-height": string,
     "cell-padding-inline": string
+  },
+  "chart": {
+    "height": {
+      "sm": string,
+      "md": string,
+      "lg": string
+    },
+    "bar": {
+      "max-width": string,
+      "min-width": string,
+      "gap": string
+    },
+    "glow": {
+      "blur": string,
+      "offset": string,
+      "strength": string
+    }
   },
   "icon": {
     "size": {
@@ -387,7 +429,8 @@ export declare const tokens: {
     "scale": string
   },
   "hover": {
-    "lift": string
+    "lift": string,
+    "nudge": string
   },
   "enter": {
     "scale": string,

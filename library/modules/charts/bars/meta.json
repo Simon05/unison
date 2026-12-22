@@ -1,0 +1,34 @@
+{
+  "id": "bars",
+  "name": "Bars",
+  "order": 1,
+  "tagline": "Compare amounts, with the one that matters",
+  "summary": "Bars or lollipops for a handful of periods or categories. One bar is picked out (this month, today) and the rest stay quiet; a labelled average line gives the baseline. Hover, tap or arrow keys show each value.",
+  "whenToUse": "Comparing amounts across 3 to 15 periods or categories: invoiced per month, hours per day this week, requests per team. Always starts at zero.",
+  "whenNotToUse": "Long continuous time series or more than about 15 bars (use Trend line). Parts of a whole (use Breakdown). Two measures with different units on one chart.",
+  "goodFor": ["dashboards", "admin", "client-facing"],
+  "density": "comfortable",
+  "tags": ["chart", "bar", "column", "lollipop", "compare", "monthly", "average"],
+  "motion": [
+    "Entrance once: the card fades up enter.offset in duration.open; bars grow from the zero line in duration.depth with ease.out",
+    "New data morphs each bar from its current height; a bar never drops to zero to regrow",
+    "Hover and focus move the tooltip in duration.fast; refreshing dims the old chart in duration.moderate",
+    "Reduced motion: bars at their final height at once"
+  ],
+  "accessibility": [
+    "The plot is one tab stop; arrow keys, Home and End move between bars and the value is announced",
+    "A hidden table holds every value; the chart has a one-sentence summary",
+    "Missing data is a dashed outline with its reason, never a zero bar; negative values use colour and fall below a strong zero line",
+    "Months run from the start edge: right to left in Arabic, with the axis on the right"
+  ],
+  "responsive": "Bars keep their spacing and thin out on narrow screens; labels stay under each bar.",
+  "options": [
+    { "id": "style", "label": "Style", "values": ["bars", "lollipop"] },
+    { "id": "data", "label": "Data", "values": ["typical", "gaps", "negative"] },
+    { "id": "state", "label": "State", "values": ["data", "refreshing", "loading", "empty", "error"] }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-18"
+}

@@ -10,8 +10,8 @@ const thumbs = Object.fromEntries(piece.variants.map((v) => [v.id, thumbOf(v)]))
 const next = PIECES[(PIECES.findIndex((p) => p.id === piece.id) + 1) % PIECES.length];
 const pic = thumbOf(next.variants[0]);
 ---
-<Base title={`${piece.name}: ${variant.name}`} description={variant.summary}>
-  <main id="main">
+<Base title={`${piece.name}: ${variant.name}`} description={variant.summary} piece={piece} variant={variant}>
+  <main id="main" class="piece">
     <Workbench client:load piece={piece} initial={variant.id} thumbs={thumbs} />
     {next.id !== piece.id && (
       <a class="next" href={at(`/${next.id}/`)}>
@@ -19,7 +19,7 @@ const pic = thumbOf(next.variants[0]);
         <span class="next-text">
           <span class="next-k">Next piece</span>
           <span class="next-n">{next.name}</span>
-          <span class="next-k">{next.variants.length} variant{next.variants.length > 1 ? "s" : ""}</span>
+          <span class="next-k">{next.variants.length} variants</span>
         </span>
         <Ico name="arrow-right" className="next-arrow" />
       </a>

@@ -1,0 +1,6 @@
+---
+// Site title plus the version of the repo.
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import pkg from '../../../../../package.json';
+---
+<Default /><span class="st-ver">v{pkg.version}</span>

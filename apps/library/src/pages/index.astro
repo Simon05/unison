@@ -8,8 +8,8 @@ const thumbs = Object.fromEntries(PIECES.flatMap((p) => p.variants.map((v) => [`
 <Base>
   <main id="main" class="home">
     <header class="hero">
-      <h1>Library</h1>
-      <p class="lead">Working pieces for your project, ready in light, dark, English and Arabic. Open one, try it, then hand it to Claude.</p>
+      <h1>Working pieces for your project, ready in light, dark, English and Arabic.</h1>
+      <p class="lead">Open one, try it, then hand it to Claude.</p>
     </header>
     <Browse client:load pieces={PIECES} thumbs={thumbs} />
   </main>

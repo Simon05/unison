@@ -1,0 +1,36 @@
+{
+  "id": "email",
+  "name": "Email card",
+  "order": 1,
+  "tagline": "Check your email, then type the code",
+  "summary": "A centred card for the step after sign-up or a new device: what was sent where, six boxes with a dash in the middle, and a resend countdown. The code is checked as soon as the last box fills; a right code folds the boxes into Verified, a wrong one shakes calmly and clears for the next try.",
+  "whenToUse": "Email verification, sign-in from a new device, confirming an email change. A page or a dialog of its own.",
+  "whenNotToUse": "Codes longer than 8 characters or free text (use a plain field). Passwords or PINs people may not want seen (use the PIN variant).",
+  "goodFor": ["client-facing", "admin"],
+  "density": "comfortable",
+  "tags": ["otp", "email", "verify", "sign-up", "card"],
+  "motion": [
+    "One focus ring glides from box to box in duration.layout on ease.standard, a soft start and a long landing; a thin caret blinks softly in an empty box",
+    "Each digit rises out of a short blur in duration.moderate; a pasted or autofilled code fills box after box, duration.stagger apart",
+    "Checking: digits go quiet and a soft light passes over the boxes, one after another",
+    "Wrong code: four shrinking swings (6, 5, 3, 1.5px) in duration.open, each on ease.standard, a faint red fill, the message grows in below; the digits leave last box first and the field is ready again",
+    "Right code: the boxes slide together and fade, one frame shrinks around Verified and its check wipes in",
+    "Reduced motion: every end state at once, the caret stays on"
+  ],
+  "accessibility": [
+    "One real input carries the whole code: screen readers hear one field, 'Verification code, 6 digits'",
+    "autocomplete one-time-code offers the SMS or email code on phones; inputMode numeric opens the number pad; text is 16px so iOS does not zoom",
+    "Arabic-Indic digits typed on an Arabic keyboard count as digits; the boxes read left to right like the code itself",
+    "Errors set aria-invalid and are linked to the field; checking, errors, success and resend are announced politely",
+    "Resend is a real button with a 44px touch target"
+  ],
+  "responsive": "The boxes shrink to fit their container: six boxes and a dash fit a 320px phone.",
+  "options": [
+    { "id": "state", "label": "State", "values": ["live", "partial", "verifying", "error", "success", "disabled"], "default": "live" },
+    { "id": "size", "label": "Size", "values": ["sm", "md", "lg"], "default": "md" }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20"
+}

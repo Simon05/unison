@@ -3,7 +3,7 @@
   max-inline-size: calc(var(--un-space-32) * 2.5);
   padding-block: var(--un-space-1);
   padding-inline: var(--un-space-2);
-  border-radius: var(--un-radius-sm);
+  border-radius: var(--un-shape-tooltip);
   background-color: var(--un-color-surface-inverse);
   color: var(--un-color-content-inverse);
   font-family: var(--un-font-family-sans);

@@ -3,7 +3,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { Icon } from "@unison/icons";
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
-import "../Input/Input.css";
+import "../shared/Control.css";
 import "./Select.css";
 
 export interface SelectOption {

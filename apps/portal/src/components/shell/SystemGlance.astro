@@ -1,0 +1,109 @@
+---
+// The whole system as one object: three layers, seen from above. Core is the base, ready pieces sit on it, and the
+// looks stand on top, each with its own shape. The shapes stand for "any look" and "any piece": the picture never
+// names or counts them. It assembles once per visit, then rests; each sentence points at its layer.
+import { SITES, at } from '../../lib/site';
+import FlowScene from './FlowScene.astro';
+import HowArt from './HowArt.astro';
+import HowItWorks from './HowItWorks.tsx';
+import Solid from './Solid.astro';
+const steps = [
+  ['One shared core', 'It decides once how things work, move and read.'],
+  ['Ready pieces', 'The Library holds them. Claude helps put them together.'],
+  ['A look of your own', 'Add your colours, type and shapes, and every part follows.'],
+];
+
+const CX = 250; // the middle of the object in the 620 x 420 picture
+const flat = (cy: number) => `matrix(0.866 0.36 -0.866 0.36 ${CX} ${cy})`;
+type Tile = { x: number; y: number; w: number; h: number; r: number; tone: string };
+const U = 56, G = 8; // pieces: a 4 x 4 grid, mostly paper so the looks above stay clear
+const piece = (c: number, r: number, cw: number, rh: number, tone = 'paper'): Tile => ({ x: -124 + c * (U + G), y: -124 + r * (U + G), w: cw * U + (cw - 1) * G, h: rh * U + (rh - 1) * G, r: 10, tone });
+const pieces = [piece(0, 0, 2, 1), piece(2, 0, 2, 1), piece(0, 1, 1, 2), piece(1, 1, 2, 2), piece(3, 1, 1, 1), piece(3, 2, 1, 2, 'soft'), piece(0, 3, 2, 1, 'soft'), piece(2, 3, 1, 1)];
+const P = 68, Q = 22; // looks: a 3 x 3 grid with room between, square to round
+const lookAt = (c: number, r: number, radius: number, tone: string): Tile => ({ x: -124 + c * (P + Q), y: -124 + r * (P + Q), w: P, h: P, r: radius, tone });
+const looks = [lookAt(0, 0, 20, 'soft'), lookAt(1, 0, 34, 'accent'), lookAt(2, 0, 6, 'paper'), lookAt(0, 1, 6, 'paper'), lookAt(1, 1, 34, 'paper'), lookAt(2, 1, 20, 'soft'), lookAt(0, 2, 34, 'ink'), lookAt(1, 2, 20, 'soft'), lookAt(2, 2, 20, 'accent')];
+const layers = [
+  { n: 1, y: 302, depth: 18, under: 40, tiles: [{ x: -124, y: -124, w: 248, h: 248, r: 28, tone: 'accent' }] as Tile[] },
+  { n: 2, y: 208, depth: 5, under: 92, tiles: pieces },
+  { n: 3, y: 96, depth: 11, under: 104, tiles: looks },
+];
+const labels = [
+  { n: 3, y: 96, name: 'Kits', href: at('/making-a-kit/') },
+  { n: 2, y: 208, name: 'Library', href: SITES.library },
+  { n: 1, y: 302, name: 'Core', href: at('/components/') },
+];
+const links = {
+  core: [{ label: 'See the components', href: at('/components/') }],
+  kits: [{ label: 'Make a kit', href: at('/making-a-kit/') }],
+  places: [{ label: 'Open Storybook', href: SITES.storybook }, { label: 'Open the Library', href: SITES.library }],
+  claude: [{ label: 'Set up the Claude plugin', href: at('/using-with-ai/') }],
+};
+---
+<section class="gl" data-gl data-play="all">
+  <div class="gl-txt">
+    <h1 id="_top">One core, many looks</h1>
+    <p class="gl-lead">An open design system you can take and make yours. Free under MIT.</p>
+    <ol class="gl-steps">
+      {steps.map(([t, d], i) => (
+        <li><button type="button" data-gl-step={i + 1} aria-pressed="false"><span aria-hidden="true">{i + 1}</span><b>{t}</b><small>{d}</small></button></li>
+      ))}
+    </ol>
+    <div class="gl-more">
+      <HowItWorks client:load links={links}>
+        <HowArt id="idea" slot="idea" />
+        <HowArt id="core" slot="core" />
+        <HowArt id="kits" slot="kits" />
+        <HowArt id="places" slot="places" />
+        <FlowScene part={2} slot="checks" />
+        <HowArt id="claude" slot="claude" />
+      </HowItWorks>
+    </div>
+  </div>
+  <div class="gl-pic" dir="ltr">
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        {['accent', 'soft', 'paper', 'ink'].map((t) => (
+          <linearGradient id={`gl-${t}`} class={`t-${t}`} x1="0" y1="1" x2="1" y2="0"><stop class="lo" offset="0.42" /><stop class="hi" offset="0.58" /></linearGradient>
+        ))}
+        <filter id="gl-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+        <filter id="gl-blur-s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" /></filter>
+      </defs>
+    </svg>
+    {layers.map(({ n, y, depth, under, tiles }) => (
+      <svg class="layer" data-part={n} viewBox="0 0 620 420" aria-hidden="true">
+        <rect class="shade" x="-112" y="-112" width="224" height="224" rx="30" transform={flat(y + under)} filter="url(#gl-blur)" />
+        {tiles.map((t, i) => <Solid cx={CX} cy={y} {...t} depth={depth} i={i} />)}
+        {n === 1 && <path class="grid" d={[-93, -62, -31, 0, 31, 62, 93].map((v) => `M${v} -123V123M-123 ${v}H123`).join('')} transform={flat(y)} />}
+      </svg>
+    ))}
+    <svg viewBox="0 0 620 420" aria-hidden="true">
+      {labels.map(({ n, y }) => <path class="lead" data-part={n} d={`M${CX + 222} ${y + 0.5}H508`} />)}
+    </svg>
+    {labels.map(({ n, y, name, href }) => <a data-part={n} style={`--y:${y / 4.2}%`} href={href}>{name}</a>)}
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gl]');
+  if (root) {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-gl-step]')];
+    const timers: number[] = [];
+    const stop = () => { timers.splice(0).forEach(clearTimeout); root.dataset.play = 'all'; };
+    let pinned = '';
+    const focus = (n: string) => {
+      if (n) root.dataset.focus = n; else delete root.dataset.focus;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.glStep === pinned)));
+    };
+    btns.forEach((b) => {
+      const n = b.dataset.glStep!;
+      b.addEventListener('click', () => { stop(); pinned = pinned === n ? '' : n; focus(pinned); });
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && root.dataset.play === 'all') focus(n); });
+      b.addEventListener('pointerleave', () => { if (root.dataset.play === 'all') focus(pinned); });
+    });
+    let seen = false;
+    try { seen = sessionStorage.getItem('unison-glance') === '1'; sessionStorage.setItem('unison-glance', '1'); } catch { /* private window: it plays each time */ }
+    if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.play = '1';
+      ([[800, '2'], [2400, '3'], [4200, 'all']] as const).forEach(([t, v]) => timers.push(window.setTimeout(() => { root.dataset.play = v; }, t)));
+    }
+  }
+</script>

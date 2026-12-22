@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Icon } from "@unison/icons";
 import { Add01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { Button } from "./Button";
+import { Button, IconButton } from "./Button";
 
 const meta = {
   title: "Core/Button",
@@ -85,6 +85,16 @@ export const WithIcons: Story = {
     <div className="sb-row">
       <Button {...args} startIcon={<Icon icon={Add01Icon} size="sm" />}>New item</Button>
       <Button {...args} variant="secondary" endIcon={<Icon icon={ArrowRight01Icon} size="sm" mirrorInRtl />}>Continue</Button>
+    </div>
+  ),
+};
+
+export const IconOnly: Story = {
+  render: () => (
+    <div className="sb-row">
+      {(["xs", "sm", "md", "lg"] as const).map((s) => <IconButton key={s} size={s} label="Add" icon={<Icon icon={Add01Icon} size="sm" />} />)}
+      <IconButton variant="secondary" label="Add" icon={<Icon icon={Add01Icon} size="sm" />} />
+      <IconButton variant="primary" label="Add" icon={<Icon icon={Add01Icon} size="sm" />} />
     </div>
   ),
 };

@@ -1,0 +1,8 @@
+{
+  "id": "verification-code",
+  "name": "Verification code",
+  "kind": "pattern",
+  "category": "forms",
+  "summary": "The one-time code step: a box per digit with one sliding focus ring, paste and SMS autofill that fill box after box, a calm shake on a wrong code, and a fold into Verified. As an email card, a phone sign-in step and a short PIN.",
+  "tags": ["otp", "one-time code", "verification", "2fa", "sign-in", "pin", "sms", "email"]
+}

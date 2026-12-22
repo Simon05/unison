@@ -7,9 +7,10 @@ const GROUPS: [string, string, (k: string) => boolean][] = [
   ['Text styles', 'Ready-made sets of size, weight and line height. In CSS: class un-text-heading-1.', (k) => k.startsWith('text.')],
   ['Type', 'Families, sizes, weights and line heights.', (k) => k.startsWith('font.')],
   ['Space', 'Gaps and padding.', (k) => k.startsWith('space.')],
-  ['Corners and lines', '', (k) => /^(radius|border|focus)\./.test(k)],
+  ['Corners and lines', 'Components use the shape names. Each one points at a radius step.', (k) => /^(radius|shape|border|focus)\./.test(k)],
   ['Shadow', 'For things that float, such as menus and dialogs.', (k) => k.startsWith('shadow.')],
   ['Controls, tables and layout', '', (k) => /^(control|table|icon|layout|z)\./.test(k)],
+  ['Charts', 'Heights, bar widths and the soft glow. Chart colours are with the other colours.', (k) => /^chart\./.test(k)],
   ['Motion', 'See the Motion page for these in use.', (k) => /^(duration|ease|spring|press|hover|enter)\./.test(k)],
 ];
 const left = new Set(Object.keys(core));
@@ -21,7 +22,7 @@ if (left.size) throw new Error(`Tokens page: no group for ${[...left].join(', ')
 const look = (k: string) => {
   const v = `var(${cssVar(k)})`;
   if (k.startsWith('color.')) return `background:${v}`;
-  if (k.startsWith('radius.')) return `border-start-start-radius:${v};background:var(--un-color-accent-subtle);border:var(--un-border-width-default) solid var(--un-color-accent-base)`;
+  if (/^(radius|shape)\./.test(k)) return `border-start-start-radius:${v};background:var(--un-color-accent-subtle);border:var(--un-border-width-default) solid var(--un-color-accent-base)`;
   if (k.startsWith('shadow.')) return `background:var(--un-color-surface-raised);box-shadow:${v}`;
   if (k.startsWith('space.')) return `inline-size:min(${v},100%);background:var(--un-color-accent-base);border:0`;
   return null;
@@ -70,7 +71,7 @@ const look = (k: string) => {
 <style>
   .tk-find { display: grid; gap: var(--un-space-1); color: var(--un-color-content-primary); font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); }
   .tk-find input { min-block-size: var(--un-control-height-md); padding-inline: var(--un-space-3); border: var(--un-border-width-default) solid var(--un-color-border-strong); border-radius: var(--un-radius-md); background: var(--un-color-surface-raised); color: inherit; font: inherit; font-weight: var(--un-font-weight-regular); }
-  .tk-count { position: sticky; inset-block-start: var(--sl-nav-height); z-index: var(--un-z-sticky); margin: 0; padding-block: var(--un-space-2); background: var(--un-color-surface-base); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
+  .tk-count { position: sticky; inset-block-start: var(--sl-nav-height); z-index: var(--un-z-sticky); margin: 0; padding-block: var(--un-space-2); background: var(--un-color-surface-canvas); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm); }
   section { margin-block-start: var(--un-space-8); }
   section > p { margin-block: var(--un-space-1) var(--un-space-3); }
   h2 { font-size: var(--un-font-size-xl); margin: 0; }

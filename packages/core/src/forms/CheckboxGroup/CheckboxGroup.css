@@ -1,0 +1,17 @@
+.un-checkbox-group { display: flex; flex-direction: column; gap: var(--un-space-1); font-family: var(--un-font-family-sans); color: var(--un-color-content-primary); }
+.un-checkbox-group__head { margin-block-end: var(--un-space-2); display: flex; align-items: baseline; justify-content: space-between; gap: var(--un-space-3); }
+.un-checkbox-group__legend { font-size: var(--un-font-size-sm); font-weight: var(--un-font-weight-medium); line-height: var(--un-font-line-height-snug); overflow-wrap: anywhere; }
+.un-checkbox-group__selected { flex: none; font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary); }
+.un-checkbox-group__all { padding-block-end: var(--un-space-1); border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider); }
+.un-checkbox-group__items { display: flex; flex-direction: column; }
+.un-checkbox-group__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--un-space-3); inline-size: 100%; }
+.un-checkbox-group .un-checkbox, .un-checkbox-group .un-checkbox__label { inline-size: 100%; }
+.un-checkbox-group .un-checkbox__text { flex: 1 1 auto; min-inline-size: 0; }
+.un-checkbox-group__count { flex: none; font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary); font-variant-numeric: tabular-nums; }
+.un-checkbox-group[data-disabled] .un-checkbox-group__legend { color: var(--un-color-content-disabled); }
+.un-checkbox-group:lang(ar), [dir="rtl"] .un-checkbox-group { letter-spacing: 0; }
+.un-checkbox-group__head[data-hidden] { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.un-checkbox-group__more { align-self: flex-start; padding: 0; border: 0; border-radius: var(--un-radius-xs); background: transparent; color: var(--un-color-accent-content); font-family: inherit; font-size: var(--un-font-size-xs); font-weight: var(--un-font-weight-medium); line-height: var(--un-font-line-height-normal); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .un-checkbox-group__more:hover { color: var(--un-color-accent-content); text-decoration: underline; text-underline-offset: calc(var(--un-space-1) / 2); } }
+@media (pointer: coarse) { .un-checkbox-group__more { min-block-size: var(--un-control-target-min); } }
+.un-checkbox-group__more:focus-visible { outline: none; box-shadow: 0 0 0 var(--un-focus-ring-offset) var(--un-color-surface-base), 0 0 0 calc(var(--un-focus-ring-offset) + var(--un-focus-ring-width)) var(--un-color-border-focus); }

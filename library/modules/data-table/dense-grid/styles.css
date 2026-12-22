@@ -6,7 +6,7 @@
   position: relative; overflow: auto; block-size: 100%;
   scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--un-color-content-primary) 22%, transparent) transparent;
   background: linear-gradient(var(--dg-hover) 0 0) no-repeat border-box 0 0 / 100% var(--dg-row), var(--un-color-surface-raised);
-  border: var(--un-border-width-default) solid var(--un-color-border-default);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
   border-radius: var(--un-radius-md);
   font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary);
   font-variant-numeric: tabular-nums;
@@ -18,8 +18,8 @@
 .dg-head { position: sticky; inset-block-start: 0; z-index: 2; }
 .dg-cell {
   display: flex; align-items: center; min-inline-size: 0; padding-inline: var(--un-space-2);
-  border-block-end: var(--un-border-width-default) solid var(--un-color-border-subtle);
-  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-subtle);
+  border-block-end: var(--un-border-width-default) solid var(--un-color-border-divider);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-divider);
   background: var(--un-color-surface-raised);
 }
 .dg-text { min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

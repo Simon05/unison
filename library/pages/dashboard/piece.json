@@ -1,8 +1,0 @@
-{
-  "id": "dashboard",
-  "name": "Dashboard",
-  "kind": "page",
-  "category": "data",
-  "summary": "A whole page made only from Unison: Core components inside a Library sidebar. Switch the kit to see one core with three looks.",
-  "tags": ["dashboard", "app shell", "orders", "example"]
-}

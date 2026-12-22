@@ -5,7 +5,7 @@ const meta = { title: "Kits/Editorial", parameters: { layout: "padded" }, global
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Marketing and reading: larger type, roomy controls, round corners, warm paper and a burnt orange accent. */
+/** Marketing and reading: serif titles, large type, pill buttons, warm paper and a burnt orange accent. */
 export const Overview: Story = {
   render: () => (
     <div className="sb-stack" style={{ maxInlineSize: "var(--un-layout-container-prose)" }}>

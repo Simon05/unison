@@ -3,7 +3,7 @@ import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { useId } from "react";
 import type { ReactNode } from "react";
-import "../Input/Input.css";
+import "../shared/Control.css";
 import "./Radio.css";
 
 export interface RadioProps {

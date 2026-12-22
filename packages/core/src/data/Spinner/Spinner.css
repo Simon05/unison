@@ -1,0 +1,15 @@
+.un-spinner {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--un-icon-size-md);
+  block-size: var(--un-icon-size-md);
+  border: var(--un-border-width-strong) solid var(--un-color-border-default);
+  border-block-start-color: var(--un-color-accent-base);
+  border-radius: var(--un-radius-full);
+  animation: un-spinner-turn calc(var(--un-duration-slower) * 1.6) var(--un-ease-linear) infinite;
+}
+.un-spinner[data-size="sm"] { inline-size: var(--un-icon-size-sm); block-size: var(--un-icon-size-sm); }
+.un-spinner[data-size="lg"] { inline-size: var(--un-icon-size-lg); block-size: var(--un-icon-size-lg); }
+@keyframes un-spinner-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .un-spinner { animation-duration: calc(var(--un-duration-slower) * 3.2); } }

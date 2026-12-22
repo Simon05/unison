@@ -19,7 +19,7 @@ argument-hint: "[what to contribute]"
 
 2. **Make a branch** from the latest `main`. Never touch unsaved work that is not yours.
 
-3. **Clean it.** No real names, customer data or secrets in demos. Move nothing with a licence that does not allow it.
+3. **Clean it.** No real names, customer data or secrets in demos. Move nothing with a licence that does not allow it. A notice a licence asks for goes in `THIRD-PARTY-NOTICES.md`, never in the component or the piece.
 
 4. **Check it.** `pnpm sync`, or `pnpm tokens && pnpm check && pnpm typecheck`. Then `/unison:review`.
 

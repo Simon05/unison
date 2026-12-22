@@ -1,0 +1,39 @@
+---
+// The menu: quick search, Home, then one short list. Groups fold; Help comes last.
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import { Icon } from '@unison/icons';
+import { ArrowRight01Icon, Home01Icon, Search01Icon } from '@hugeicons/core-free-icons';
+import { HELP, iconFor, links, type Entry } from '../shell/menu';
+import { at } from '../../lib/site';
+const menu = Astro.locals.starlightRoute.sidebar as Entry[];
+const onHome = Astro.url.pathname.replace(/\/$/, '') === at('/').replace(/\/$/, '');
+---
+<div class="sb">
+  <button type="button" class="sb-search sl-hidden md:sl-flex" data-quick-search aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+    <Icon icon={Search01Icon} size="sm" /><span>Quick search…</span><kbd aria-hidden="true">⌘K</kbd>
+  </button>
+  <a class="sb-link" href={at('/')} aria-current={onHome ? 'page' : undefined}><Icon icon={Home01Icon} size="sm" /><span>Home</span></a>
+  <ul class="sb-list" role="list">
+    {menu.map((e) => e.type === 'link' ? (
+      <li><a class="sb-link" href={e.href} aria-current={e.isCurrent ? 'page' : undefined}><Icon icon={iconFor(e)} size="sm" /><span>{e.label}</span></a></li>
+    ) : (
+      <li class:list={[{ 'sb-last': e.label === HELP }]}>
+        <details class="sb-fold" open={links(e).some((l) => l.isCurrent)}>
+          <summary class="sb-link"><Icon icon={iconFor(e)} size="sm" /><span>{e.label}</span><Icon icon={ArrowRight01Icon} size="sm" mirrorInRtl className="sb-chev" /></summary>
+          <ul role="list">
+            {links(e).map((l) => <li><a class="sb-link sb-sub" href={l.href} aria-current={l.isCurrent ? 'page' : undefined}><span>{l.label}</span></a></li>)}
+          </ul>
+        </details>
+      </li>
+    ))}
+  </ul>
+</div>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+<script>
+  // Opens the site search, which lives in the top bar.
+  document.querySelectorAll('[data-quick-search]').forEach((b) => {
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) b.querySelector('kbd')!.textContent = 'Ctrl K';
+    // The search closes on any click outside it, so this click must not travel on.
+    b.addEventListener('click', (e) => { e.stopPropagation(); document.querySelector<HTMLElement>('site-search button[data-open-modal]')?.click(); });
+  });
+</script>

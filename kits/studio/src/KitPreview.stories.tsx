@@ -11,7 +11,7 @@ const rows = [
   { id: "3", project: "Brand refresh", owner: "Nora Sample", hours: 6, status: "On track" },
 ];
 
-/** Calm product UI: compact controls, 36px rows, small corners, a quiet teal accent. */
+/** A precise tool: small text, 32px rows, crisp corners, white panels on cool grey, a quiet teal accent. */
 export const Overview: Story = {
   render: () => (
     <div className="sb-stack" style={{ maxInlineSize: "var(--un-layout-container-prose)" }}>

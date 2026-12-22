@@ -1,6 +1,6 @@
 ---
 name: use
-description: Bring a piece from the Unison Library (data tables, sidebars, a dashboard page) into an app and fit it to the app's kit and content. Use when someone names a Library piece, pastes a Library link, or needs a part the Library may have.
+description: Bring a piece from the Unison Library (data tables, sidebars, charts, a project card, dialogs, a code step) into an app and fit it to the app's kit and content. Use when someone names a Library piece, pastes a Library link, or needs a part the Library may have.
 argument-hint: "[piece/variant or what you need]"
 ---
 

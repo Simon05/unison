@@ -39,7 +39,8 @@
     "scale": { "$type": "number", "$value": 0.97, "$description": "Scale on :active." }
   },
   "hover": {
-    "lift": { "$type": "dimension", "$value": { "value": 3, "unit": "px" }, "$description": "Lift on hover for clickable cards, pointer devices only. Buttons use press.scale instead." }
+    "lift": { "$type": "dimension", "$value": { "value": 1, "unit": "px" }, "$description": "Lift on hover for clickable cards, pointer devices only. The softer, bigger shadow does the rest. Buttons use press.scale instead." },
+    "nudge": { "$type": "dimension", "$value": { "value": 3, "unit": "px" }, "$description": "How far an arrow moves toward where it leads, on hover." }
   },
   "enter": {
     "scale": { "$type": "number", "$value": 0.95, "$description": "Start scale for popovers and dialogs. Never 0." },

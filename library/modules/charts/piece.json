@@ -1,0 +1,8 @@
+{
+  "id": "charts",
+  "name": "Charts",
+  "kind": "module",
+  "category": "data",
+  "summary": "Calm charts that each answer one question: compare amounts (Bars), follow a trend over time (Trend line), see what a whole is made of (Breakdown), and spot patterns across rooms and weeks (Heatmap). Each says when to use it and when not to.",
+  "tags": ["chart", "graph", "data viz", "dashboard", "analytics"]
+}

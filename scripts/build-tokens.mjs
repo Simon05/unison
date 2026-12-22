@@ -130,7 +130,7 @@ const CONTRAST_PAIRS = [
   ['color.content.on-accent', 'color.accent.base', 4.5], ['color.accent.content', 'color.surface.base', 4.5],
   ['color.content.on-accent', 'color.status.error.solid', 4.5], ['color.content.on-accent', 'color.status.success.solid', 4.5], ['color.border.focus', 'color.surface.base', 3], ['color.border.strong', 'color.surface.base', 3],
   // The same text, lines and focus ring also sit on cards, bands and menus.
-  ...['raised', 'subtle', 'overlay'].flatMap(s => [
+  ...['canvas', 'raised', 'subtle', 'overlay'].flatMap(s => [
     ...['content.primary', 'content.secondary', 'content.tertiary', 'accent.content'].map(c => [`color.${c}`, `color.surface.${s}`, 4.5]),
     ...['border.focus', 'border.strong'].map(c => [`color.${c}`, `color.surface.${s}`, 3]),
   ]),
@@ -210,12 +210,22 @@ for (const name of otherThemes) {
 for (const [kit, files] of Object.entries(kits)) {
   if (!files.length) continue;
   const over = load(files, { mayAdd: true, base: new Map() });
-  out += '\n' + (block(`[data-kit="${kit}"]`, over, lightMap) || `/* kit ${kit}: no overrides yet */\n`);
+  // Tokens that point at a changed one are written again, so a kit also works on a part of a page and not only on <html>.
+  const map = full(lightName, files);
+  const reaches = (t) => { const m = typeof t.value === 'string' && t.value.match(ALIAS); return Boolean(m) && (over.has(m[1]) || reaches(map.get(m[1]))); };
+  for (const t of base.values()) if (!over.has(t.path.join('.')) && reaches(t)) over.set(t.path.join('.'), t);
+  out += '\n' + (block(`[data-kit="${kit}"]`, over, map) || `/* kit ${kit}: no overrides yet */\n`);
   for (const [theme, themeFiles] of Object.entries(kitThemes[kit] ?? {})) {
     const t = load(themeFiles, { mayAdd: true, base: new Map() });
-    out += '\n' + block(`[data-kit="${kit}"][data-theme="${theme}"]`, t, lightMap);
-    // Without data-theme the system setting decides, as for the core themes.
-    out += `\n@media (prefers-color-scheme: ${theme}) {\n` + block(`  [data-kit="${kit}"]:not([data-theme])`, t, lightMap).replace(/^/gm, '  ').trimEnd() + '\n}\n';
+    // The same for colours: what points at a colour this kit changed is written again.
+    const own = new Set(t.keys());
+    const themed = full(theme, [...files, ...themeFiles]);
+    const follows = (x) => { const m = x && typeof x.value === 'string' && x.value.match(ALIAS); return Boolean(m) && (own.has(m[1]) || follows(themed.get(m[1]))); };
+    for (const [k, x] of themed) if (!own.has(k) && !over.has(k) && follows(x)) t.set(k, x);
+    // On a part of a page the kit follows the theme set around it.
+    out += '\n' + block(`[data-kit="${kit}"][data-theme="${theme}"], [data-theme="${theme}"] [data-kit="${kit}"]:not([data-theme])`, t, lightMap);
+    // The system setting decides only when the page itself sets no theme, as for the core themes.
+    out += `\n@media (prefers-color-scheme: ${theme}) {\n` + block(`  :root[data-kit="${kit}"]:not([data-theme]), :where(:root:not([data-theme])) [data-kit="${kit}"]:not([data-theme])`, t, lightMap).replace(/^/gm, '  ').trimEnd() + '\n}\n';
   }
 }
 // Script: Arabic swaps families and line-heights, removes letter-spacing.

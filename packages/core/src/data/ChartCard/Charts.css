@@ -1,0 +1,116 @@
+/* ChartCard charts. Tokens only. Numbers use tabular figures; nothing in a plot changes size by state. */
+.un-chart {
+  --_quiet-mix: 30%;
+  position: relative;
+  min-inline-size: 0;
+  color: var(--un-color-content-primary);
+}
+.un-chart__plot { position: relative; min-inline-size: 0; block-size: var(--un-chart-height-md); }
+.un-chart__plot[data-height="sm"] { block-size: var(--un-chart-height-sm); }
+.un-chart__plot[data-height="lg"] { block-size: var(--un-chart-height-lg); }
+.un-chart__canvas { position: absolute; inset: 0; border-radius: var(--un-radius-md); outline: none; touch-action: pan-y; }
+.un-chart__canvas:focus-visible { box-shadow: 0 0 0 var(--un-focus-ring-width) var(--un-color-border-focus); }
+.un-chart__canvas svg { display: block; overflow: visible; }
+.un-chart[data-state="refreshing"] .un-chart__canvas { opacity: 0.55; transition: opacity var(--un-duration-moderate) var(--un-ease-out); }
+
+/* Axis, grid and labels */
+.un-chart__grid { stroke: var(--un-color-chart-grid); fill: none; shape-rendering: crispEdges; }
+.un-chart__zero { stroke: var(--un-color-border-default); fill: none; shape-rendering: crispEdges; }
+.un-chart__axis,
+.un-chart__label,
+.un-chart__value { font-family: var(--un-font-family-sans); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; }
+.un-chart__axis { fill: var(--un-color-content-tertiary); }
+.un-chart__label { fill: var(--un-color-content-tertiary); }
+.un-chart__label[data-strong] { fill: var(--un-color-content-primary); }
+.un-chart__value { fill: var(--un-color-content-secondary); }
+.un-chart__band { fill: transparent; }
+.un-chart__band[data-active] { fill: var(--un-color-state-hover); }
+
+/* Bars. A quiet bar is the same hue, mixed into the surface, so the picked-out one leads. */
+.un-chart__bar { transition: opacity var(--un-duration-fast) var(--un-ease-out); }
+.un-chart__bar[data-quiet] { fill: color-mix(in oklab, var(--tone) var(--_quiet-mix), var(--un-color-surface-raised)); }
+.un-chart__bar[data-missing] { fill: none; stroke: var(--un-color-border-strong); stroke-dasharray: 3 3; }
+.un-chart__bar[data-dim] { opacity: 0.45; }
+.un-chart svg[data-fill="soft"] .un-chart__bar:not([data-missing]):not([data-quiet]) { fill: color-mix(in oklab, var(--tone) 30%, var(--un-color-surface-raised)); }
+.un-chart__edge { stroke: var(--tone); stroke-width: var(--un-border-width-strong); fill: none; }
+
+/* Soft colour glow under bars: a blurred copy, pushed down a little, at the glow strength token. */
+.un-chart__glow { opacity: var(--un-chart-glow-strength); transform: translateY(var(--un-chart-glow-offset)); pointer-events: none; }
+
+/* Line over bars (combo) */
+.un-chart__line path { fill: none; stroke: var(--tone); stroke-width: var(--un-border-width-strong); stroke-linecap: round; stroke-linejoin: round; }
+.un-chart__line circle { fill: var(--un-color-surface-raised); stroke: var(--tone); stroke-width: var(--un-border-width-strong); }
+.un-chart__line circle[data-active] { fill: var(--tone); }
+
+/* Reference line (average, target) */
+.un-chart__ref { stroke: var(--un-color-content-secondary); stroke-dasharray: 4 4; fill: none; }
+.un-chart__ref-label {
+  position: absolute; translate: 0 -120%;
+  padding: 0 var(--un-space-2); border-radius: var(--un-radius-full);
+  background: var(--un-color-surface-inverse); color: var(--un-color-content-inverse);
+  font-family: var(--un-font-family-sans); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums;
+  line-height: var(--un-font-line-height-relaxed); white-space: nowrap; pointer-events: none;
+}
+
+/* Tooltip */
+.un-chart__tip {
+  position: absolute; z-index: var(--un-z-tooltip); translate: -50% -100%;
+  display: grid; gap: var(--un-space-1); min-inline-size: calc(var(--un-space-24) + var(--un-space-4));
+  padding: var(--un-space-2) var(--un-space-3);
+  border-radius: var(--un-radius-md);
+  background: var(--un-color-surface-overlay);
+  border: var(--un-border-width-default) solid var(--un-color-border-card);
+  box-shadow: var(--un-shadow-md);
+  font-size: var(--un-font-size-xs); color: var(--un-color-content-secondary);
+  pointer-events: none; white-space: nowrap;
+}
+.un-chart__tip:dir(rtl) { translate: 50% -100%; }
+.un-chart[data-kind="grouped-horizontal"] .un-chart__tip { translate: var(--un-space-2) -50%; }
+.un-chart[data-kind="grouped-horizontal"] .un-chart__tip:dir(rtl) { translate: calc(var(--un-space-2) * -1) -50%; }
+.un-chart__tip strong { color: var(--un-color-content-primary); font-weight: var(--un-font-weight-semibold); }
+.un-chart__tip-row { display: flex; align-items: center; gap: var(--un-space-2); }
+.un-chart__tip-row b { margin-inline-start: auto; color: var(--un-color-content-primary); font-family: var(--un-font-family-sans); font-weight: var(--un-font-weight-medium); font-variant-numeric: tabular-nums; }
+.un-chart__tip-row i { inline-size: var(--un-space-2); block-size: var(--un-space-2); border-radius: var(--un-radius-full); flex: none; }
+.un-chart__tip-row i[data-line] { block-size: var(--un-border-width-strong); border-radius: var(--un-radius-full); }
+@media (prefers-reduced-motion: no-preference) {
+  .un-chart__tip { transition: inset-inline-start var(--un-duration-fast) var(--un-ease-out), inset-block-start var(--un-duration-fast) var(--un-ease-out); }
+}
+
+/* Loading: placeholder bars the size of the plot, softly pulsing. */
+.un-chart__skeleton { position: absolute; inset: var(--un-space-3) 0 var(--un-space-6); display: flex; align-items: flex-end; justify-content: space-around; gap: var(--un-space-2); }
+.un-chart__skeleton span { flex: 0 1 var(--un-space-5); block-size: var(--s); border-radius: var(--un-radius-full); background: color-mix(in oklab, var(--un-color-content-primary) 7%, transparent); }
+.un-chart__skeleton[data-shape="rows"] { flex-direction: column; align-items: stretch; justify-content: space-around; }
+.un-chart__skeleton[data-shape="rows"] span { flex: 0 0 var(--un-space-2); block-size: auto; inline-size: var(--s); }
+@media (prefers-reduced-motion: no-preference) {
+  .un-chart__skeleton span { animation: un-chart-pulse calc(var(--un-duration-depth) * 2) var(--un-ease-in-out) infinite alternate; }
+}
+@keyframes un-chart-pulse { to { opacity: 0.5; } }
+
+/* Empty and error keep the plot's box. */
+.un-chart__message {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--un-space-2);
+  padding: var(--un-space-4); text-align: center; border-radius: var(--un-shape-message);
+  background: var(--un-color-surface-subtle); color: var(--un-color-content-secondary); font-size: var(--un-font-size-sm);
+}
+.un-chart__message p { margin: 0; max-inline-size: 32ch; }
+.un-chart[data-state="error"] .un-chart__message .un-icon { color: var(--un-color-status-error-solid); }
+
+/* Segmented progress: pill tracks that fill segment by segment, row by row. */
+.un-progress-rows { position: absolute; inset: 0; display: grid; align-content: space-around; gap: var(--un-space-1); }
+.un-progress-rows__row { display: grid; grid-template-columns: var(--un-space-10) 1fr auto; align-items: center; gap: var(--un-space-3); }
+.un-progress-rows__row:not([data-value]) { grid-template-columns: var(--un-space-10) 1fr; }
+.un-progress-rows__label, .un-progress-rows__value { font-family: var(--un-font-family-sans); font-size: var(--un-font-size-xs); font-variant-numeric: tabular-nums; color: var(--un-color-content-tertiary); white-space: nowrap; }
+.un-progress-rows__value { color: var(--un-color-content-secondary); text-align: end; min-inline-size: 5ch; }
+.un-progress-rows__track { display: flex; gap: var(--un-chart-bar-gap); position: relative; }
+.un-progress-rows__seg { position: relative; flex: 1; block-size: calc(var(--un-space-1) * 1.5); border-radius: var(--un-radius-full); background: var(--un-color-chart-track); overflow: hidden; }
+.un-progress-rows__seg i {
+  position: absolute; inset: 0; border-radius: inherit; background: var(--tone);
+  /* Clipped, not scaled, so a part-filled pill keeps its round end. */
+  clip-path: inset(0 calc((1 - var(--f)) * 100%) 0 0 round var(--un-radius-full));
+}
+.un-progress-rows__seg i:dir(rtl) { clip-path: inset(0 0 0 calc((1 - var(--f)) * 100%) round var(--un-radius-full)); }
+.un-progress-rows__glow { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--fill) * 100%); border-radius: var(--un-radius-full); background: var(--tone); filter: blur(var(--un-chart-glow-blur)); opacity: var(--un-chart-glow-strength); transform: translateY(var(--un-chart-glow-offset)); pointer-events: none; }
+.un-progress-rows[data-animate] .un-progress-rows__seg i { transition: clip-path var(--un-duration-depth) var(--un-ease-out) var(--d, var(--un-duration-instant)); }
+.un-progress-rows[data-animate] .un-progress-rows__glow { transition: inline-size var(--un-duration-depth) var(--un-ease-out) var(--gd, var(--un-duration-instant)); }
+.un-progress-rows__row[data-quiet] .un-progress-rows__seg i { background: color-mix(in oklab, var(--tone) 35%, var(--un-color-surface-raised)); }
+.un-progress-rows__row[data-quiet] .un-progress-rows__glow { display: none; }

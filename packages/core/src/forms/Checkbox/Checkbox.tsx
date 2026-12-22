@@ -3,7 +3,7 @@ import { Field } from "@base-ui/react/field";
 import { Icon } from "@unison/icons";
 import { MinusSignIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
-import "../Input/Input.css";
+import "../shared/Control.css";
 import "./Checkbox.css";
 
 export interface CheckboxProps {

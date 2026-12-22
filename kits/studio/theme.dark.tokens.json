@@ -22,11 +22,33 @@
     "border": {
       "focus": {
         "$value": "{color.teal.400}"
+      },
+      "card": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.02,
+            260
+          ],
+          "alpha": 0.14
+        }
+      },
+      "divider": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.02,
+            260
+          ],
+          "alpha": 0.09
+        }
       }
     },
     "data": {
       "1": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.teal.600}"
       },
       "2": {
         "$value": "{color.blue.400}"

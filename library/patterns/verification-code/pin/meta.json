@@ -1,0 +1,75 @@
+{
+  "id": "pin",
+  "name": "PIN confirm",
+  "order": 3,
+  "tagline": "A short PIN before a sensitive action",
+  "summary": "Four boxes that show dots instead of digits, to approve something sensitive with a PIN: sending to a customer, releasing a payment run, signing off a report. No resend line: the PIN is the person's own. A right PIN folds into Approved, a wrong one shakes and says how many tries are left.",
+  "whenToUse": "Approving a sensitive action with a short PIN the person already knows: send to a customer, release, sign off.",
+  "whenNotToUse": "Codes sent by email or SMS (use the email or phone variant). Full passwords (use a password field).",
+  "goodFor": [
+    "admin",
+    "dashboards"
+  ],
+  "density": "comfortable",
+  "tags": [
+    "pin",
+    "approve",
+    "confirm",
+    "secure",
+    "mask"
+  ],
+  "motion": [
+    "One focus ring glides from box to box in duration.layout on ease.standard, a soft start and a long landing; a thin caret blinks softly in an empty box",
+    "Each digit rises out of a short blur in duration.moderate; a pasted or autofilled code fills box after box, duration.stagger apart",
+    "Checking: digits go quiet and a soft light passes over the boxes, one after another",
+    "Wrong code: four shrinking swings (6, 5, 3, 1.5px) in duration.open, each on ease.standard, a faint red fill, the message grows in below; the digits leave last box first and the field is ready again",
+    "Right code: the boxes slide together and fade, one frame shrinks around Verified and its check wipes in",
+    "Reduced motion: every end state at once, the caret stays on"
+  ],
+  "accessibility": [
+    "One real input carries the whole code: screen readers hear one field, 'Verification code, 6 digits'",
+    "autocomplete one-time-code offers the SMS or email code on phones; inputMode numeric opens the number pad; text is 16px so iOS does not zoom",
+    "Arabic-Indic digits typed on an Arabic keyboard count as digits; the boxes read left to right like the code itself",
+    "Errors set aria-invalid and are linked to the field; checking, errors, success and resend are announced politely",
+    "Dots replace the digits so nobody reads the PIN over a shoulder; screen readers still hear one field, 'PIN, 4 digits'"
+  ],
+  "responsive": "The boxes shrink to fit their container: six boxes and a dash fit a 320px phone.",
+  "options": [
+    {
+      "id": "state",
+      "label": "State",
+      "values": [
+        "live",
+        "partial",
+        "verifying",
+        "error",
+        "success",
+        "disabled"
+      ],
+      "default": "live"
+    },
+    {
+      "id": "digits",
+      "label": "Digits",
+      "values": [
+        "hidden",
+        "shown"
+      ],
+      "default": "hidden"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "lg"
+    }
+  ],
+  "author": "Unison",
+  "status": "approved",
+  "version": "1.0.0",
+  "created": "2026-12-20"
+}

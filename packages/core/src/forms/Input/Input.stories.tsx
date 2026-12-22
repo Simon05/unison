@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Icon } from "@unison/icons";
+import { Mail01Icon } from "@hugeicons/core-free-icons";
 import { Input } from "./Input";
 
 const meta = {
@@ -23,7 +25,7 @@ const meta = {
 **Do** always give a visible \`label\`, use \`hint\` for format help, write errors that say how to fix the problem.
 **Don't** use the placeholder as the label, or show an error before the user has interacted.
 
-**Props.** \`label\`, \`hint\`, \`error\` (sets invalid and announces it), \`size\` sm | md | lg (28/32/40 in the Studio kit), \`required\`, \`disabled\`, plus any native input prop (\`type\`, \`name\`, \`value\`).
+**Props.** \`label\`, \`hint\`, \`error\` (sets invalid and announces it), \`size\` sm | md | lg (28/32/40 in the Studio kit), \`required\`, \`disabled\`, \`startIcon\`, \`endIcon\`, \`prefix\`, \`suffix\`, plus any native input prop (\`type\`, \`name\`, \`value\`).
 
 **Interactions**
 
@@ -50,6 +52,9 @@ export const Default: Story = { args: { hint: "We only use it for receipts." } }
 export const Required: Story = { args: { required: true } };
 export const WithError: Story = { args: { defaultValue: "name@", error: "Enter a full email address, like name@example.com." } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: "locked@example.com", hint: "Managed by your admin." } };
+export const WithIcon: Story = { args: { startIcon: <Icon icon={Mail01Icon} size="sm" /> } };
+export const Affixes: Story = { args: { label: "Website", type: "text", prefix: "https://", placeholder: "example.com" } };
+export const Password: Story = { args: { label: "Password", type: "password", placeholder: undefined, defaultValue: "correct horse", hint: "The eye shows or hides it." } };
 export const Sizes: Story = {
   render: (args) => (
     <div className="sb-stack">

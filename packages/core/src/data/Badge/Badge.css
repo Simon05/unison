@@ -11,7 +11,7 @@
   padding-block: var(--un-space-1);
   padding-inline: var(--un-space-2);
   border: 1px solid var(--_border);
-  border-radius: var(--un-radius-full);
+  border-radius: var(--un-shape-badge);
   background-color: var(--_bg);
   color: var(--_fg);
   font-family: var(--un-font-family-sans);

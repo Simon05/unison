@@ -13,7 +13,7 @@
   padding: var(--un-space-3);
   gap: var(--un-space-2);
   background: var(--un-color-surface-base);
-  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-default);
+  border-inline-end: var(--un-border-width-default) solid var(--un-color-border-divider);
   color: var(--un-color-content-secondary);
   font-size: var(--un-font-size-sm);
 }
@@ -70,11 +70,11 @@
 .sbl-fold[data-open] { grid-template-rows: 1fr; }
 .sbl-fold-inner { overflow: hidden; min-block-size: 0; }
 
-.sbl-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-1); padding-block-start: var(--un-space-2); border-block-start: var(--un-border-width-default) solid var(--un-color-border-subtle); }
+.sbl-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--un-space-1); padding-block-start: var(--un-space-2); border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); }
 
 /* Collapsed: icons only, names as tooltips. */
 .sbl[data-collapsed] .sbl-label, .sbl[data-collapsed] .sbl-badge { opacity: 0; }
-.sbl[data-collapsed] .sbl-section-head { block-size: var(--un-space-0); min-block-size: 0; overflow: hidden; padding: 0; border-block-start: var(--un-border-width-default) solid var(--un-color-border-subtle); border-radius: 0; }
+.sbl[data-collapsed] .sbl-section-head { block-size: var(--un-space-0); min-block-size: 0; overflow: hidden; padding: 0; border-block-start: var(--un-border-width-default) solid var(--un-color-border-divider); border-radius: 0; }
 .sbl[data-collapsed] .sbl-section-head > * { display: none; }
 .sbl-tip {
   position: absolute; inset-inline-start: calc(100% + var(--un-space-2));
@@ -93,7 +93,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sbl { transition: inline-size var(--un-duration-layout) var(--un-ease-out); }
-  .sbl-mark[data-ready] { transition: transform var(--un-duration-slow) var(--un-ease-drawer), block-size var(--un-duration-slow) var(--un-ease-drawer), opacity var(--un-duration-fast) var(--un-ease-out); }
+  .sbl-mark[data-ready] { transition: transform var(--un-duration-moderate) var(--un-ease-drawer), block-size var(--un-duration-moderate) var(--un-ease-drawer), opacity var(--un-duration-fast) var(--un-ease-out); }
   .sbl-item { transition: background-color var(--un-duration-fast) var(--un-ease-out), color var(--un-duration-fast) var(--un-ease-out); }
   .sbl-label, .sbl-badge { transition: opacity var(--un-duration-exit) var(--un-ease-out); }
   .sbl-chevron { transition: transform var(--un-duration-base) var(--un-ease-out); }

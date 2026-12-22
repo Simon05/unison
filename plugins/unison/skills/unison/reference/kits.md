@@ -9,8 +9,8 @@ A kit changes the values of existing Core tokens for one product or brand. It ne
 | Kit | Density | Overrides | Storybook |
 | --- | --- | --- | --- |
 | `core` | comfortable | 0 | https://unison-ds-storybook.pages.dev/?globals=kit:core |
-| `studio` | compact | 20 | https://unison-ds-storybook.pages.dev/?globals=kit:studio |
-| `editorial` | comfortable | 42 | https://unison-ds-storybook.pages.dev/?globals=kit:editorial |
+| `studio` | compact | 60 | https://unison-ds-storybook.pages.dev/?globals=kit:studio |
+| `editorial` | comfortable | 83 | https://unison-ds-storybook.pages.dev/?globals=kit:editorial |
 
 ### core
 
@@ -19,7 +19,7 @@ Neutral, calm, blue accent. The default: use it unless a product needs its own l
 
 ### studio
 
-Kit: Studio. Calm product UI: compact controls, tighter rows, small corners. Values of existing Core tokens only, never new names.
+Kit: Studio. A precise tool for long working days: small text, tight rows, crisp corners, clear lines and white panels on cool grey. Values of existing Core tokens only, never new names.
 
 - Tokens: `kits/studio/kit.tokens.json`
 - Kit components: `kits/studio/src` (Storybook https://unison-ds-storybook.pages.dev/?globals=kit:studio)
@@ -31,25 +31,65 @@ Kit: Studio. Calm product UI: compact controls, tighter rows, small corners. Val
 | `color.accent.hover` | oklch(0.48 0.0782 195) | oklch(0.48 0.0782 195) |
 | `color.accent.pressed` | oklch(0.418 0.0683 195) | oklch(0.418 0.0683 195) |
 | `color.accent.subtle` | oklch(0.985 0.008 195) | oklch(0.262 0.036 195) |
+| `color.border.card` | oklch(0.338 0.0074 255 / 0.16) | oklch(0.9 0.02 260 / 0.14) |
+| `color.border.default` | oklch(0.862 0.0066 255) | `(Core)` |
+| `color.border.divider` | oklch(0.338 0.0074 255 / 0.1) | oklch(0.9 0.02 260 / 0.09) |
 | `color.border.focus` | oklch(0.555 0.0902 195) | oklch(0.774 0.082 195) |
-| `color.data.1` | oklch(0.555 0.0902 195) | oklch(0.774 0.082 195) |
+| `color.border.subtle` | oklch(0.918 0.0041 255) | `(Core)` |
+| `color.content.tertiary` | oklch(0.48 0.0108 255) | `(Core)` |
+| `color.data.1` | oklch(0.64 0.1 195) | oklch(0.555 0.0902 195) |
 | `color.data.2` | oklch(0.555 0.147 252) | oklch(0.774 0.1127 252) |
+| `color.surface.canvas` | oklch(0.962 0.0019 255) | `(Core)` |
+| `color.surface.subtle` | oklch(0.962 0.0019 255) | `(Core)` |
+| `color.surface.sunken` | oklch(0.918 0.0041 255) | `(Core)` |
 | `control.height.lg` | 40px | 40px |
 | `control.height.md` | 32px | 32px |
 | `control.height.sm` | 28px | 28px |
 | `control.padding-inline.lg` | 16px | 16px |
 | `control.padding-inline.md` | 12px | 12px |
 | `control.padding-inline.sm` | 8px | 8px |
-| `radius.lg` | 8px | 8px |
-| `radius.md` | 6px | 6px |
-| `radius.sm` | 4px | 4px |
-| `radius.xl` | 12px | 12px |
+| `font.size.2xl` | 18px | 18px |
+| `font.size.3xl` | 20px | 20px |
+| `font.size.4xl` | 24px | 24px |
+| `font.size.5xl` | 30px | 30px |
+| `font.size.6xl` | 36px | 36px |
+| `font.size.7xl` | 48px | 48px |
+| `font.size.lg` | 15px | 15px |
+| `font.size.md` | 13px | 13px |
+| `font.size.xl` | 16px | 16px |
+| `radius.lg` | 6px | 6px |
+| `radius.md` | 4px | 4px |
+| `radius.sm` | 2px | 2px |
+| `radius.xl` | 8px | 8px |
+| `shape.badge` | 2px | 2px |
+| `shape.button` | 4px | 4px |
+| `shape.card` | 6px | 6px |
+| `shape.check` | 2px | 2px |
+| `shape.chip` | 2px | 2px |
+| `shape.dialog` | 8px | 8px |
+| `shape.field` | 4px | 4px |
+| `shape.item` | 2px | 2px |
+| `shape.menu` | 6px | 6px |
+| `shape.message` | 6px | 6px |
+| `shape.nav` | 4px | 4px |
+| `shape.options` | 4px | 4px |
+| `shape.tab` | 2px | 2px |
+| `shape.tag` | 2px | 2px |
+| `shape.tooltip` | 2px | 2px |
 | `table.cell-padding-inline` | 12px | 12px |
-| `table.row-height` | 36px | 36px |
+| `table.row-height` | 32px | 32px |
+| `text.body` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":400,"lineHeight":1.5,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":400,"lineHeight":1.5,"letterSpacing":{"value":0,"unit":"rem"}}` |
+| `text.body-lg` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":15,"unit":"px"},"fontWeight":400,"lineHeight":1.65,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":15,"unit":"px"},"fontWeight":400,"lineHeight":1.65,"letterSpacing":{"value":0,"unit":"rem"}}` |
+| `text.display` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":36,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":36,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
+| `text.heading-1` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":30,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":30,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
+| `text.heading-2` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":20,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":20,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
+| `text.heading-3` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |
+| `text.label` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |
+| `text.numeric` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":13,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |
 
 ### editorial
 
-Kit: Editorial. Marketing and reading: larger type, roomy controls, round corners. Values of existing Core tokens only, never new names.
+Kit: Editorial. For reading and for telling a story: serif titles, warm paper, pill buttons, big type and a lot of room. Values of existing Core tokens only, never new names.
 
 - Tokens: `kits/editorial/kit.tokens.json`
 - Kit components: `kits/editorial/src` (Storybook https://unison-ds-storybook.pages.dev/?globals=kit:editorial)
@@ -61,22 +101,48 @@ Kit: Editorial. Marketing and reading: larger type, roomy controls, round corner
 | `color.accent.hover` | oklch(0.48 0.1312 45) | oklch(0.48 0.1312 45) |
 | `color.accent.pressed` | oklch(0.418 0.1147 45) | oklch(0.418 0.1147 45) |
 | `color.accent.subtle` | oklch(0.985 0.0075 45) | oklch(0.262 0.0576 45) |
-| `color.border.default` | oklch(0.862 0.0248 75) | `(Core)` |
+| `color.border.card` | oklch(0.338 0.0279 75 / 0.1) | oklch(0.9 0.02 70 / 0.08) |
+| `color.border.default` | oklch(0.862 0.0248 75) | oklch(0.37 0.018 62) |
+| `color.border.divider` | oklch(0.338 0.0279 75 / 0.08) | oklch(0.9 0.02 70 / 0.055) |
 | `color.border.focus` | oklch(0.555 0.1514 45) | oklch(0.774 0.1312 45) |
-| `color.border.strong` | oklch(0.555 0.0441 75) | `(Core)` |
-| `color.border.subtle` | oklch(0.918 0.0153 75) | `(Core)` |
-| `color.content.tertiary` | oklch(0.48 0.0108 255) | `(Core)` |
-| `color.data.1` | oklch(0.555 0.1514 45) | oklch(0.774 0.1312 45) |
+| `color.border.strong` | oklch(0.555 0.0441 75) | oklch(0.6 0.0198 62) |
+| `color.border.subtle` | oklch(0.918 0.0153 75) | oklch(0.318 0.0162 62) |
+| `color.chart.grid` | `(Core)` | oklch(0.318 0.0162 62) |
+| `color.chart.track` | `(Core)` | oklch(0.318 0.0162 62) |
+| `color.content.disabled` | `(Core)` | oklch(0.5 0.018 62) |
+| `color.content.inverse` | oklch(0.985 0.0036 75) | oklch(0.205 0.0117 62) |
+| `color.content.primary` | oklch(0.262 0.0162 75) | oklch(0.95 0.0045 62) |
+| `color.content.secondary` | oklch(0.418 0.0351 75) | oklch(0.82 0.0117 62) |
+| `color.content.tertiary` | oklch(0.48 0.0405 75) | oklch(0.725 0.0162 62) |
+| `color.data.1` | oklch(0.64 0.16 45) | oklch(0.555 0.1514 45) |
 | `color.data.3` | oklch(0.555 0.147 252) | oklch(0.774 0.1127 252) |
-| `color.surface.base` | oklch(0.985 0.0036 75) | `(Core)` |
-| `color.surface.subtle` | oklch(0.962 0.0072 75) | `(Core)` |
-| `color.surface.sunken` | oklch(0.918 0.0153 75) | `(Core)` |
+| `color.ink.200` | `(Core)` | oklch(0.82 0.0117 62) |
+| `color.ink.300` | `(Core)` | oklch(0.725 0.0162 62) |
+| `color.ink.400` | `(Core)` | oklch(0.6 0.0198 62) |
+| `color.ink.50` | `(Core)` | oklch(0.95 0.0045 62) |
+| `color.ink.500` | `(Core)` | oklch(0.5 0.018 62) |
+| `color.ink.600` | `(Core)` | oklch(0.37 0.018 62) |
+| `color.ink.700` | `(Core)` | oklch(0.318 0.0162 62) |
+| `color.ink.750` | `(Core)` | oklch(0.285 0.0153 62) |
+| `color.ink.800` | `(Core)` | oklch(0.262 0.0144 62) |
+| `color.ink.850` | `(Core)` | oklch(0.24 0.0135 62) |
+| `color.ink.900` | `(Core)` | oklch(0.205 0.0117 62) |
+| `color.ink.950` | `(Core)` | oklch(0.175 0.0099 62) |
+| `color.surface.base` | oklch(0.985 0.0036 75) | oklch(0.205 0.0117 62) |
+| `color.surface.canvas` | oklch(0.962 0.0072 75) | oklch(0.205 0.0117 62) |
+| `color.surface.inverse` | oklch(0.338 0.0279 75) | oklch(0.95 0.0045 62) |
+| `color.surface.overlay` | `(Core)` | oklch(0.285 0.0153 62) |
+| `color.surface.raised` | oklch(0.985 0.0036 75) | oklch(0.24 0.0135 62) |
+| `color.surface.subtle` | oklch(0.962 0.0072 75) | oklch(0.262 0.0144 62) |
+| `color.surface.sunken` | oklch(0.918 0.0153 75) | oklch(0.175 0.0099 62) |
 | `control.height.lg` | 56px | 56px |
 | `control.height.md` | 44px | 44px |
 | `control.height.sm` | 36px | 36px |
 | `control.padding-inline.lg` | 28px | 28px |
 | `control.padding-inline.md` | 20px | 20px |
 | `control.padding-inline.sm` | 16px | 16px |
+| `font.family.display` | `["Newsreader","Georgia","serif"]` | `["Newsreader","Georgia","serif"]` |
+| `font.letter-spacing.tight` | -0.03rem | -0.03rem |
 | `font.size.2xl` | 26px | 26px |
 | `font.size.3xl` | 32px | 32px |
 | `font.size.4xl` | 40px | 40px |
@@ -90,11 +156,26 @@ Kit: Editorial. Marketing and reading: larger type, roomy controls, round corner
 | `radius.md` | 12px | 12px |
 | `radius.sm` | 8px | 8px |
 | `radius.xl` | 28px | 28px |
+| `shape.button` | 9999px | 9999px |
+| `shape.card` | 20px | 20px |
+| `shape.check` | 8px | 8px |
+| `shape.dialog` | 28px | 28px |
+| `shape.field` | 12px | 12px |
+| `shape.item` | 8px | 8px |
+| `shape.menu` | 20px | 20px |
+| `shape.message` | 20px | 20px |
+| `shape.nav` | 9999px | 9999px |
+| `shape.options` | 12px | 12px |
+| `shape.tab` | 9999px | 9999px |
+| `shape.tag` | 9999px | 9999px |
+| `shape.tooltip` | 8px | 8px |
+| `table.cell-padding-inline` | 20px | 20px |
+| `table.row-height` | 60px | 60px |
 | `text.body` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":400,"lineHeight":1.5,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":400,"lineHeight":1.5,"letterSpacing":{"value":0,"unit":"rem"}}` |
 | `text.body-lg` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":18,"unit":"px"},"fontWeight":400,"lineHeight":1.65,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":18,"unit":"px"},"fontWeight":400,"lineHeight":1.65,"letterSpacing":{"value":0,"unit":"rem"}}` |
-| `text.display` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":68,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":68,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
-| `text.heading-1` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":52,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":52,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
-| `text.heading-2` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":32,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.02,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":32,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.02,"unit":"rem"}}` |
+| `text.display` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":68,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.03,"unit":"rem"}}` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":68,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.03,"unit":"rem"}}` |
+| `text.heading-1` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":52,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.03,"unit":"rem"}}` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":52,"unit":"px"},"fontWeight":600,"lineHeight":1.15,"letterSpacing":{"value":-0.03,"unit":"rem"}}` |
+| `text.heading-2` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":32,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.03,"unit":"rem"}}` | `{"fontFamily":["Newsreader","Georgia","serif"],"fontSize":{"value":32,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":-0.03,"unit":"rem"}}` |
 | `text.heading-3` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":22,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":22,"unit":"px"},"fontWeight":600,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |
 | `text.label` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |
 | `text.numeric` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` | `{"fontFamily":["Inter","ui-sans-serif","system-ui","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":500,"lineHeight":1.3,"letterSpacing":{"value":0,"unit":"rem"}}` |

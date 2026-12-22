@@ -128,6 +128,96 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 | --- | --- | --- | --- |
 | `radius.full` | `--un-radius-full` | `9999px` |  |
 
+## shape.button
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.button` | `--un-shape-button` | `{radius.md}` | Buttons and icon buttons. |
+
+## shape.field
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.field` | `--un-shape-field` | `{radius.md}` | Inputs and selects. |
+
+## shape.chip
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.chip` | `--un-shape-chip` | `{radius.full}` | Chips: filters and chosen values. |
+
+## shape.tag
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.tag` | `--un-shape-tag` | `{radius.sm}` | Tags: quiet keywords. |
+
+## shape.check
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.check` | `--un-shape-check` | `{radius.sm}` | Checkboxes. |
+
+## shape.card
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.card` | `--un-shape-card` | `{radius.lg}` | Cards and tables. |
+
+## shape.dialog
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.dialog` | `--un-shape-dialog` | `{radius.xl}` | Dialogs and bottom sheets. |
+
+## shape.menu
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.menu` | `--un-shape-menu` | `{radius.lg}` | Menus and popovers. |
+
+## shape.options
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.options` | `--un-shape-options` | `{radius.md}` | The list a select opens. |
+
+## shape.item
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.item` | `--un-shape-item` | `{radius.sm}` | One row in a menu or a list. |
+
+## shape.tab
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.tab` | `--un-shape-tab` | `{radius.sm}` | Tabs and segmented controls. |
+
+## shape.nav
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.nav` | `--un-shape-nav` | `{radius.md}` | Links of a sidebar. |
+
+## shape.badge
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.badge` | `--un-shape-badge` | `{radius.full}` | Badges. |
+
+## shape.message
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.message` | `--un-shape-message` | `{radius.lg}` | Callouts and toasts. |
+
+## shape.tooltip
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `shape.tooltip` | `--un-shape-tooltip` | `{radius.sm}` | Tooltips. |
+
 ## border.width
 
 | Token | CSS variable | Light value | Note |
@@ -139,6 +229,7 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
+| `control.height.xs` | `--un-control-height-xs` | `24px` | Small helpers inside another part: the clear button of a field, a tag. Give it a bigger touch area. |
 | `control.height.sm` | `--un-control-height-sm` | `32px` |  |
 | `control.height.md` | `--un-control-height-md` | `40px` |  |
 | `control.height.lg` | `--un-control-height-lg` | `48px` |  |
@@ -168,6 +259,30 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
 | `table.cell-padding-inline` | `--un-table-cell-padding-inline` | `16px` |  |
+
+## chart.height
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `chart.height.sm` | `--un-chart-height-sm` | `120px` |  |
+| `chart.height.md` | `--un-chart-height-md` | `184px` |  |
+| `chart.height.lg` | `--un-chart-height-lg` | `240px` |  |
+
+## chart.bar
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `chart.bar.max-width` | `--un-chart-bar-max-width` | `28px` |  |
+| `chart.bar.min-width` | `--un-chart-bar-min-width` | `4px` |  |
+| `chart.bar.gap` | `--un-chart-bar-gap` | `2px` |  |
+
+## chart.glow
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `chart.glow.blur` | `--un-chart-glow-blur` | `10px` |  |
+| `chart.glow.offset` | `--un-chart-glow-offset` | `6px` |  |
+| `chart.glow.strength` | `--un-chart-glow-strength` | `0.32` | How much of the series colour the glow under a bar carries (0 to 1). |
 
 ## icon.size
 
@@ -488,7 +603,13 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
-| `hover.lift` | `--un-hover-lift` | `3px` | Lift on hover for clickable cards, pointer devices only. Buttons use press.scale instead. |
+| `hover.lift` | `--un-hover-lift` | `1px` | Lift on hover for clickable cards, pointer devices only. The softer, bigger shadow does the rest. Buttons use press.scale instead. |
+
+## hover.nudge
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `hover.nudge` | `--un-hover-nudge` | `3px` | How far an arrow moves toward where it leads, on hover. |
 
 ## enter.scale
 
@@ -578,6 +699,7 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
+| `color.surface.canvas` | `--un-color-surface-canvas` | `{color.neutral.50}` | The page behind cards. Cards (surface.raised) read by tone on it. |
 | `color.surface.base` | `--un-color-surface-base` | `{color.white}` |  |
 | `color.surface.subtle` | `--un-color-surface-subtle` | `{color.neutral.50}` |  |
 | `color.surface.raised` | `--un-color-surface-raised` | `{color.white}` |  |
@@ -600,6 +722,8 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
+| `color.border.card` | `--un-color-border-card` | `oklch(33.8% 0.0074 255 / 0.09)` | The soft edge of a card, table, menu or panel. See-through, so it blends on every layer. |
+| `color.border.divider` | `--un-color-border-divider` | `oklch(33.8% 0.0074 255 / 0.06)` | A line inside a card, between rows or groups. Always fainter than the edge around it. |
 | `color.border.subtle` | `--un-color-border-subtle` | `{color.neutral.100}` |  |
 | `color.border.default` | `--un-color-border-default` | `{color.neutral.200}` |  |
 | `color.border.strong` | `--un-color-border-strong` | `{color.neutral.500}` |  |
@@ -650,11 +774,18 @@ Use the CSS variable in code and the same path in Figma. Never use a primitive (
 | Token | CSS variable | Light value | Note |
 | --- | --- | --- | --- |
 | `color.data.1` | `--un-color-data-1` | `{color.blue.600}` |  |
-| `color.data.2` | `--un-color-data-2` | `{color.teal.600}` |  |
+| `color.data.2` | `--un-color-data-2` | `{color.teal.500}` |  |
 | `color.data.3` | `--un-color-data-3` | `{color.orange.500}` |  |
-| `color.data.4` | `--un-color-data-4` | `{color.violet.600}` |  |
-| `color.data.5` | `--un-color-data-5` | `{color.green.600}` |  |
-| `color.data.6` | `--un-color-data-6` | `{color.sand.600}` |  |
+| `color.data.4` | `--un-color-data-4` | `{color.amber.700}` |  |
+| `color.data.5` | `--un-color-data-5` | `{color.violet.500}` |  |
+| `color.data.6` | `--un-color-data-6` | `{color.green.500}` |  |
+
+## color.chart
+
+| Token | CSS variable | Light value | Note |
+| --- | --- | --- | --- |
+| `color.chart.grid` | `--un-color-chart-grid` | `{color.neutral.100}` | Gridlines in a chart plot. |
+| `color.chart.track` | `--un-color-chart-track` | `{color.neutral.100}` | The empty part of a progress or segmented track. |
 
 ## color.shadow
 

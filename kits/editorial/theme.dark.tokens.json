@@ -1,10 +1,32 @@
 {
-  "$description": "Kit: Editorial, dark theme. The same warm accent on the Core dark layers.",
+  "$description": "Kit: Editorial, dark theme. The Core dark layers in a warm tone, with the same accent.",
   "color": {
     "$type": "color",
     "border": {
       "focus": {
         "$value": "{color.orange.400}"
+      },
+      "card": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.02,
+            70
+          ],
+          "alpha": 0.08
+        }
+      },
+      "divider": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.02,
+            70
+          ],
+          "alpha": 0.055
+        }
       }
     },
     "accent": {
@@ -26,10 +48,132 @@
     },
     "data": {
       "1": {
-        "$value": "{color.orange.400}"
+        "$value": "{color.orange.600}"
       },
       "3": {
         "$value": "{color.blue.400}"
+      }
+    },
+    "ink": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.95,
+            0.0045,
+            62
+          ]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.82,
+            0.0117,
+            62
+          ]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.725,
+            0.0162,
+            62
+          ]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.6,
+            0.0198,
+            62
+          ]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.018,
+            62
+          ]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.37,
+            0.018,
+            62
+          ]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.318,
+            0.0162,
+            62
+          ]
+        }
+      },
+      "750": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.285,
+            0.0153,
+            62
+          ]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.262,
+            0.0144,
+            62
+          ]
+        }
+      },
+      "850": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.24,
+            0.0135,
+            62
+          ]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.205,
+            0.0117,
+            62
+          ]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.175,
+            0.0099,
+            62
+          ]
+        }
       }
     }
   }

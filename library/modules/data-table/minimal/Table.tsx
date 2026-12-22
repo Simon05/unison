@@ -52,9 +52,10 @@ export function MinimalTable<T>({ caption, columns, rows, rowKey, footer, state 
       const dy = was - r.getBoundingClientRect().top;
       if (!dy) continue;
       r.getAnimations().forEach((a) => a.cancel());
+      const toMs = (v: string) => parseFloat(v) * (/ms\s*$/.test(v) ? 1 : 1000); // a built site writes 280ms as .28s
       const dur = getComputedStyle(r).getPropertyValue('--un-duration-layout').trim() || '280ms';
       const ease = getComputedStyle(r).getPropertyValue('--un-ease-out').trim();
-      r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: parseFloat(dur), easing: ease || 'ease-out' });
+      r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: toMs(dur), easing: ease || 'ease-out' });
     }
     before.current.clear();
   }, [sorted]);

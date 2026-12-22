@@ -18,6 +18,8 @@ If `pnpm check` says the contrast is too low, use a darker step. Do not change t
 2. Import its weights in `packages/tokens/fonts.css`.
 3. Put its name first in `font.family` in `tokens/core/typography.tokens.json`.
 
+Titles use `font.family.display`. In Core it is the same font as the text. A kit can give titles their own font, as Editorial does.
+
 If you change Inter, also change the three preload lines in `apps/library/src/lib/fonts.ts`.
 
 ## Add a kit
@@ -53,7 +55,7 @@ Then run `pnpm install`, `pnpm tokens`, `pnpm check` and `pnpm build`. Replace t
 
 | You do not want | Delete | And |
 | --- | --- | --- |
-| An example kit | `kits/<id>/` | Its lines in `tokens/resolver.json`, under `kit` and `kitTheme`. For the Library dashboard, also its name in `library/pages/dashboard/overview/meta.json` |
+| An example kit | `kits/<id>/` | Its lines in `tokens/resolver.json`, under `kit` and `kitTheme`. |
 | The docs site | `apps/portal/` | The `portal` scripts in `package.json` |
 | A Library piece | Its folder in `library/` | Dashboard needs `sidebar/labelled-sections` |
 | The agent plugin | Nothing | Do not install it. The check still uses its rules |

@@ -29,7 +29,7 @@
   margin-block-start: var(--un-space-1);
   padding: 0;
   border: 1px solid var(--un-color-border-strong);
-  border-radius: var(--un-radius-sm);
+  border-radius: var(--un-shape-check);
   background-color: var(--un-color-surface-raised);
   color: var(--un-color-content-on-accent);
   cursor: inherit;

@@ -1,0 +1,2 @@
+.un-textarea { align-items: flex-start; padding-block: calc(var(--un-space-2) - var(--un-border-width-default)); }
+.un-textarea__input { block-size: auto; resize: none; overflow-y: hidden; min-block-size: 1lh; display: block; }

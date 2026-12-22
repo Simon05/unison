@@ -1,12 +1,15 @@
 {
   "name": "@unison/pieces",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "description": "Library pieces: source only. The site that shows them is apps/library.",
-  "scripts": { "typecheck": "tsc -p ." },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@unison/core": "workspace:*",
     "@unison/icons": "workspace:*",
     "@unison/tokens": "workspace:*",

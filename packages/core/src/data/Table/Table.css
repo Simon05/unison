@@ -2,8 +2,8 @@
   box-sizing: border-box;
   inline-size: 100%;
   overflow: auto;
-  border: 1px solid var(--un-color-border-subtle);
-  border-radius: var(--un-radius-lg);
+  border: 1px solid var(--un-color-border-card);
+  border-radius: var(--un-shape-card);
   background-color: var(--un-color-surface-raised);
 }
 .un-table-wrap[data-sticky] { max-block-size: var(--_max-h, calc(var(--un-space-32) * 3)); }
@@ -38,7 +38,7 @@
   padding-inline: var(--un-table-cell-padding-inline);
   text-align: start;
   vertical-align: middle;
-  border-block-end: 1px solid var(--un-color-border-subtle);
+  border-block-end: 1px solid var(--un-color-border-divider);
 }
 .un-table__th {
   background-color: var(--un-color-surface-subtle);

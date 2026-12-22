@@ -57,10 +57,12 @@ function lintCss(where, text, exceptions) {
     const l = line.trim();
     if (!l || /^@(media|container|supports)/.test(l)) return;
     const isLocal = /^--[\w-]+\s*:/.test(l);
-    if (isLocal && !/var\(--un-/.test(l) && !allowed(l)) fail(at, `local token must point to a Unison token: ${l}`);
+    // A local may also be worked out from other locals, or be a plain switch (0, 1, an alignment). Raw sizes and colours are caught below.
+    const derived = /var\(--_/.test(l) || /:\s*(0|1|flex-start|center|none)\s*;/.test(l);
+    if (isLocal && !/var\(--un-/.test(l) && !derived && !allowed(l)) fail(at, `local token must point to a Unison token: ${l}`);
     if (allowed(l)) return;
     if (/#[0-9a-f]{3,8}\b/i.test(l) || /\b(rgba?|hsla?|oklch|oklab|lab|lch|color)\(/.test(l)) fail(at, `raw colour, use a color.* token: ${l}`);
-    if (/(?<![\w.-])\d*\.?\d+(px|rem)\b/.test(l)) fail(at, `raw size, use a space, size or radius token: ${l}`);
+    if (/(?<![\w.-])(?!0(?:px|rem)\b)\d*\.?\d+(px|rem)\b/.test(l)) fail(at, `raw size, use a space, size or radius token: ${l}`);
     if (/(?<![\w.#-])(?!0+(?:ms|s)\b)\d*\.?\d+(ms|s)\b/.test(l)) fail(at, `raw duration, use a duration.* token: ${l}`);
     if (/cubic-bezier\(|\bease-in\b(?!-out)/.test(l)) fail(at, `raw or ease-in curve, use an ease.* token: ${l}`);
     if (/place-items:\s*center/.test(l) && /cursor:\s*pointer/.test(l) && !/padding/.test(l)) fail(at, `a round or square icon button needs padding: 0, or the browser's own padding pushes the icon off centre: ${l}`);

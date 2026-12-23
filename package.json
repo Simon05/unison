@@ -23,6 +23,7 @@
     "new-kit": "node scripts/new-kit.mjs",
     "new-app": "node plugins/unison/scripts/new-app.mjs",
     "release": "node scripts/release.mjs",
+    "test:projects": "node scripts/test-projects.mjs",
     "doctor": "node scripts/doctor.mjs"
   }
 }

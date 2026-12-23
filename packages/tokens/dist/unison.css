@@ -373,6 +373,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
+    color-scheme: dark;
     --un-color-surface-canvas: var(--un-color-ink-900);
     --un-color-surface-base: var(--un-color-ink-900);
     --un-color-surface-subtle: var(--un-color-ink-800);
@@ -717,6 +718,17 @@
     --un-color-chart-grid: var(--un-color-ink-700);
     --un-color-chart-track: var(--un-color-ink-700);
   }
+}
+
+[data-density="compact"] {
+  --un-control-height-sm: 28px;
+  --un-control-height-md: 32px;
+  --un-control-height-lg: 40px;
+  --un-control-padding-inline-sm: 8px;
+  --un-control-padding-inline-md: 12px;
+  --un-control-padding-inline-lg: 16px;
+  --un-table-row-height: 32px;
+  --un-table-cell-padding-inline: 12px;
 }
 
 :lang(ar) {

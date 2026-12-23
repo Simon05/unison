@@ -7,8 +7,9 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PLUGIN = join(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(PLUGIN, 'manifest.json'), 'utf8'));
+// In a project the list sits next to this folder, in the plugin one level higher.
+const HERE = dirname(fileURLToPath(import.meta.url));
+const manifest = JSON.parse(readFileSync(['..', '../..'].map((p) => join(HERE, p, 'manifest.json')).find((p) => existsSync(p)), 'utf8'));
 const cwd = process.cwd();
 const EXT = new Set(['.css', '.scss', '.tsx', '.jsx', '.ts', '.js', '.html', '.vue', '.svelte', '.astro', '.mdx']);
 const SKIP = new Set(['node_modules', 'dist', 'build', '.next', '.astro', 'storybook-static', '.git', 'coverage', 'out']);
@@ -41,6 +42,8 @@ const walk = (p) => {
   if (!existsSync(abs)) return;
   const st = statSync(abs);
   if (st.isDirectory()) { for (const f of readdirSync(abs)) if (!SKIP.has(f)) walk(join(p, f)); }
+  // The brand file gives names their values, so fixed values belong there.
+  else if (/brand[\\/]brand\.css$/.test(abs)) return;
   else if (EXT.has(extname(abs)) && !/\.(stories|test|spec)\./.test(abs) && !abs.endsWith('.d.ts')) files.push(abs);
 };
 roots.forEach(walk);

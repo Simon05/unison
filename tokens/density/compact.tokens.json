@@ -1,0 +1,61 @@
+{
+  "$description": "Compact sizes for screens with a lot of data: 32px controls and 32px rows. Switch them on with data-density=\"compact\", on a page or on a part of it. No kit needed.",
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "sm": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-inline": {
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "table": {
+    "$type": "dimension",
+    "row-height": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "cell-padding-inline": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  }
+}

@@ -170,6 +170,7 @@ for (const [kit, byTheme] of Object.entries(kitThemes)) {
   if (!kits[kit]) err(`kitTheme: unknown kit "${kit}"`);
   for (const theme of Object.keys(byTheme)) if (!themes[theme]) err(`kitTheme ${kit}: unknown theme "${theme}"`);
 }
+const densities = resolver.modifiers.density?.contexts ?? {};
 const contrast = {};
 const resolved = {};
 for (const theme of Object.keys(themes)) {
@@ -205,15 +206,18 @@ for (const name of otherThemes) {
   const m = full(name);
   const b = block(`[data-theme="${name}"]`, themes[name], m);
   out += '\n' + b.replace('{\n', `{\n  color-scheme: ${name};\n`);
-  out += `\n@media (prefers-color-scheme: ${name}) {\n` + block(`  :root:not([data-theme])`, themes[name], m).replace(/^/gm, '  ').trimEnd() + '\n}\n';
+  out += `\n@media (prefers-color-scheme: ${name}) {\n` + block(`  :root:not([data-theme])`, themes[name], m).replace('{\n', `{\n  color-scheme: ${name};\n`).replace(/^/gm, '  ').trimEnd() + '\n}\n';
+}
+// Tokens that point at a changed one are written again, so a kit also works on a part of a page and not only on <html>.
+function follow(over, map) {
+  const reaches = (t) => { const m = typeof t.value === 'string' && t.value.match(ALIAS); return Boolean(m) && (over.has(m[1]) || reaches(map.get(m[1]))); };
+  for (const t of base.values()) if (!over.has(t.path.join('.')) && reaches(t)) over.set(t.path.join('.'), t);
 }
 for (const [kit, files] of Object.entries(kits)) {
   if (!files.length) continue;
   const over = load(files, { mayAdd: true, base: new Map() });
-  // Tokens that point at a changed one are written again, so a kit also works on a part of a page and not only on <html>.
   const map = full(lightName, files);
-  const reaches = (t) => { const m = typeof t.value === 'string' && t.value.match(ALIAS); return Boolean(m) && (over.has(m[1]) || reaches(map.get(m[1]))); };
-  for (const t of base.values()) if (!over.has(t.path.join('.')) && reaches(t)) over.set(t.path.join('.'), t);
+  follow(over, map);
   out += '\n' + (block(`[data-kit="${kit}"]`, over, map) || `/* kit ${kit}: no overrides yet */\n`);
   for (const [theme, themeFiles] of Object.entries(kitThemes[kit] ?? {})) {
     const t = load(themeFiles, { mayAdd: true, base: new Map() });
@@ -227,6 +231,14 @@ for (const [kit, files] of Object.entries(kits)) {
     // The system setting decides only when the page itself sets no theme, as for the core themes.
     out += `\n@media (prefers-color-scheme: ${theme}) {\n` + block(`  :root[data-kit="${kit}"]:not([data-theme]), :where(:root:not([data-theme])) [data-kit="${kit}"]:not([data-theme])`, t, lightMap).replace(/^/gm, '  ').trimEnd() + '\n}\n';
   }
+}
+// Sizes that work with every kit. They come after the kits, so what the page asks for wins.
+for (const [density, files] of Object.entries(densities)) {
+  if (!files.length) continue;
+  const over = load(files, { mayAdd: true, base: new Map() });
+  const map = full(lightName, files);
+  follow(over, map);
+  out += '\n' + block(`[data-density="${density}"]`, over, map);
 }
 // Script: Arabic swaps families and line-heights, removes letter-spacing.
 const lh = ['tight', 'snug', 'normal', 'relaxed'].map(k => `  --${PREFIX}-font-line-height-${k}: var(--${PREFIX}-font-line-height-arabic-${k});`).join('\n');

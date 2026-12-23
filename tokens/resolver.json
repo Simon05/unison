@@ -51,6 +51,16 @@
           ]
         }
       }
+    },
+    "density": {
+      "$description": "Sizes for screens with a lot of data. Any kit, any project: data-density=\"compact\".",
+      "default": "comfortable",
+      "contexts": {
+        "comfortable": [],
+        "compact": [
+          "density/compact.tokens.json"
+        ]
+      }
     }
   }
 }

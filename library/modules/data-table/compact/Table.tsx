@@ -33,19 +33,19 @@ export function CompactTable<T>({ label, columns, rows, rowKey, pageSize = 20, s
   const shown = rows.slice(from, from + pageSize);
   const range = labels.range ?? ((a, b, n) => `${a}–${b} of ${n}`);
   return (
-    <div className="ct-card" data-paged={paged || undefined} data-fixed={rows.length > pageSize || undefined}>
-      {toolbar && <div className="ct-toolbar">{toolbar}</div>}
-      <div className="ct-scroll" ref={scroll} tabIndex={0} role="region" aria-label={label}>
-        <table className="ct">
+    <div className="dtc-card" data-paged={paged || undefined} data-fixed={rows.length > pageSize || undefined}>
+      {toolbar && <div className="dtc-toolbar">{toolbar}</div>}
+      <div className="dtc-scroll" ref={scroll} tabIndex={0} role="region" aria-label={label}>
+        <table className="dtc">
           <thead>
             <tr>{columns.map((c) => <th key={c.id} scope="col" data-align={c.align} data-hide={c.hideBelow}>{c.header}</th>)}</tr>
           </thead>
           <tbody key={page} aria-busy={state === 'loading' || undefined}>
             {state === 'loading' && Array.from({ length: 12 }, (_, i) => (
-              <tr key={i} aria-hidden="true" className="ct-skeleton">{columns.map((c) => <td key={c.id} data-align={c.align} data-hide={c.hideBelow}><span /></td>)}</tr>
+              <tr key={i} aria-hidden="true" className="dtc-skeleton">{columns.map((c) => <td key={c.id} data-align={c.align} data-hide={c.hideBelow}><span /></td>)}</tr>
             ))}
-            {state === 'empty' && <tr><td colSpan={columns.length} className="ct-message">{labels.empty ?? 'No rows yet.'}</td></tr>}
-            {state === 'error' && <tr><td colSpan={columns.length} className="ct-message ct-error" role="alert"><span>{labels.error ?? 'Could not load.'}</span>{onRetry && <button type="button" className="ct-retry" onClick={onRetry}>{labels.retry ?? 'Try again'}</button>}</td></tr>}
+            {state === 'empty' && <tr><td colSpan={columns.length} className="dtc-message">{labels.empty ?? 'No rows yet.'}</td></tr>}
+            {state === 'error' && <tr><td colSpan={columns.length} className="dtc-message dtc-error" role="alert"><span>{labels.error ?? 'Could not load.'}</span>{onRetry && <button type="button" className="dtc-retry" onClick={onRetry}>{labels.retry ?? 'Try again'}</button>}</td></tr>}
             {state === 'data' && shown.map((r, i) => (
               <tr key={rowKey(r)} style={{ '--i': Math.min(i, 12) } as CSSProperties}>
                 {columns.map((c) => <td key={c.id} data-align={c.align} data-hide={c.hideBelow}>{c.cell(r, i)}</td>)}
@@ -55,9 +55,9 @@ export function CompactTable<T>({ label, columns, rows, rowKey, pageSize = 20, s
         </table>
       </div>
       {state === 'data' && rows.length > pageSize && (
-        <div className="ct-foot">
+        <div className="dtc-foot">
           <span aria-live="polite">{range(from + 1, Math.min(from + pageSize, rows.length), rows.length)}</span>
-          <div className="ct-pager">
+          <div className="dtc-pager">
             <button type="button" aria-label={labels.prev ?? 'Previous page'} aria-disabled={page === 0} onClick={() => go(page - 1)}>
               <Icon name="chevron-left" />
             </button>
@@ -67,7 +67,7 @@ export function CompactTable<T>({ label, columns, rows, rowKey, pageSize = 20, s
           </div>
         </div>
       )}
-      {state === 'loading' && <span className="ct-sr" role="status">{labels.loading ?? 'Loading'}</span>}
+      {state === 'loading' && <span className="dtc-sr" role="status">{labels.loading ?? 'Loading'}</span>}
     </div>
   );
 }
@@ -75,9 +75,9 @@ export function CompactTable<T>({ label, columns, rows, rowKey, pageSize = 20, s
 /** A percentage bar that says its number. tone: ok, warn, over. */
 export function Bar({ value, label, tone = 'ok' }: { value: number; label: string; tone?: 'ok' | 'warn' | 'over' }) {
   return (
-    <span className="ct-bar" data-tone={tone}>
-      <span className="ct-bar-track" aria-hidden="true"><span className="ct-bar-fill" style={{ inlineSize: `${Math.min(value, 100)}%` }} /></span>
-      <span className="ct-bar-num">{label}</span>
+    <span className="dtc-bar" data-tone={tone}>
+      <span className="dtc-bar-track" aria-hidden="true"><span className="dtc-bar-fill" style={{ inlineSize: `${Math.min(value, 100)}%` }} /></span>
+      <span className="dtc-bar-num">{label}</span>
     </span>
   );
 }

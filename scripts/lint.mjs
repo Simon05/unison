@@ -6,5 +6,5 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const paths = ['packages/core/src', 'packages/icons/src', ...readdirSync(join(ROOT, 'kits')).map((k) => `kits/${k}/src`)].filter((p) => existsSync(join(ROOT, p)));
-const r = spawnSync(process.execPath, [join(ROOT, 'plugins/unison/scripts/lint.mjs'), ...paths, '--errors'], { cwd: ROOT, stdio: 'inherit' });
+const r = spawnSync(process.execPath, [join(ROOT, 'plugins/unison/project/tools/lint.mjs'), ...paths, '--errors'], { cwd: ROOT, stdio: 'inherit' });
 process.exit(r.status ?? 1);

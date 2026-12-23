@@ -2,6 +2,7 @@
 
 An open design system you can take and make your own.
 One core of tokens and React components, many looks through small kits, and one check that keeps everything honest.
+Each project gets its own locked copy, and updates only when you ask.
 It comes with a pattern Library, a docs site and a plugin for AI agents. English and Arabic, light and dark.
 
 **Docs:** [unison-ds-docs.pages.dev](https://unison-ds-docs.pages.dev) · **Storybook:** [unison-ds-storybook.pages.dev](https://unison-ds-storybook.pages.dev) · **Library:** [unison-ds-library.pages.dev](https://unison-ds-library.pages.dev) · **Figma:** [download the file](https://github.com/Simon05/unison/releases/latest/download/Unison-Core-Components.fig)
@@ -10,25 +11,37 @@ It comes with a pattern Library, a docs site and a plugin for AI agents. English
 
 ## Start
 
-1. Press **Use this template** on GitHub, then clone your new repo.
-2. Install [Node 24](https://nodejs.org), then run `corepack enable`.
-3. In the folder, run:
+Install [Node 24](https://nodejs.org) and [Git](https://git-scm.com), then:
 
 ```bash
+corepack enable
+npx github:Simon05/unison my-app
+cd my-app
 pnpm install
-pnpm storybook
+pnpm dev
 ```
 
-The components open at http://localhost:6006. Each step with its expected output: [docs/getting-started.md](docs/getting-started.md).
+Your app opens at http://localhost:5173. It holds one version of Unison in a locked `unison/` folder. Everything else is yours.
 
-## Four commands
+| In your project | Does |
+| --- | --- |
+| Edit `src/brand/brand.css` | Your colours, fonts, sizes and corners |
+| `pnpm unison own Button` | Makes a copy of one component that only this project uses |
+| `pnpm unison add sidebar/two-level` | Brings in a part from the Library |
+| `pnpm unison update` | Moves to the newest version, and goes back by itself if the build fails |
+
+More: [Projects](https://unison-ds-docs.pages.dev/projects/).
+
+## Change the system itself
+
+Press **Use this template** on GitHub and clone your new repo. Then `pnpm install` and `pnpm storybook`. Step by step, with the output you should see: [docs/getting-started.md](docs/getting-started.md).
 
 | Command | Does |
 | --- | --- |
 | `pnpm storybook` | Opens the components |
 | `pnpm tokens` | Builds the CSS after you change a token |
 | `pnpm check` | Tests everything before you commit |
-| `pnpm new-app my-app` | Starts an app that uses Unison |
+| `pnpm release` | Puts out a version that projects can take |
 
 ## What is inside
 
@@ -38,7 +51,7 @@ The components open at http://localhost:6006. Each step with its expected output
 | Core components | 58 |
 | Example kits | 2 |
 | Library pieces | 6, in 21 variants |
-| Agent skills | 9 |
+| Agent skills | 10 |
 
 ## Docs
 

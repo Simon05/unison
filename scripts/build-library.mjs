@@ -77,6 +77,7 @@ function tokensIn(text) {
 }
 
 const pieces = [];
+const short = new Map(); // the name in front of a piece's classes, and the piece it belongs to
 for (const [kind, k] of Object.entries(KINDS)) {
   for (const pid of dirs(join(LIB, k.folder))) {
     const pdir = join(LIB, k.folder, pid);
@@ -132,6 +133,8 @@ for (const [kind, k] of Object.entries(KINDS)) {
         if (extname(f) === '.css') lintCss(`${vrel}/${f}`, text, exceptions);
         else if (/#[0-9a-f]{6}\b|cubic-bezier\(/i.test(stripComments(text))) fail(`${vrel}/${f}`, 'raw colour or curve in script; use tokens');
         if (isDemo) continue;
+        // A project can use two pieces at once, so two pieces never share a name for their styles.
+        if (f === 'styles.css') { const n = /^\.([a-z][a-z0-9]*)/m.exec(text)?.[1]; if (n && (short.get(n) ?? pid) !== pid) fail(`${vrel}/${f}`, `its classes start with "${n}", as in ${short.get(n)}. Choose another name`); short.set(n, pid); }
         used = used.concat(tokensIn(text));
         for (const m of text.matchAll(/(?:import|from)\s+['"]([^'"]+)['"]/g)) {
           const spec = m[1];

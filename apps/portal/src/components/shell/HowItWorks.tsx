@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Button, Dialog, DialogContent, DialogFooter, DialogTitle, DialogTrigger, Tabs } from '@unison/core';
 
-type Art = { idea?: ReactNode; core?: ReactNode; kits?: ReactNode; places?: ReactNode; checks?: ReactNode; claude?: ReactNode };
+type Art = { idea?: ReactNode; core?: ReactNode; kits?: ReactNode; places?: ReactNode; projects?: ReactNode; claude?: ReactNode };
 type Props = Art & { links: Record<string, { label: string; href: string }[]> };
 type Step = { id: keyof Art; tab: string; title: string; points: [string, string][]; think: string };
 
@@ -31,7 +31,7 @@ const STEPS: Step[] = [
     points: [
       ['Its own style', 'Its colours, fonts and shapes belong to it. Products are not meant to look the same.'],
       ['One place for it', 'That look is kept together in what we call a kit.'],
-      ['Better together', 'When Core improves, every product built on it can benefit.'],
+      ['Better together', 'When Core improves, every product built on it can take the new version.'],
     ],
     think: 'The front of the house: its own door, its own paint, its own garden.',
   },
@@ -44,19 +44,19 @@ const STEPS: Step[] = [
     think: 'Storybook is the shop for bricks and windows. The Library is full of ready-made rooms.',
   },
   {
-    id: 'checks', tab: 'Checks', title: 'Nothing drifts apart',
+    id: 'projects', tab: 'Projects', title: 'Each project stands on its own',
     points: [
-      ['What is checked', 'Colours, sizes, readable text, right to left and the rules.'],
-      ['When', 'Before a change goes in, with one command.'],
-      ['If something is off', 'The check fails and says what to fix.'],
+      ['Its own copy', 'A project carries one version of the system, locked, in its own folder.'],
+      ['Yours to change', 'Its colours, its screens and any part you want different live next to it.'],
+      ['Updates when you say so', 'If a new version does not fit, the project goes back by itself.'],
     ],
-    think: 'The building inspector. No house opens before it passes.',
+    think: 'Your own house, with your own key. The street can change, and nobody touches your kitchen without asking.',
   },
   {
     id: 'claude', tab: 'Claude', title: 'A helper who knows the rules',
     points: [
       ['Ask it to build', '“Start a small app for booking meeting rooms”'],
-      ['Ask it to change', '“Make the corners rounder in my kit”'],
+      ['Ask it to change', '“Make the buttons rounder, only here”'],
       ['Ask it to check', '“Review this screen in Arabic and dark mode”'],
     ],
     think: 'A builder who knows the whole street by heart. Talk to it in plain words, and it uses the right pieces and the right look.',

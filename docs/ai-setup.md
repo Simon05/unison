@@ -4,27 +4,20 @@ Unison has a plugin for [Claude Code](https://code.claude.com/docs/en/overview).
 
 ## Install
 
-In the repo folder:
-
-```bash
-claude plugin marketplace add ./
-claude plugin install unison@unison
-```
-
-Start a new Claude Code session. Type `/unison:start`.
-
-When your repo is on GitHub, other people can add it by name:
-
 ```bash
 claude plugin marketplace add Simon05/unison
 claude plugin install unison@unison
 ```
 
+Start a new Claude Code session. Type `/unison:start`.
+
+You work on your own copy of Unison? In its folder, use a dot instead of the name: `claude plugin marketplace add ./`.
+
 ## Five prompts to try
 
 1. "Start a small app for booking meeting rooms, with Unison."
 2. "Use the data table piece `advanced` for the list of rooms."
-3. "Make the corners rounder in my kit and show me before and after."
+3. "Make the buttons rounder, only in this project."
 4. "Review this screen in Arabic and dark mode."
 5. "Add a pricing section to the Library. Keep it quiet."
 
@@ -33,15 +26,16 @@ claude plugin install unison@unison
 | Skill | For |
 | --- | --- |
 | `/unison:start` | Not sure where to begin |
-| `/unison:new-project` | A new app |
-| `/unison:use` | A Library piece in your app |
-| `/unison:change` | A colour, size or component |
+| `/unison:new-project` | A new project |
+| `/unison:project` | A change only in this project, and updates |
+| `/unison:use` | A Library piece in your project |
+| `/unison:change` | A change in Unison itself |
 | `/unison:inspire` | A new Library piece from an idea |
 | `/unison:review` | Checking a screen |
 | `/unison:doctor` | Fixing setup |
 | `/unison:contribute` | Sending a change as a pull request |
 
-A ninth one, `unison`, holds the rules. The agent reads it by itself.
+A tenth one, `unison`, holds the rules. The agent reads it by itself.
 
 ## Update
 

@@ -24,9 +24,10 @@ export default defineConfig({
       // In the page itself, not the stylesheet: the browser checks this before the stylesheet has arrived.
       head: [{ tag: 'style', content: '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }' }],
       pagination: true,
-      // Eight rows with Home. What only some people need folds away.
+      // Nine rows with Home. What only some people need folds away.
       sidebar: [
         { slug: 'getting-started', label: 'Get started' },
+        { slug: 'projects' },
         { slug: 'using-with-ai', label: 'Claude plugin' },
         { slug: 'making-a-kit', label: 'Kits' },
         { slug: 'tokens' },

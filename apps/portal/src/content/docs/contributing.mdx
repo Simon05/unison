@@ -5,7 +5,7 @@ description: How to change Unison and what the check looks for.
 1. Make a branch.
 2. Change the smallest thing that solves the problem.
 3. Run `pnpm sync` if you changed a token or a Library piece. It rebuilds what is generated and takes new pictures. This one needs Chrome.
-4. Run `pnpm check`. It must pass.
+4. Run `pnpm check`. It must pass. If you changed how projects start or update, also run `pnpm test:projects`.
 5. Open a pull request with a picture of before and after, in light and dark.
 
 ## What the check tests

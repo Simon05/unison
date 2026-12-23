@@ -1,6 +1,6 @@
 # When something goes wrong
 
-Start with `pnpm run doctor`. It checks the usual things and prints the fix.
+In your own copy of Unison, start with `pnpm run doctor`. In a project, start with `pnpm unison status`.
 
 ## Node or pnpm
 
@@ -13,6 +13,18 @@ Start with `pnpm run doctor`. It checks the usual things and prints the fix.
 | `ERR_PNPM_OUTDATED_LOCKFILE` | `pnpm install --no-frozen-lockfile`, then commit `pnpm-lock.yaml` |
 
 Use pnpm only. npm and yarn do not understand this workspace.
+
+## In a project
+
+| You see | Do |
+| --- | --- |
+| `The locked unison/ folder was changed` | `git checkout -- unison`. Put your change in `src/brand/brand.css`, or make an own copy |
+| `does not exist in Unison …` | The name is wrong or went away. All names: `unison/rules/TOKENS.md` |
+| `is hard to read` | Take a darker or lighter brand colour |
+| `Commit it first` | Save your work in Git, then update again |
+| `does not fit this project yet` | Nothing was lost. Read what it names, then `pnpm unison update <version> --keep` and fix it |
+| `cannot reach` | No internet, or a private repo you are not signed in to. The project still builds |
+| Merge conflicts inside `unison/` | Never solve them by hand. Take one side, then run the update again |
 
 ## A port is in use
 
@@ -51,7 +63,7 @@ Windows is not tested. On native Windows, `pnpm check` can report `Library: out 
 
 ## A failed check
 
-`pnpm check` runs five parts. A part with `✗` failed, and the lines under it say where.
+`pnpm check` runs six parts. A part with `✗` failed, and the lines under it say where.
 
 | Message | Meaning | Do |
 | --- | --- | --- |

@@ -3,7 +3,6 @@
 // looks stand on top, each with its own shape. The shapes stand for "any look" and "any piece": the picture never
 // names or counts them. It assembles once per visit, then rests; each sentence points at its layer.
 import { SITES, at } from '../../lib/site';
-import FlowScene from './FlowScene.astro';
 import HowArt from './HowArt.astro';
 import HowItWorks from './HowItWorks.tsx';
 import Solid from './Solid.astro';
@@ -36,6 +35,7 @@ const links = {
   core: [{ label: 'See the components', href: at('/components/') }],
   kits: [{ label: 'Make a kit', href: at('/making-a-kit/') }],
   places: [{ label: 'Open Storybook', href: SITES.storybook }, { label: 'Open the Library', href: SITES.library }],
+  projects: [{ label: 'Start a project', href: at('/projects/') }],
   claude: [{ label: 'Set up the Claude plugin', href: at('/using-with-ai/') }],
 };
 ---
@@ -54,7 +54,7 @@ const links = {
         <HowArt id="core" slot="core" />
         <HowArt id="kits" slot="kits" />
         <HowArt id="places" slot="places" />
-        <FlowScene part={2} slot="checks" />
+        <HowArt id="projects" slot="projects" />
         <HowArt id="claude" slot="claude" />
       </HowItWorks>
     </div>

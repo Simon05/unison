@@ -1,60 +1,61 @@
 ---
 title: Getting started
-description: From nothing to a running Storybook in five steps.
+description: Start a project, or take the whole system and make it yours.
 ---
-You need [Node](https://nodejs.org) 22.23.4 or newer, or 24. Corepack, which comes with Node 24, brings the right pnpm.
+You need [Node](https://nodejs.org) 22.23.4 or newer, or 24, and [Git](https://git-scm.com). Then turn on pnpm once with `corepack enable`.
+
+## Start a project
+
+This is the right way for most people. You get a small React app with its own copy of Unison.
+
+```bash
+npx github:Simon05/unison my-app
+cd my-app
+pnpm install
+pnpm dev
+```
+
+It opens at `http://localhost:5173`. Your colours go in `src/brand/brand.css`, your screens in `src/`. What else you can do is on [Projects](../projects/).
+
+## Your own Unison
+
+Take the whole system when you want to change the components, or share one look between several projects.
 
 1. **Get the code.** On GitHub press "Use this template", then clone your new repo and open its folder.
 
-2. **Turn on pnpm.**
-
-   ```bash
-   corepack enable
-   ```
-
-3. **Install everything.** One install covers the whole repo.
+2. **Install and check.** The health report says what is missing and the exact fix.
 
    ```bash
    pnpm install
-   ```
-
-4. **Ask for a health report.** It says what is missing and the exact fix.
-
-   ```bash
    pnpm run doctor
    ```
 
-5. **Open Storybook.** It starts at `http://localhost:6006`.
+3. **Look around.** Storybook starts at `http://localhost:6006`.
 
    ```bash
    pnpm storybook
    ```
 
-## Use it in an app
+4. **Make it yours.** Put your GitHub name in `unison.config.json`, change what you like and run `pnpm tokens` and `pnpm check`.
 
-```bash
-pnpm new-app my-app
-pnpm install
-pnpm --filter my-app dev
-```
+5. **Put out a version.** Projects link to a version, so your changes reach them only when you do this and they update. Add a `## 1.0.0` part to `CHANGELOG.md` with what is new.
 
-This makes `apps/my-app`: a small React app that already uses Unison. By hand it comes down to three lines:
+   ```bash
+   pnpm release 1.0.0
+   pnpm tokens
+   git add -A
+   git commit -m "1.0.0"
+   pnpm release
+   ```
 
-```tsx
-import '@unison/tokens/fonts';
-import '@unison/tokens/css';
-import { Button } from '@unison/core';
-```
+6. **Start a project from it.**
 
-Set the language, direction, theme and kit on the html element:
-
-```html
-<html lang="en" dir="ltr" data-theme="light" data-kit="studio">
-```
-
-Leave `data-theme` out to follow the person's system.
+   ```bash
+   pnpm new-app ../my-app
+   ```
 
 ## Next
 
+- [Projects](../projects/): change something only there, and update.
 - [Make a kit](../making-a-kit/) with your colours and shapes.
 - [Use it with an agent](../using-with-ai/).

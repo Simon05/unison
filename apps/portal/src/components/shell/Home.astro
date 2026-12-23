@@ -22,7 +22,7 @@ const commands = fs.readdirSync(path.resolve(process.cwd(), '../../plugins/uniso
 
 const hubs = [
   { id: 'storybook', href: `${SITES.storybook}/`, out: true, name: 'Storybook', text: 'Try each component and copy its code.', fact: `${components} components` },
-  { id: 'library', href: `${SITES.library}/`, out: true, name: 'Library', text: 'Ready parts and pages to copy into your app.', fact: `${index.pieces.length} pieces, ${variants} variants` },
+  { id: 'library', href: `${SITES.library}/`, out: true, name: 'Library', text: 'Bigger ready parts to add to your project.', fact: `${index.pieces.length} pieces, ${variants} variants` },
   { id: 'plugin', href: at('/using-with-ai/'), name: 'Claude plugin', text: 'Ask Claude to build or check, by the rules.', fact: `${commands} commands` },
   { id: 'tokens', href: at('/tokens/'), name: 'Tokens', text: 'Colours, sizes, type and motion, by name.', fact: `${Object.keys(core).length} tokens` },
   { id: 'kits', href: at('/making-a-kit/'), name: 'Kits', text: 'Give it your own look by changing values.', fact: `${kits} looks to start from` },
@@ -30,7 +30,7 @@ const hubs = [
 ];
 const more = [
   { icon: FigmaIcon, name: 'Figma file', text: 'The same tokens and parts to draw with.', href: FIGMA },
-  { icon: GitForkIcon, name: 'Start your own copy', text: 'On GitHub, press “Use this template”.', href: REPO },
+  { icon: GitForkIcon, name: 'Start your own copy', text: 'To change the system itself. Press “Use this template”.', href: REPO },
   { icon: GitPullRequestIcon, name: 'Make it better', text: 'Fix something small or add a piece. Every pull request is welcome.', href: REPO && `${REPO}/blob/main/CONTRIBUTING.md` },
 ].filter((m) => m.href);
 ---

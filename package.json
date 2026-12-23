@@ -1,7 +1,7 @@
 {
   "name": "unison",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Unison: an open design system. One source, one core, many looks, one check.",
   "license": "MIT",
   "type": "module",

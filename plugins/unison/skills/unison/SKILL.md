@@ -5,7 +5,7 @@ description: Unison, an open design system (tokens, React components, kits and a
 
 # Unison
 
-One **Core** that every app shares, and thin **kits** that change token values but never names or components. The repo is the single source of truth: the CSS, the docs, Storybook and this plugin are built from it. Work should feel calm, precise and made with care.
+One **Core** that every project shares, thin **kits** that change token values but never names or components, and a **Library** of bigger parts. Each **project** has its own folder with a locked copy of one version, and takes a newer one only when someone chooses to. The Unison repo is the source: the CSS, the docs, Storybook and this plugin are built from it. Work should feel calm, precise and made with care.
 
 ## How to talk
 
@@ -23,10 +23,11 @@ Many people who use this are not developers. Unless they write like one:
 | Situation | How to tell | Do |
 | --- | --- | --- |
 | The Unison repo | `unison.config.json` and `tokens/resolver.json` | Follow `AGENTS.md`. Run `pnpm check` before every commit |
-| An app in it | `apps/<name>` with `@unison/*` in `package.json` | Build with Core and tokens |
-| Nothing yet | No Unison above this folder | `/unison:new-project` |
+| A project | `unison.json` and a `unison/` folder | Follow `unison/rules/RULES.md`, the rules of its own version. Changes and updates: `/unison:project` |
+| Nothing yet | Neither of these | `/unison:new-project` |
 | A piece is needed | A table, sidebar or page | Look in `reference/library.md`, then `/unison:use` |
-| Something to change in Unison | A colour, size or component | `/unison:change` |
+| Something to change only here | In a project | `/unison:project` |
+| Something to change for every project | In the Unison repo | `/unison:change` |
 | An idea worth keeping | A link, image or description | `/unison:inspire` |
 | Something is broken | Install fails, odd look | `/unison:doctor` |
 
@@ -41,7 +42,7 @@ Not React? Use the CSS variables from `@unison/tokens/css` and copy the look and
 5. **Dark mode works** without extra CSS.
 6. **Everyone can use it.** Keyboard path, visible focus, labels, 44px touch targets, AA contrast.
 7. **Motion comes from tokens.** Ease out, small distances, exits faster than enters, still when someone asks for less motion.
-8. **A look is a kit**, not custom CSS spread through an app. A kit can change colour, type, size, and the corners of one kind of component through `shape.*`.
+8. **A look is a set of values**, never custom CSS spread through a project. One project: its brand file. Two or more: a kit. Both can change colour, type, size, and the corners of one kind of component through `shape.*`.
 9. **Calm surfaces.** `surface.raised` with `border.card` around it and `border.divider` inside. A line or a shadow, never both. No card inside a card.
 10. **Words come from the locale.** `LocaleProvider` gives the built-in words, dates and numbers in English or Arabic. Use `formatNumber` and `formatDate`, never a hand-made format.
 
@@ -53,7 +54,7 @@ Not React? Use the CSS variables from `@unison/tokens/css` and copy the look and
 | `studio` | Tools people use all day: tables, admin, planning | Dense and precise. Small text, crisp corners, white panels on cool grey, teal |
 | `editorial` | Reading, marketing, a shop, a story | Warm and roomy. Serif titles, pill buttons, big type on paper, burnt orange |
 
-See all three next to each other in Storybook, **Kits / Side by side**.
+Lots of data in any look: `data-density="compact"`. See all three next to each other in Storybook, **Kits / Side by side**.
 
 ## Read when needed
 
@@ -82,8 +83,9 @@ These are built from the repo. Never edit them.
 
 | Need | Where it goes |
 | --- | --- |
-| This product looks different | Values in `kits/<id>/` |
-| A component only this product needs | `kits/<id>/src/` or the app |
-| A component many apps need | `packages/core/src/`, with stories |
+| This project looks different | `src/brand/brand.css` in the project |
+| A component only this project needs | `src/pieces/` in the project |
+| A look that several projects share | `kits/<id>/` |
+| A component nearly every project needs | `packages/core/src/`, with stories |
 | A new token name | `tokens/core/`, for every kit |
-| A bigger part to copy and edit | `library/`, with `/unison:inspire` |
+| A bigger part any project could pick | `library/`, with `/unison:inspire` |

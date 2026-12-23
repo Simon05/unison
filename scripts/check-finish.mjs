@@ -38,12 +38,16 @@ for (const f of all) {
 
 // 4. Guides name only folders and commands that exist.
 const commands = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts;
-const guides = [...['README.md', 'AGENTS.md', 'DESIGN.md', 'CONTRIBUTING.md'].map((f) => join(ROOT, f)), ...['docs', 'plugins/unison/skills', 'apps/portal/src/content/docs'].flatMap((d) => walk(join(ROOT, d), ['.md', '.mdx']))];
+// What a project can run: pnpm unison <command>.
+const inProject = [...readFileSync(join(ROOT, 'plugins/unison/project/tools/unison.mjs'), 'utf8').match(/const commands = \{(.+)\};/)[1].matchAll(/'?([a-z-]+)'?: \(\) =>/g)].map((m) => m[1]);
+const guides = [...['README.md', 'AGENTS.md', 'DESIGN.md', 'CONTRIBUTING.md'].map((f) => join(ROOT, f)), ...['docs', 'plugins/unison/skills', 'plugins/unison/project', 'apps/portal/src/content/docs'].flatMap((d) => walk(join(ROOT, d), ['.md', '.mdx']))];
 for (const g of guides) {
   for (const [, t] of readFileSync(g, 'utf8').matchAll(/`([^`\n]+)`/g)) {
     if (/^(tokens|packages|kits|library|apps|plugins|scripts|docs)\/[\w./-]*$/.test(t) && !/harbour|my-|demo/.test(t) && !existsSync(join(ROOT, t))) say(g, `names "${t}", which does not exist.`);
     const c = t.match(/^pnpm (?:run )?([a-z][\w:-]*)/)?.[1];
-    if (c && !commands[c] && !['install', 'add', 'dlx', 'exec'].includes(c)) say(g, `names the command "pnpm ${c}", which does not exist.`);
+    const u = t.match(/^pnpm unison ([a-z-]+)/)?.[1];
+    if (u && !inProject.includes(u)) say(g, `names the command "pnpm unison ${u}", which does not exist.`);
+    if (c && c !== 'unison' && !commands[c] && !['install', 'add', 'dlx', 'exec'].includes(c)) say(g, `names the command "pnpm ${c}", which does not exist.`);
   }
 }
 

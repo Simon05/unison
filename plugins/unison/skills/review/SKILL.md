@@ -8,7 +8,7 @@ argument-hint: "[files, folder or screen]"
 
 Review $ARGUMENTS, or what changed in this session. Report real problems only, and fix them.
 
-1. **Run the rule check.** `node "${CLAUDE_PLUGIN_ROOT}/project/tools/lint.mjs" <paths>`. Fix every error. Look at each warning: a 1px line is fine, a hand-made select is not. A true exception gets a comment `unison-ignore: <reason>` on that line.
+1. **Run the rule check.** In a project: `pnpm check`. Anywhere else: `node "${CLAUDE_PLUGIN_ROOT}/project/tools/lint.mjs" <paths>`. Fix every error. Look at each warning: a 1px line is fine, a hand-made select is not. A true exception gets a comment `unison-ignore: <reason>` on that line.
 
 2. **Read the code** next to `reference/design.md`.
    - Something rebuilt that Core has? Core restyled from outside?

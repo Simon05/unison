@@ -11,7 +11,7 @@ Follow "How to talk" in the `unison` skill for the whole session.
 
    > Hi! What would you like to do?
    > 1. **Build something**: an app, a page or a prototype
-   > 2. **Change the look**: a colour, a size or a component
+   > 2. **Change something**: a colour, a size or a component
    > 3. **Check a screen**
 
 2. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.mjs"` quietly and fix what you can. Tell them only what they must do themselves, as one short step.
@@ -21,7 +21,8 @@ Follow "How to talk" in the `unison` skill for the whole session.
    | They want | Skill |
    | --- | --- |
    | Build something | `/unison:new-project` |
-   | Change the look | `/unison:change` |
+   | Change something in their project, or update it | `/unison:project` |
+   | Change Unison itself, for every project | `/unison:change` |
    | Use a ready part | `/unison:use` |
    | Keep an idea they like | `/unison:inspire` |
    | Check a screen | `/unison:review`, then explain the result in plain words |

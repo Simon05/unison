@@ -12,7 +12,7 @@ No. If you want your own name, `docs/make-it-yours.md` lists every place.
 
 ### Is it on npm?
 
-No. The packages live in your repo and your apps use them from there. You can publish them under your own scope later.
+No. Each project has its own copy in its `unison/` folder, so it builds without anything from us. `npx github:Simon05/unison my-app` starts one.
 
 ### Can I use it without React?
 
@@ -24,7 +24,11 @@ No. It is plain CSS with variables. You can use Tailwind next to it and point it
 
 ### How is it different from shadcn/ui?
 
-Core components stay in a package and look different through tokens, so a fix reaches every app. Library pieces are copied into your app, as in shadcn/ui.
+There, every component is yours from the first day, and so is every fix. Here, components stay locked and get updates when you ask. You make your own copy only of the ones you want to change, and improvements can still be merged into it.
+
+### Will an update break my project?
+
+It cannot do that by surprise. Nothing updates unless you ask, and if the build fails, the project goes back to its old version by itself.
 
 ### Is there a Figma file?
 

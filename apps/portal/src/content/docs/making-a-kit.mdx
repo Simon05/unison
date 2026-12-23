@@ -8,6 +8,8 @@ A kit is a small set of files with other values for tokens that already exist. T
 
 <KitPicker />
 
+Make a kit when two or more projects share a look. For one project, its [brand file](../projects/) is enough.
+
 1. **Create it.**
 
    ```bash
@@ -46,11 +48,15 @@ A kit is a small set of files with other values for tokens that already exist. T
 
 4. **Look at it.** Run `pnpm storybook` and pick your kit in the toolbar. **Kits / Side by side** shows the same page in the three looks that come with Unison.
 
-5. **Use it.** Put `data-kit="harbour"` on the html element.
+5. **Use it.** Put out a version with `pnpm release`, then start a project with `pnpm new-app ../my-app --kit harbour`.
+
+## Compact sizes
+
+Smaller controls and rows are not a kit. Put `data-density="compact"` on the html element, or on one part of a page. It works with every look.
 
 ## What a kit may not do
 
 - Add new token names to Core groups. The build refuses it, so every kit stays swappable.
 - Restyle a Core component with its own CSS. If a value is missing, add a token to Core.
 
-A component that only one product needs lives in that kit, in `kits/<id>/src/`.
+A component that only this look needs lives in the kit, in `kits/<id>/src/`. A component that only one project needs stays in that project.

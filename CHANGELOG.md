@@ -2,6 +2,22 @@
 
 Versions follow [semver](https://semver.org): patch for fixes, minor for new things, major when a name changes or goes away.
 
+## 0.3.0
+
+- **Each project has its own locked copy.** `npx github:Simon05/unison my-app` starts a project in its own folder, with one version of Unison in `unison/`. It builds without this repo and never changes by surprise.
+- **Updates when you ask.** `pnpm unison update` moves to a newer version, installs and builds. If the build fails, the project goes back by itself. An older version works too.
+- **A brand file.** `src/brand/brand.css` holds the colours, fonts, sizes and corners of one project. The check reads it in light and dark and says when something is hard to read.
+- **Your own copy of one component.** `pnpm unison own Button` makes it, `bring-in` merges later improvements, `drop` goes back to the original. Everything else keeps getting updates.
+- Library pieces are added with `pnpm unison add sidebar/two-level` and get updates too.
+- `npx github:Simon05/unison link` adds Unison to an app that already exists.
+- `data-density="compact"`: smaller controls and rows with any look, on a page or on a part of it.
+- `pnpm release` puts out a version. `pnpm test:projects` walks a project through its whole life.
+- The agent plugin has a new skill, `/unison:project`, for changes in one project and for updates.
+- The docs have a page about projects, and Get started begins with one.
+- Changed: `pnpm new-app` makes a project outside this repo, for example `pnpm new-app ../my-app`. An app you already have in `apps/` keeps working. To move it, start a project and copy its `src/` folder over.
+- Fixed: with a dark system setting and no `data-theme`, scrollbars and other browser parts stayed light.
+- Fixed: two Library pieces, the compact table and the trend chart, used the same style names.
+
 ## 0.2.0
 
 - 27 new components. Fields: Combobox, DateField, FileUpload, NumberInput, Textarea, SearchField, CheckboxGroup. Small parts: Avatar, Card, Chip, Tag, Alert, Progress, Spinner, Stat, Kbd, Divider, DescriptionList. Navigation: Breadcrumbs, Pagination, Stepper, Accordion, SegmentedControl, PageHeader, SkipLink. Overlays: CommandPalette, Coachmark.

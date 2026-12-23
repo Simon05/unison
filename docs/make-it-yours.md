@@ -24,18 +24,35 @@ If you change Inter, also change the three preload lines in `apps/library/src/li
 
 ## Add a kit
 
-Keep Core as it is and put your look in a kit. This is the better way if you have more than one product.
+Keep Core as it is and put your look in a kit. This is the better way if two or more projects share it. For one project, its `src/brand/brand.css` is enough.
 
 ```bash
 pnpm new-kit harbour "Harbour"
 pnpm install
 ```
 
-Change values in `kits/harbour/`, then use `data-kit="harbour"` on the html element.
+Change values in `kits/harbour/`. A project starts on it with `--kit harbour`.
 
 ## Set your addresses
 
-`unison.config.json` holds the GitHub owner, the repo name and the address of each site. Change them there and run `pnpm tokens`. Nothing else holds an address.
+`unison.config.json` holds the GitHub owner, the repo name and the address of each site. Change them there and run `pnpm tokens`. New projects take Unison from the repo named here.
+
+## Put out a version
+
+Projects link to a version, never to your newest work. So nothing reaches them until you do this.
+
+1. `pnpm release 1.0.0` writes the number everywhere.
+2. Add a `## 1.0.0` part to `CHANGELOG.md`. A project reads it when it updates.
+3. Run `pnpm sync`, commit and push.
+4. `pnpm release` checks everything and puts the version out. It cannot be changed any more. A mistake gets the next number.
+
+| The number | Means for a project |
+| --- | --- |
+| 1.2.0 to 1.2.1 | Only fixes |
+| 1.2 to 1.3 | Something new. Nothing goes away |
+| 1.3 to 2.0 | A name changed or went away. The changelog says what to do |
+
+Someone is still on 1.2 and needs a fix? `git switch -c fix-1.2.1 v1.2.0`, fix it, and put out 1.2.1 the same way.
 
 ## Change the name
 
@@ -49,7 +66,7 @@ You can keep the name Unison. To use your own, search and replace in the whole r
 | `plugins/unison`, `skills/unison` | Folders of the agent plugin. Rename them too |
 | `unison.css`, `unison.config.json` | File names |
 
-Then run `pnpm install`, `pnpm tokens`, `pnpm check` and `pnpm build`. Replace the logo in `apps/portal/public/favicon.svg`, `apps/library/public/favicon.svg`, `apps/library/src/layouts/Base.astro` and `packages/core/.storybook/static/mark.svg`.
+Then run `pnpm install`, `pnpm tokens`, `pnpm check`, `pnpm test:projects` and `pnpm build`. Replace the logo in `apps/portal/public/favicon.svg`, `apps/library/public/favicon.svg`, `apps/library/src/layouts/Base.astro` and `packages/core/.storybook/static/mark.svg`.
 
 ## Delete what you do not need
 
@@ -57,7 +74,7 @@ Then run `pnpm install`, `pnpm tokens`, `pnpm check` and `pnpm build`. Replace t
 | --- | --- | --- |
 | An example kit | `kits/<id>/` | Its lines in `tokens/resolver.json`, under `kit` and `kitTheme`. |
 | The docs site | `apps/portal/` | The `portal` scripts in `package.json` |
-| A Library piece | Its folder in `library/` | Dashboard needs `sidebar/labelled-sections` |
+| A Library piece | Its folder in `library/` | Run `pnpm tokens` |
 | The agent plugin | Nothing | Do not install it. The check still uses its rules |
 
 Keep `kits/studio`: `pnpm new-kit` uses it as its model.

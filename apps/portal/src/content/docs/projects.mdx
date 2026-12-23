@@ -1,0 +1,60 @@
+---
+title: Projects
+description: Each project has its own folder and its own locked copy of Unison.
+---
+A project stands on its own. It carries one version of Unison in a locked folder, so it never changes by surprise and still builds years from now.
+
+## Start one
+
+```bash
+npx github:Simon05/unison my-app
+cd my-app
+pnpm install
+pnpm dev
+```
+
+Add `--kit studio` or `--kit editorial` for another look, and `--density compact` for screens with a lot of data. You need Node, Git and [pnpm](https://pnpm.io/installation).
+
+## What is inside
+
+| Part | Who changes it | An update |
+| --- | --- | --- |
+| `unison/` | Nobody. It is locked | Replaces it |
+| `src/brand/brand.css` | You: colours, fonts, sizes, corners | Leaves it alone |
+| `src/pieces/` | You: components changed only here | Leaves them alone, and tells you when the original got better |
+| The rest of `src/` | You: screens and data | Leaves it alone |
+
+The check runs before every build. It says when the locked folder was edited, when a name does not exist and when a brand colour is hard to read.
+
+## Change something only here
+
+| You want | Do |
+| --- | --- |
+| Another colour, font, size or corner | Edit `src/brand/brand.css` |
+| A component that works differently | `pnpm unison own Button`, then edit the copy |
+| A bigger part from the Library | `pnpm unison add sidebar/two-level` |
+| The original back | `pnpm unison drop Button` |
+
+Try the brand file first. A copy no longer gets updates by itself.
+
+## Update when you want
+
+```bash
+pnpm unison status
+pnpm unison update
+```
+
+1. It asks you to commit first, so there is always a way back.
+2. It moves to the new version, installs and builds.
+3. If the build fails, it goes back by itself and says why.
+4. If it works, it lists what changed. Look at your screens and commit.
+
+To take one version, name it: `pnpm unison update 1.2.1`. An older one works too. When the original of one of your copies improved, `pnpm unison bring-in Button` merges it and keeps your changes.
+
+## Several projects
+
+Each one has its own version and its own look, and none can break another. If two of them share a look, put it in [a kit](../making-a-kit/) in [your own copy of Unison](../getting-started/#your-own-unison) and start both from there.
+
+## An app you already have
+
+In its folder, run `npx github:Simon05/unison link`. Nothing looks different at first. Then move its colours to the names in `unison/rules/TOKENS.md`, and replace its controls one screen at a time.

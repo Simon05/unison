@@ -7,27 +7,24 @@ The repo is also a plugin marketplace for [Claude Code](https://code.claude.com/
 
 ## Install
 
-Inside your clone, run this once. The dot means "this folder".
-
-```bash
-claude plugin marketplace add ./
-claude plugin install unison@unison
-```
-
-Once your repo is on GitHub, others can use its name instead of the dot:
+Run this once, then start a new session.
 
 ```bash
 claude plugin marketplace add Simon05/unison
+claude plugin install unison@unison
 ```
+
+In your own copy of Unison, use a dot instead of the name. It means "this folder".
 
 ## What you can ask
 
 | Say | It does |
 | --- | --- |
 | `/unison:start` | Asks what you want and guides you one step at a time |
-| `/unison:new-project` | Starts an app wired to Unison |
-| `/unison:use` | Brings a Library piece into your app |
-| `/unison:change` | Changes a colour, size or component, and shows before and after |
+| `/unison:new-project` | Starts a project with its own copy of Unison |
+| `/unison:use` | Brings a Library piece into your project |
+| `/unison:project` | Changes something only in your project, and updates it when you ask |
+| `/unison:change` | Changes Unison itself, and shows before and after |
 | `/unison:inspire` | Builds a new Library piece from a link, a picture or a few words |
 | `/unison:review` | Checks a screen against the rules |
 | `/unison:doctor` | Finds and fixes setup problems |
@@ -37,7 +34,7 @@ claude plugin marketplace add Simon05/unison
 
 1. "Start a small app for booking meeting rooms, with Unison."
 2. "Use the data table piece `advanced` for the list of rooms."
-3. "Make the corners rounder in my kit and show me before and after."
+3. "Make the buttons rounder, only in this project."
 4. "Review this screen in Arabic and dark mode."
 5. "Add a pricing section to the Library. Keep it quiet."
 

@@ -2,7 +2,7 @@
 title: Projects
 description: Each project has its own folder and its own locked copy of Unison.
 ---
-A project stands on its own. It carries one version of Unison in a locked folder, so it never changes by surprise and still builds years from now.
+A project stands on its own. It carries one version of Unison in a locked folder, so it never changes by surprise.
 
 ## Start one
 
@@ -17,12 +17,14 @@ Add `--kit studio` or `--kit editorial` for another look, and `--density compact
 
 ## What is inside
 
-| Part | Who changes it | An update |
-| --- | --- | --- |
-| `unison/` | Nobody. It is locked | Replaces it |
-| `src/brand/brand.css` | You: colours, fonts, sizes, corners | Leaves it alone |
-| `src/pieces/` | You: components changed only here | Leaves them alone, and tells you when the original got better |
-| The rest of `src/` | You: screens and data | Leaves it alone |
+| Part | Holds |
+| --- | --- |
+| `unison/` | The locked version. Nobody edits it, and only an update replaces it |
+| `src/brand/brand.css` | Your colours, fonts, sizes and corners |
+| `src/pieces/` | Components you changed only here |
+| The rest of `src/` | Your screens and data |
+
+An update never touches anything in `src/`.
 
 The check runs before every build. It says when the locked folder was edited, when a name does not exist and when a brand colour is hard to read.
 

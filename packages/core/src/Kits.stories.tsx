@@ -11,9 +11,9 @@ const rows = [
   { id: "3", project: "New packaging", owner: "Lina", steps: 5, status: "On track" },
 ];
 
-function Page({ kit, name, line }: { kit: string; name: string; line: string }) {
+function Page({ kit, name, line, density }: { kit: string; name: string; line: string; density: string }) {
   return (
-    <section data-kit={kit} aria-label={name} className="sb-kit">
+    <section data-kit={kit} data-density={density} aria-label={name} className="sb-kit">
       <PageHeader size="lg" as="h2" title={name} description={line} actions={<><Button variant="secondary">Share</Button><Button>New project</Button></>}
         tabs={<Tabs aria-label="Projects" items={[{ value: "all", label: "All", content: null }, { value: "mine", label: "Mine", content: null }, { value: "done", label: "Done", content: null }]} />} />
       <div className="sb-kit__two">
@@ -31,11 +31,11 @@ function Page({ kit, name, line }: { kit: string; name: string; line: string }) 
 
 /** The same page three times. Only the values change, never the components. */
 export const Compare: Story = {
-  render: () => (
+  render: (_, { globals: { density } }) => (
     <div className="sb-kits">
-      <Page kit="core" name="Core" line="Calm and neutral. The starting point." />
-      <Page kit="studio" name="Studio" line="A precise tool for long working days." />
-      <Page kit="editorial" name="Editorial" line="Made for reading and telling a story." />
+      <Page kit="core" name="Core" line="Calm and neutral. The starting point." density={density} />
+      <Page kit="studio" name="Studio" line="A precise tool for long working days." density={density} />
+      <Page kit="editorial" name="Editorial" line="Made for reading and telling a story." density={density} />
     </div>
   ),
 };

@@ -27,6 +27,10 @@
 }
 h1, h2, h3 { letter-spacing: var(--un-font-letter-spacing-tight); text-wrap: balance; }
 .sl-markdown-content :is(h1, h2, h3, h4, strong) { color: var(--un-color-content-primary); }
+/* Titles step down from the page title, never up. */
+.sl-markdown-content h2 { font-size: var(--un-font-size-xl); }
+.sl-markdown-content h3 { font-size: var(--un-font-size-lg); }
+.sl-markdown-content h4 { font-size: var(--un-font-size-md); }
 :where(a, button, input, [tabindex]):focus-visible { outline: var(--un-focus-ring-width) solid var(--un-color-border-focus); outline-offset: var(--un-focus-ring-offset); border-radius: var(--un-radius-xs); }
 .expressive-code { --ec-brdRad: var(--un-radius-md); }
 

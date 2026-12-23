@@ -16,6 +16,7 @@ Versions follow [semver](https://semver.org): patch for fixes, minor for new thi
 - The docs have a page about projects, and Get started begins with one.
 - Changed: `pnpm new-app` makes a project outside this repo, for example `pnpm new-app ../my-app`. An app you already have in `apps/` keeps working. To move it, start a project and copy its `src/` folder over.
 - Fixed: with a dark system setting and no `data-theme`, scrollbars and other browser parts stayed light.
+- Fixed: colours written with `light-dark()` in an app broke in light mode after a build. The CSS now says that light is the start.
 - Fixed: two Library pieces, the compact table and the trend chart, used the same style names.
 
 ## 0.2.0

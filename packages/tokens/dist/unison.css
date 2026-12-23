@@ -255,6 +255,7 @@
 }
 
 :root, [data-theme="light"] {
+  color-scheme: light;
   --un-color-surface-canvas: var(--un-color-neutral-50);
   --un-color-surface-base: var(--un-color-white);
   --un-color-surface-subtle: var(--un-color-neutral-50);

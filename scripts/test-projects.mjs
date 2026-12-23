@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Walks the whole path of a project in a temporary folder: start, brand, own copies, Library pieces, updates and back.
 // Usage: pnpm test:projects   (about two minutes, needs the internet or a filled pnpm store). Nothing leaves this computer.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -60,7 +60,12 @@ try {
   put('--un-color-content-primary: light-dark(#cccccc, #eeeeee);'); is(/hard to read/.test(run(APP, 'pnpm', 'check').out), 'a hard to read colour passes');
   put('--un-color-nothing: #000;'); is(/not a Unison name/.test(run(APP, 'pnpm', 'check').out), 'an unknown name passes');
   writeFileSync(at('src/brand/brand.css'), brand.replace(/\/\*\n {2}--/, '--').replace(/999px;\n {2}\*\//, '999px;')); is(read('src/brand/brand.css') !== brand, 'the example did not change');
-  must(run(APP, 'pnpm', 'check')); save('brand'); done();
+  must(build()); save('brand'); done();
+
+  say('Brand colours keep working in light and dark after a build');
+  // A build tool may rewrite light-dark() for older browsers. That only works when the page says that it starts light.
+  const css = readdirSync(at('dist/assets')).filter((f) => f.endsWith('.css')).map((f) => read(`dist/assets/${f}`)).join('');
+  is(css.includes('light-dark(') || /:root,\[data-theme=["']?light["']?\]\{[^}]*--lightningcss-light:\s*initial/.test(css), 'the built page mixes both colours'); done();
 
   say('An own copy: the screens use it, the original stays');
   must(unison('own', 'Button')); is(/from "\.\/pieces\/Button\/Button"/.test(read('src/App.tsx')) && /\.own-button/.test(read('src/pieces/Button/Button.css')) && !/\.un-button/.test(read('src/pieces/Button/Button.css')), 'the copy is not its own');
